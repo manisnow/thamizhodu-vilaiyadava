@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Learn your first Tamil letter in Letter Garden.">
+    <meta name="description" content="Practice 30 Tamil letters in Letter Garden.">
     <title>Letter Garden · Tamil World</title>
     <link rel="stylesheet" href="garden.css">
     <script src="garden.js" defer></script>
@@ -11,16 +11,18 @@
   <body>
     <header class="topbar">
       <span class="brand"><span aria-hidden="true">🌱</span> Tamil World</span>
-      <p id="progress" class="progress">0 of 1 lessons complete</p>
+      <p id="progress" class="progress">0 of 30 letters complete</p>
     </header>
     <main>
       <section class="lesson" aria-labelledby="title">
         <div class="letter-panel">
           <h1 id="title">Letter Garden</h1>
-          <div class="letter" lang="ta">அ</div>
-          <p class="sound">Short “ah”</p>
-          <button id="listen" class="listen" type="button"><span aria-hidden="true">♪</span> Listen</button>
-          <p id="audio-status" class="audio-status" role="status"></p>
+          <div id="letter" class="letter" lang="ta">அ</div>
+          <p id="sound" class="sound" lang="ta">உயிர் எழுத்து</p>
+          <button id="listen" class="listen" type="button" hidden>♪ Listen</button>
+          <p id="audio-status" class="audio-status" role="status" hidden></p>
+          <label for="letter-picker">Choose a letter</label>
+          <select id="letter-picker" lang="ta"></select>
         </div>
         <div class="practice">
           <h2>Find the matching letter</h2>
@@ -31,6 +33,7 @@
             <button type="button" lang="ta" value="இ">இ</button>
           </div>
           <p id="feedback" class="feedback" role="status"></p>
+          <button id="next" class="replay" type="button" hidden>Next letter</button>
           <button id="replay" class="replay" type="button" hidden>Practice again</button>
         </div>
       </section>

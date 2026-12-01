@@ -2,7 +2,9 @@
 
 ## Play the Letter Garden prototype
 
-The first lesson teaches **அ** through a letter-matching activity. Completion is saved in the current browser. **Listen** uses a Tamil voice when the browser provides one, and the lesson includes a written pronunciation cue.
+Letter Garden currently offers letter matching for all 12 Tamil vowels and 18 consonants. Completion is saved in the current browser, and the game resumes at the first unfinished letter. The letter picker lets learners revisit any letter.
+
+The Level 1 specification also calls for Hear & Repeat, Bubble Pop, Match Image, and Flash Cards. Those activities and native pronunciation recordings are pending.
 
 The game uses static HTML, CSS, and JavaScript. Open `index.html` in a browser for a quick preview. To test progress on a local web origin, you can optionally run `python -m http.server 8000 --bind 127.0.0.1` and visit `http://127.0.0.1:8000/`.
 
