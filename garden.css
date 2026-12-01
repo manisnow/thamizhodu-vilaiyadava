@@ -7,7 +7,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; }
-button { font: inherit; cursor: pointer; }
+button { font: inherit; cursor: pointer; touch-action: manipulation; }
 button:focus-visible { outline: 3px solid #156cbe; outline-offset: 4px; }
 button[aria-disabled="true"] { cursor: default; }
 [hidden] { display: none !important; }
@@ -101,6 +101,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; margin: 0; }
 .choices button.correct { background: #d9f4ac; border-color: #377348; }
 .feedback { min-height: 3em; margin-bottom: .5rem; font-weight: 700; }
 #next { margin: 0 .4rem .4rem 0; }
+#start { margin-bottom: 1rem; }
 
 @media (max-width: 42rem) {
   .lesson { grid-template-columns: 1fr; }

@@ -4,6 +4,8 @@ const letters = [...vowels, ...consonants];
 const storageKey = "tamil-world.letter-garden.completed";
 const legacyKey = "tamil-world.letter-garden.short-a.completed";
 const progress = document.querySelector("#progress");
+const start = document.querySelector("#start");
+const practice = document.querySelector("#practice");
 const letterDisplay = document.querySelector("#letter");
 const sound = document.querySelector("#sound");
 const feedback = document.querySelector("#feedback");
@@ -17,8 +19,11 @@ const recordings = new Map();
 const pronunciation = new Audio();
 pronunciation.preload = "none";
 let audioRequest = 0;
+let utterance;
 let currentLetter;
 let answered = false;
+const speech = window.speechSynthesis;
+speech?.getVoices();
 
 function loadProgress() {
   const completed = new Set();
@@ -58,10 +63,8 @@ function openLetter(letter) {
   feedback.textContent = completed.has(letter) ? "You’ve completed this letter. Try it again!" : "";
   audioRequest++;
   pronunciation.pause();
+  speech?.cancel();
   audioStatus.textContent = "";
-  const clip = recordings.get(letter);
-  listen.hidden = audioStatus.hidden = !clip;
-  if (clip) pronunciation.src = clip;
   next.hidden = replay.hidden = true;
 
   const alternatives = group.filter((candidate) => candidate !== letter);
@@ -76,6 +79,7 @@ function openLetter(letter) {
     choice.removeAttribute("aria-disabled");
     choice.classList.remove("correct", "incorrect");
   }
+  playLetter();
 }
 
 for (const choice of choices) {
@@ -103,6 +107,7 @@ for (const choice of choices) {
     choice.classList.add("correct");
     next.hidden = false;
     replay.hidden = false;
+    next.focus();
   });
 }
 
@@ -118,16 +123,44 @@ replay.addEventListener("click", () => {
 pronunciation.addEventListener("ended", () => {
   audioStatus.textContent = "";
 });
-listen.addEventListener("click", async () => {
+async function playLetter() {
   const request = ++audioRequest;
-  try {
-    pronunciation.currentTime = 0;
-    await pronunciation.play();
-    if (request === audioRequest) audioStatus.textContent = "Playing Tamil pronunciation…";
-  } catch {
-    if (request === audioRequest) audioStatus.textContent = "The pronunciation recording is unavailable.";
+  const clip = recordings.get(currentLetter);
+  audioStatus.textContent = "";
+  if (clip) {
+    try {
+      if (pronunciation.getAttribute("src") !== clip) pronunciation.src = clip;
+      pronunciation.currentTime = 0;
+      await pronunciation.play();
+      return;
+    } catch {
+      if (request !== audioRequest) return;
+    }
   }
+
+  const voice = speech?.getVoices().find((candidate) => /^ta(?:[-_]|$)/i.test(candidate.lang));
+  if (!voice || !window.SpeechSynthesisUtterance) {
+    audioStatus.textContent = "Tamil audio needs a Tamil voice on this device.";
+    return;
+  }
+
+  speech.cancel();
+  utterance = new window.SpeechSynthesisUtterance(currentLetter);
+  utterance.voice = voice;
+  utterance.lang = voice.lang;
+  utterance.onerror = () => {
+    if (request === audioRequest) audioStatus.textContent = "Audio didn’t play. Tap Listen to try again.";
+  };
+  speech.speak(utterance);
+}
+
+start.addEventListener("click", () => {
+  start.hidden = true;
+  letterDisplay.hidden = sound.hidden = listen.hidden = audioStatus.hidden = practice.hidden = false;
+  openLetter(chooseLetter());
+  choices[0].focus();
 });
+listen.addEventListener("click", playLetter);
+letterDisplay.addEventListener("click", playLetter);
 
 updateProgress();
-openLetter(chooseLetter());

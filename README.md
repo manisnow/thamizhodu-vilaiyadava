@@ -6,6 +6,8 @@ Letter Garden offers letter matching for all 12 Tamil vowels and 18 consonants. 
 
 The Level 1 specification also calls for Hear & Repeat, Bubble Pop, Match Image, and Flash Cards. Those activities and native pronunciation recordings are pending.
 
+Tap **Start playing** to enable audio. Each new letter is read aloud when the browser has a Tamil voice. Tap the large letter or **Listen** to repeat it.
+
 The game uses static HTML, CSS, and JavaScript. Open `index.html` in a browser for a quick preview. To test progress on a local web origin, you can optionally run `python -m http.server 8000 --bind 127.0.0.1` and visit `http://127.0.0.1:8000/`.
 
 ### Deploy to GitHub Pages

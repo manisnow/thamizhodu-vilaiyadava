@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Practice 30 Tamil letters in Letter Garden.">
     <title>Letter Garden · Tamil World</title>
-    <link rel="stylesheet" href="garden.css">
-    <script src="garden.js" defer></script>
+    <link rel="stylesheet" href="garden.css?v=audio">
+    <script src="garden.js?v=audio" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -17,12 +17,13 @@
       <section class="lesson" aria-labelledby="title">
         <div class="letter-panel">
           <h1 id="title">Letter Garden</h1>
-          <div id="letter" class="letter" lang="ta">அ</div>
-          <p id="sound" class="sound" lang="ta">உயிர் எழுத்து</p>
+          <button id="start" class="listen" type="button">Start playing</button>
+          <button id="letter" class="letter" type="button" lang="ta" hidden></button>
+          <p id="sound" class="sound" lang="ta" hidden></p>
           <button id="listen" class="listen" type="button" hidden>♪ Listen</button>
           <p id="audio-status" class="audio-status" role="status" hidden></p>
         </div>
-        <div class="practice">
+        <div id="practice" class="practice" hidden>
           <h2>Find the matching letter</h2>
           <p>Look at the big letter, then tap the one that matches.</p>
           <div class="choices" role="group" aria-label="Letter choices">
