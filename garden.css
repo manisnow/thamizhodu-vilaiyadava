@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #173d33;
+  background: #e9f4dd;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #156cbe; outline-offset: 4px; }
+button[aria-disabled="true"] { cursor: default; }
+[hidden] { display: none !important; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+  max-width: 72rem;
+  margin: auto;
+  padding: 1.25rem clamp(1rem, 5vw, 3rem);
+}
+
+.brand { font-weight: 850; font-size: 1.25rem; }
+.progress {
+  background: #fff;
+  border-radius: 99px;
+  padding: .5rem .9rem;
+  margin: 0;
+  font-size: .875rem;
+  font-weight: 750;
+}
+.progress.complete { background: #c6efac; }
+
+main {
+  padding: clamp(.75rem, 5vw, 3rem) clamp(1rem, 5vw, 3rem) 3rem;
+}
+.lesson {
+  max-width: 61rem;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-radius: 1.75rem;
+  overflow: hidden;
+  background: #fffdf6;
+  box-shadow: 0 1rem 3rem #163e3120;
+}
+.letter-panel {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  background: radial-gradient(ellipse at 20% 105%, #448368 0 24%, transparent 25%),
+    radial-gradient(ellipse at 90% 110%, #326f57 0 35%, transparent 36%), #174d3e;
+  color: #fffdf6;
+}
+h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); margin: 0 0 1.25rem; }
+.letter, .choices button { font-family: "Nirmala UI", "Noto Sans Tamil", Latha, sans-serif; }
+.letter {
+  background: #d9f4ac;
+  border: 5px solid #b8dd85;
+  color: #174d3e;
+  width: 10rem;
+  min-height: 10rem;
+  display: grid;
+  place-items: center;
+  border-radius: 2rem;
+  font-size: 6rem;
+  line-height: 1.2;
+}
+.sound { margin: .7rem 0 1rem; font-weight: 700; }
+.listen, .replay {
+  border: 0;
+  padding: .7rem 1.15rem;
+  min-height: 3rem;
+  border-radius: 99px;
+  background: #ffd772;
+  color: #2f280e;
+  font-weight: 800;
+}
+.listen:hover, .replay:hover { background: #ffca50; }
+.audio-status { min-height: 1.5em; max-width: 24rem; margin: .75rem 0 0; }
+.practice { align-self: center; padding: clamp(1.25rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; margin: 0; }
+.practice p { line-height: 1.5; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; }
+.choices button {
+  min-width: 0;
+  min-height: 4.5rem;
+  border: 2px solid #a7c5a1;
+  border-radius: 1rem;
+  background: white;
+  color: inherit;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+.choices button:hover:not([aria-disabled="true"]) { background: #ecf7e5; }
+.choices button.incorrect { background: #fff0da; border-color: #ad6b22; }
+.choices button.correct { background: #d9f4ac; border-color: #377348; }
+.feedback { min-height: 3em; margin-bottom: .5rem; font-weight: 700; }
+
+@media (max-width: 42rem) {
+  .lesson { grid-template-columns: 1fr; }
+}
