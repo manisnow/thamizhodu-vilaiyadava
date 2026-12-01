@@ -2,7 +2,7 @@
 
 ## Play the Letter Garden prototype
 
-Letter Garden currently offers letter matching for all 12 Tamil vowels and 18 consonants. Completion is saved in the current browser, and the game resumes at the first unfinished letter. The letter picker lets learners revisit any letter.
+Letter Garden offers letter matching for all 12 Tamil vowels and 18 consonants. The game picks an unfinished letter at random and saves completion in the current browser. After all 30 letters are complete, learners can continue with random practice.
 
 The Level 1 specification also calls for Hear & Repeat, Bubble Pop, Match Image, and Flash Cards. Those activities and native pronunciation recordings are pending.
 

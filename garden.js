@@ -6,7 +6,6 @@ const legacyKey = "tamil-world.letter-garden.short-a.completed";
 const progress = document.querySelector("#progress");
 const letterDisplay = document.querySelector("#letter");
 const sound = document.querySelector("#sound");
-const picker = document.querySelector("#letter-picker");
 const feedback = document.querySelector("#feedback");
 const next = document.querySelector("#next");
 const replay = document.querySelector("#replay");
@@ -44,10 +43,15 @@ function updateProgress() {
   progress.classList.toggle("complete", completed.size === letters.length);
 }
 
+function chooseLetter() {
+  const unfinished = letters.filter((letter) => !completed.has(letter));
+  const pool = unfinished.length ? unfinished : letters.filter((letter) => letter !== currentLetter);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
 function openLetter(letter) {
   currentLetter = letter;
   answered = false;
-  picker.value = letter;
   letterDisplay.textContent = letter;
   const group = vowels.includes(letter) ? vowels : consonants;
   sound.textContent = group === vowels ? "உயிர் எழுத்து" : "மெய் எழுத்து";
@@ -60,25 +64,18 @@ function openLetter(letter) {
   if (clip) pronunciation.src = clip;
   next.hidden = replay.hidden = true;
 
-  const index = group.indexOf(letter);
+  const alternatives = group.filter((candidate) => candidate !== letter);
+  const distractors = Array.from({ length: 2 }, () => {
+    const index = Math.floor(Math.random() * alternatives.length);
+    return alternatives.splice(index, 1)[0];
+  });
+  distractors.splice(Math.floor(Math.random() * choices.length), 0, letter);
   for (const [position, choice] of choices.entries()) {
-    const offset = (position + 3 - index % 3) % 3;
-    const value = group[(index + offset) % group.length];
+    const value = distractors[position];
     choice.value = choice.textContent = value;
     choice.removeAttribute("aria-disabled");
     choice.classList.remove("correct", "incorrect");
   }
-}
-
-for (const [label, group] of [["உயிர் எழுத்துகள்", vowels], ["மெய் எழுத்துகள்", consonants]]) {
-  const options = document.createElement("optgroup");
-  options.label = label;
-  for (const letter of group) {
-    const option = document.createElement("option");
-    option.value = option.textContent = letter;
-    options.append(option);
-  }
-  picker.append(options);
 }
 
 for (const choice of choices) {
@@ -104,17 +101,13 @@ for (const choice of choices) {
     }
     for (const option of choices) option.setAttribute("aria-disabled", "true");
     choice.classList.add("correct");
-    next.hidden = completed.size === letters.length;
+    next.hidden = false;
     replay.hidden = false;
   });
 }
 
-picker.addEventListener("change", () => openLetter(picker.value));
 next.addEventListener("click", () => {
-  const start = letters.indexOf(currentLetter) + 1;
-  const nextLetter = [...letters.slice(start), ...letters.slice(0, start)]
-    .find((letter) => !completed.has(letter));
-  if (nextLetter) openLetter(nextLetter);
+  openLetter(chooseLetter());
   choices[0].focus();
 });
 replay.addEventListener("click", () => {
@@ -137,4 +130,4 @@ listen.addEventListener("click", async () => {
 });
 
 updateProgress();
-openLetter(letters.find((letter) => !completed.has(letter)) ?? letters[0]);
+openLetter(chooseLetter());
