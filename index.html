@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Practice 30 Tamil letters in Letter Garden.">
     <title>Letter Garden · Tamil World</title>
-    <link rel="stylesheet" href="garden.css?v=butterfly-garden">
-    <script src="garden.js?v=butterfly-garden" defer></script>
+    <link rel="stylesheet" href="garden.css?v=catch">
+    <script src="garden.js?v=catch" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -21,16 +21,16 @@
             <span class="frog" aria-hidden="true">🐸</span>
             <button id="letter" class="letter" type="button" lang="ta" hidden></button>
           </div>
-          <p id="welcome" class="welcome">Help the frog find matching Tamil letters!</p>
           <button id="start" class="listen" type="button">Start playing</button>
-          <p id="sound" class="sound" lang="ta" hidden></p>
           <button id="listen" class="listen" type="button" hidden>♪ Listen</button>
           <p id="audio-status" class="audio-status" role="status" hidden></p>
         </div>
         <div id="practice" class="practice" hidden>
-          <h2>Find the matching letter</h2>
-          <p>Tap the butterfly carrying the frog’s letter.</p>
-          <div class="choices" role="group" aria-label="Letter choices">
+          <div class="catch-heading">
+            <h2>Catch the letter!</h2>
+            <button id="pause-flight" type="button" aria-label="Pause butterflies" aria-pressed="false"><span aria-hidden="true">⏸</span></button>
+          </div>
+          <div class="choices" role="group" aria-label="Butterflies carrying letter choices">
             <button type="button" lang="ta"><span class="butterfly-flight"><span class="butterfly" aria-hidden="true">🦋</span><span class="carried-letter"></span></span></button>
             <button type="button" lang="ta"><span class="butterfly-flight"><span class="butterfly" aria-hidden="true">🦋</span><span class="carried-letter"></span></span></button>
             <button type="button" lang="ta"><span class="butterfly-flight"><span class="butterfly" aria-hidden="true">🦋</span><span class="carried-letter"></span></span></button>
@@ -40,7 +40,6 @@
             <p id="feedback" class="feedback" role="status"></p>
           </div>
           <button id="next" class="replay" type="button" hidden>Next letter</button>
-          <button id="replay" class="replay" type="button" hidden>Practice again</button>
         </div>
       </section>
     </main>

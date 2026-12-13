@@ -8,15 +8,13 @@ const storageKey = "tamil-world.letter-garden.completed";
 const legacyKey = "tamil-world.letter-garden.short-a.completed";
 const progress = document.querySelector("#progress");
 const start = document.querySelector("#start");
-const welcome = document.querySelector("#welcome");
 const frogStage = document.querySelector("#frog-stage");
 const flower = document.querySelector("#flower");
 const practice = document.querySelector("#practice");
 const letterDisplay = document.querySelector("#letter");
-const sound = document.querySelector("#sound");
 const feedback = document.querySelector("#feedback");
 const next = document.querySelector("#next");
-const replay = document.querySelector("#replay");
+const pauseFlight = document.querySelector("#pause-flight");
 const listen = document.querySelector("#listen");
 const audioStatus = document.querySelector("#audio-status");
 const choices = [...document.querySelectorAll(".choices button")];
@@ -69,14 +67,13 @@ function openLetter(letter) {
   answered = false;
   letterDisplay.textContent = letter;
   const group = vowels.includes(letter) ? vowels : consonants;
-  sound.textContent = group === vowels ? "உயிர் எழுத்து" : "மெய் எழுத்து";
   feedback.textContent = "";
   flower.hidden = true;
   audioRequest++;
   pronunciation.pause();
   speech?.cancel();
   audioStatus.textContent = "";
-  next.hidden = replay.hidden = true;
+  next.hidden = true;
 
   const alternatives = group.filter((candidate) => candidate !== letter);
   const distractors = Array.from({ length: 2 }, () => {
@@ -111,7 +108,7 @@ for (const choice of choices) {
     for (const option of choices) option.classList.remove("incorrect");
     if (choice.value !== currentLetter) {
       choice.classList.add("incorrect");
-      feedback.textContent = "Try another one. Look at the frog’s letter!";
+      feedback.textContent = "Try again!";
       return;
     }
 
@@ -122,7 +119,7 @@ for (const choice of choices) {
       localStorage.setItem(storageKey, JSON.stringify([...completed]));
       feedback.textContent = practiceLetters.every((letter) => completed.has(letter))
         ? `You matched all ${practiceLetters.length} letters!`
-        : "You found it! A flower bloomed.";
+        : "You caught it!";
     } catch {
       feedback.textContent = "You found it! This browser couldn’t save your progress.";
     }
@@ -131,7 +128,6 @@ for (const choice of choices) {
     flower.hidden = false;
     hopWithLetter();
     next.hidden = false;
-    replay.hidden = false;
     next.focus();
   });
 }
@@ -140,9 +136,10 @@ next.addEventListener("click", () => {
   openLetter(chooseLetter());
   choices[0].focus();
 });
-replay.addEventListener("click", () => {
-  openLetter(currentLetter);
-  choices[0].focus();
+pauseFlight.addEventListener("click", () => {
+  const paused = pauseFlight.getAttribute("aria-pressed") !== "true";
+  pauseFlight.setAttribute("aria-pressed", String(paused));
+  pauseFlight.querySelector("span").textContent = paused ? "▶" : "⏸";
 });
 
 pronunciation.addEventListener("ended", () => {
@@ -180,8 +177,8 @@ async function playLetter() {
 }
 
 start.addEventListener("click", () => {
-  start.hidden = welcome.hidden = true;
-  letterDisplay.hidden = sound.hidden = listen.hidden = audioStatus.hidden = practice.hidden = false;
+  start.hidden = true;
+  letterDisplay.hidden = listen.hidden = audioStatus.hidden = practice.hidden = false;
   openLetter(chooseLetter());
   letterDisplay.focus({ preventScroll: true });
 });

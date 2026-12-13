@@ -79,7 +79,6 @@ h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); margin: 0 0 1.25rem; }
   margin-bottom: -.75rem;
   pointer-events: none;
 }
-.welcome { max-width: 23ch; line-height: 1.45; }
 .letter, .choices button { font-family: "Nirmala UI", "Noto Sans Tamil", Latha, sans-serif; }
 .letter {
   background: #d9f4ac;
@@ -95,7 +94,7 @@ h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); margin: 0 0 1.25rem; }
   line-height: 1.35;
   box-shadow: 0 .35rem 0 #102e2770;
 }
-.sound { margin: .7rem 0 1rem; font-weight: 700; }
+#listen { margin-top: 1rem; }
 .listen, .replay {
   border: 0;
   padding: .7rem 1.15rem;
@@ -109,32 +108,51 @@ h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); margin: 0 0 1.25rem; }
 .audio-status { min-height: 1.5em; max-width: 24rem; margin: .75rem 0 0; }
 .practice { align-self: center; padding: clamp(1.25rem, 5vw, 3.5rem); }
 h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; margin: 0; }
-.practice p { line-height: 1.5; }
-.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; }
-.choices button {
-  min-width: 0;
-  min-height: clamp(6.75rem, 16vw, 8rem);
-  padding-inline: .2rem;
+.catch-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .6rem; }
+#pause-flight {
+  flex: 0 0 2.75rem;
+  min-height: 2.75rem;
   border: 2px solid #a7c5a1;
-  border-radius: 1rem;
-  background: #ecf6ff;
+  border-radius: .7rem;
+  background: #fffdf1;
   color: inherit;
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  box-shadow: 0 .25rem 0 #d9e7cf;
 }
+#pause-flight[aria-pressed="true"] { background: #d9f4ac; }
+.choices {
+  position: relative;
+  min-height: clamp(15rem, 40vw, 20rem);
+  border: 2px solid #afd6bd;
+  border-radius: 1.2rem;
+  background: radial-gradient(ellipse at 20% 112%, #c9ecc0 0 27%, transparent 28%),
+    radial-gradient(ellipse at 85% 112%, #d8f1c7 0 34%, transparent 35%), #e4f7ff;
+}
+.choices button {
+  position: absolute;
+  top: 24%;
+  left: 22%;
+  transform: translate(-50%, -50%);
+  min-width: 4.5rem;
+  min-height: 4.75rem;
+  padding: .15rem;
+  border: 2px solid transparent;
+  border-radius: .8rem;
+  background: transparent;
+  color: inherit;
+  font-size: clamp(1.55rem, 5vw, 2.15rem);
+  animation: butterfly-flight 13.5s linear infinite;
+}
+.choices button:nth-child(2) { left: 78%; animation-delay: -4.5s; }
+.choices button:nth-child(3) { top: 76%; left: 50%; animation-delay: -9s; }
 .butterfly-flight {
   display: grid;
   justify-items: center;
   pointer-events: none;
-  animation: butterfly-flight 2s ease-in-out 2 alternate;
 }
-.choices button:nth-child(2) .butterfly-flight { animation-delay: -.7s; }
-.choices button:nth-child(3) .butterfly-flight { animation-delay: -1.3s; }
 .butterfly {
   z-index: 1;
   font-size: clamp(1.65rem, 6vw, 2.4rem);
   line-height: 1;
-  animation: butterfly-wings .65s ease-in-out 6 alternate;
+  animation: butterfly-wings .65s ease-in-out infinite alternate;
 }
 .carried-letter {
   display: block;
@@ -146,23 +164,31 @@ h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; margin: 0; }
   background: #fffdf1;
   line-height: 1.35;
 }
-.choices button[aria-disabled="true"] .butterfly-flight,
-.choices button[aria-disabled="true"] .butterfly { animation: none; }
+.practice:has(#pause-flight[aria-pressed="true"]) .choices button,
+.practice:has(#pause-flight[aria-pressed="true"]) .butterfly,
+.choices button[aria-disabled="true"],
+.choices button[aria-disabled="true"] .butterfly,
+.choices button:focus-visible { animation-play-state: paused; }
 @keyframes butterfly-flight {
-  from { transform: translate(-.1rem, .2rem) rotate(-3deg); }
-  to { transform: translate(.1rem, -.25rem) rotate(3deg); }
+  0%, 100% { left: 22%; top: 24%; }
+  17% { left: 50%; top: 18%; }
+  33% { left: 78%; top: 24%; }
+  50% { left: 78%; top: 76%; }
+  67% { left: 50%; top: 82%; }
+  83% { left: 22%; top: 76%; }
 }
 @keyframes butterfly-wings {
   from { transform: scaleX(.82); }
   to { transform: scaleX(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .butterfly-flight, .butterfly { animation: none; }
+  .choices button, .butterfly { animation: none; }
+  #pause-flight { display: none; }
 }
-.choices button:hover:not([aria-disabled="true"]) { background: #ecf7e5; }
+.choices button:hover:not([aria-disabled="true"]) .carried-letter { border-color: #377348; }
 .choices button.incorrect { background: #fff0da; border-color: #ad6b22; }
 .choices button.correct { background: #d9f4ac; border-color: #377348; }
-.answer-result { display: flex; align-items: center; gap: .6rem; min-height: 4.5rem; }
+.answer-result { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; }
 .feedback { margin: .65rem 0; font-weight: 700; }
 .flower { font-size: 2rem; }
 #next { background: #18654b; color: white; }
