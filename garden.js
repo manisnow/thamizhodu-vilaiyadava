@@ -28,8 +28,14 @@ let audioRequest = 0;
 let utterance;
 let currentLetter;
 let answered = false;
+let successAudio;
+const cheer = "அருமை! பிடிச்சிட்ட!";
 const speech = window.speechSynthesis;
 speech?.getVoices();
+
+function getTamilVoice() {
+  return speech?.getVoices().find((voice) => /^ta(?:[-_]|$)/i.test(voice.lang));
+}
 
 function loadProgress() {
   const completed = new Set();
@@ -67,6 +73,7 @@ function openLetter(letter) {
   letterDisplay.textContent = letter;
   const group = vowels.includes(letter) ? vowels : consonants;
   feedback.textContent = "";
+  feedback.lang = "en";
   flower.hidden = true;
   audioRequest++;
   pronunciation.pause();
@@ -100,8 +107,56 @@ function hopWithLetter() {
   ], { duration: 350, easing: "ease-in-out" });
 }
 
+async function playSuccessChime() {
+  const AudioContext = window.AudioContext ?? window.webkitAudioContext;
+  if (!AudioContext) return;
+  try {
+    successAudio ??= new AudioContext();
+    if (successAudio.state === "suspended") await successAudio.resume();
+    for (const [index, frequency] of [523.25, 659.25, 783.99].entries()) {
+      const note = successAudio.createOscillator();
+      const gain = successAudio.createGain();
+      const time = successAudio.currentTime + index * 0.085;
+      note.frequency.value = frequency;
+      gain.gain.setValueAtTime(0, time);
+      gain.gain.linearRampToValueAtTime(0.08, time + 0.02);
+      gain.gain.linearRampToValueAtTime(0, time + 0.18);
+      note.connect(gain).connect(successAudio.destination);
+      note.start(time);
+      note.stop(time + 0.18);
+    }
+  } catch {
+    // The visual celebration still works when the browser blocks sound.
+  }
+}
+
+function playCheer() {
+  audioRequest++;
+  pronunciation.pause();
+  speech?.cancel();
+  const voice = getTamilVoice();
+  if (!voice || !window.SpeechSynthesisUtterance) {
+    playSuccessChime();
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve) => {
+    const fallbackTimer = setTimeout(resolve, 3200);
+    const finish = () => {
+      clearTimeout(fallbackTimer);
+      resolve();
+    };
+    utterance = new window.SpeechSynthesisUtterance(cheer);
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+    utterance.onend = finish;
+    utterance.onerror = finish;
+    speech.speak(utterance);
+  });
+}
+
 for (const choice of choices) {
-  choice.addEventListener("click", () => {
+  choice.addEventListener("click", async () => {
     if (answered) return;
     for (const option of choices) option.classList.remove("incorrect");
     if (choice.value !== currentLetter) {
@@ -117,9 +172,10 @@ for (const choice of choices) {
     updateProgress();
     try {
       localStorage.setItem(storageKey, JSON.stringify([...completed]));
+      feedback.lang = "ta";
       feedback.textContent = finishedRound
-        ? `You matched all ${practiceLetters.length} letters!`
-        : "You caught it!";
+        ? `அருமை! ${practiceLetters.length} எழுத்துகளையும் பிடிச்சிட்ட!`
+        : cheer;
     } catch {
       feedback.textContent = "You found it! This browser couldn’t save your progress.";
     }
@@ -127,10 +183,12 @@ for (const choice of choices) {
     choice.classList.add("correct");
     flower.hidden = false;
     hopWithLetter();
-    setTimeout(() => {
-      if (choice.matches(":focus-visible")) letterDisplay.focus({ preventScroll: true });
-      openLetter(chooseLetter());
-    }, finishedRound ? 2500 : 1400);
+    await Promise.all([
+      playCheer(),
+      new Promise((resolve) => setTimeout(resolve, finishedRound ? 2500 : 1400)),
+    ]);
+    if (choice.matches(":focus-visible")) letterDisplay.focus({ preventScroll: true });
+    openLetter(chooseLetter());
   });
 }
 
@@ -144,6 +202,7 @@ pronunciation.addEventListener("ended", () => {
   audioStatus.textContent = "";
 });
 async function playLetter() {
+  if (answered) return;
   const request = ++audioRequest;
   const clip = recordings.get(currentLetter);
   audioStatus.textContent = "";
@@ -158,7 +217,7 @@ async function playLetter() {
     }
   }
 
-  const voice = speech?.getVoices().find((candidate) => /^ta(?:[-_]|$)/i.test(candidate.lang));
+  const voice = getTamilVoice();
   if (!voice || !window.SpeechSynthesisUtterance) {
     audioStatus.textContent = "Tamil audio needs a Tamil voice on this device.";
     return;
