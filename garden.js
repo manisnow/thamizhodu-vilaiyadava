@@ -29,7 +29,7 @@ let utterance;
 let currentLetter;
 let answered = false;
 let successAudio;
-const cheer = "அருமை! பிடிச்சிட்ட!";
+const cheer = "அருமையா புடிச்சிட்டியே!";
 const speech = window.speechSynthesis;
 speech?.getVoices();
 
@@ -174,7 +174,7 @@ for (const choice of choices) {
       localStorage.setItem(storageKey, JSON.stringify([...completed]));
       feedback.lang = "ta";
       feedback.textContent = finishedRound
-        ? `அருமை! ${practiceLetters.length} எழுத்துகளையும் பிடிச்சிட்ட!`
+        ? `அருமை! ${practiceLetters.length} எழுத்துகளையும் புடிச்சிட்டியே!`
         : cheer;
     } catch {
       feedback.textContent = "You found it! This browser couldn’t save your progress.";
