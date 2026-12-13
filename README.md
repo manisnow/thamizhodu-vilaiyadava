@@ -2,24 +2,24 @@
 
 ## Play the Letter Garden prototype
 
-Letter Garden offers letter matching for all 12 Tamil vowels and 18 consonants. The game picks an unfinished letter at random and saves completion in the current browser. After all 30 letters are complete, learners can continue with random practice.
+Letter Garden offers all 247 Tamil letters, including 12 vowels, 18 consonants, ஆய்த எழுத்து (ஃ), and 216 உயிர்மெய்யெழுத்துகள். The picker also offers individual உயிர்மெய் families. The game picks unfinished letters at random and saves progress in the browser.
 
 The Level 1 specification also calls for Hear & Repeat, Bubble Pop, Match Image, and Flash Cards. Those activities are pending.
 
-Tap **Start playing** to enable audio. All 30 letters use bundled recordings in both levels. Tap the large letter or **Listen** to repeat it. [Consonant audio credits](mei-recordings/README.md)
+The first 31 letters and 34 உயிர்மெய் letters have bundled recordings. The other 182 use the device’s Tamil voice when available. Level 2 uses only recorded letters on devices without a Tamil voice. Tap **Listen** to replay. [Consonant audio credits](mei-recordings/README.md) · [Aytham and uyirmei audio credits](extra-recordings/README.md)
 
 To test the 12 vowel recordings in order of play without encountering consonants, open `http://127.0.0.1:8000/?practice=vowels`.
 
-Choose **மெய்யெழுத்துகள்** to practice the 18 consonants on their own, or open `http://127.0.0.1:8000/?practice=consonants`. Consonant practice counts toward the same saved progress as the full game.
+Choose **மெய்யெழுத்துகள்** to practice the 18 consonants on their own, or open `http://127.0.0.1:8000/?practice=consonants` to preselect them. Each letter counts toward the same saved progress for its level across all sets.
 
-In Level 1, children see the prompt letter. Completing all letters in the selected mode unlocks Level 2, where they listen and catch the matching letter. Listening progress is saved separately.
+Choose **See & Catch** for Level 1, or **Listen & Catch** for Level 2. Listening progress is saved separately.
 
 The game uses static HTML, CSS, and JavaScript. Open `index.html` in a browser for a quick preview. To test progress on a local web origin, you can optionally run `python -m http.server 8000 --bind 127.0.0.1` and visit `http://127.0.0.1:8000/`.
 
 ### Deploy to GitHub Pages
 
 1. Use the public GitHub repository `manisnow/thamizhodu-vilaiyadava`.
-2. Upload `index.html`, `garden.css`, `garden.js`, `uyir-ezhuthukkal-cleaned/`, and `mei-recordings/` to the root of the `main` branch.
+2. Upload `index.html`, `garden.css`, `garden.js`, `uyir-ezhuthukkal-cleaned/`, `mei-recordings/`, and `extra-recordings/` to the root of the `main` branch.
 3. In the repository's **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then click **Save**.
 4. Open `https://manisnow.github.io/thamizhodu-vilaiyadava/` after the deployment finishes.
 

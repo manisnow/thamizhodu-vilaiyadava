@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Practice 30 Tamil letters in Letter Garden.">
+    <meta name="description" content="Practice all 247 Tamil letters in Letter Garden.">
     <title>Letter Garden · Tamil World</title>
-    <link rel="stylesheet" href="garden.css?v=mei-practice">
-    <script src="garden.js?v=mei-recordings" defer></script>
+    <link rel="stylesheet" href="garden.css?v=full-alphabet">
+    <script src="garden.js?v=full-alphabet" defer></script>
   </head>
   <body>
     <header class="topbar">
       <span class="brand"><span aria-hidden="true">🌱</span> Tamil World</span>
-      <p id="progress" class="progress">0 of 30 letters complete</p>
+      <p id="progress" class="progress" hidden></p>
     </header>
     <main>
       <section class="lesson" aria-labelledby="title">
@@ -21,9 +21,29 @@
             <span class="frog" aria-hidden="true">🐸</span>
             <button id="letter" class="letter" type="button" lang="ta" hidden></button>
           </div>
-          <div id="start-options" class="start-options" role="group" aria-label="Practice mode">
-            <button id="start" class="listen" type="button">Start playing</button>
-            <button id="start-mei" class="listen" type="button" lang="ta">மெய்யெழுத்துகள்</button>
+          <div id="start-options" class="start-options">
+            <label for="letter-set">Choose letters</label>
+            <select id="letter-set">
+              <option value="basics">First 31 letters</option>
+              <option value="all">All 247 letters</option>
+              <option value="vowels" lang="ta">உயிரெழுத்துகள்</option>
+              <option value="consonants" lang="ta">மெய்யெழுத்துகள்</option>
+              <option value="aytham" lang="ta">ஆய்த எழுத்து · ஃ</option>
+              <option value="compounds" lang="ta">உயிர்மெய்யெழுத்துகள்</option>
+            </select>
+            <div class="level-options" role="group" aria-label="Choose a level">
+              <button id="start" class="level-choice" type="button">
+                <span class="level-icon" aria-hidden="true">👀</span>
+                <span>Level 1</span>
+                <strong>See &amp; Catch</strong>
+              </button>
+              <button id="start-listening" class="level-choice" type="button">
+                <span class="level-icon" aria-hidden="true">🎧</span>
+                <span>Level 2</span>
+                <strong>Listen &amp; Catch</strong>
+              </button>
+            </div>
+            <p id="setup-status" role="status"></p>
           </div>
           <button id="listen" class="listen" type="button" hidden>♪ Listen</button>
           <p id="audio-status" class="audio-status" role="status" hidden></p>
@@ -42,7 +62,8 @@
             <span id="flower" class="flower" aria-hidden="true" hidden>🌼</span>
             <p id="feedback" class="feedback" role="status"></p>
           </div>
-          <button id="switch-level" class="listen" type="button" hidden>Level 2 · Listen and catch</button>
+          <button id="level-menu" class="listen" type="button">Choose a level</button>
+          <p id="mode-note" role="status" hidden></p>
         </div>
       </section>
     </main>

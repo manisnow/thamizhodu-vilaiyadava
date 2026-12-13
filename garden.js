@@ -1,21 +1,34 @@
 const vowels = "அ ஆ இ ஈ உ ஊ எ ஏ ஐ ஒ ஓ ஔ".split(" ");
 const consonants = "க் ங் ச் ஞ் ட் ண் த் ந் ப் ம் ய் ர் ல் வ் ழ் ள் ற் ன்".split(" ");
-const letters = [...vowels, ...consonants];
+const aytham = "ஃ";
+const vowelSigns = ["", "ா", "ி", "ீ", "ு", "ூ", "ெ", "ே", "ை", "ொ", "ோ", "ௌ"];
+const families = new Map(consonants.map(([base]) => [
+  base, vowelSigns.map((sign) => base + sign),
+]));
+const compounds = [...families.values()].flat();
+const basics = [...vowels, ...consonants, aytham];
+const letters = [...basics, ...compounds];
+const letterSets = new Map([
+  ["basics", basics], ["all", letters], ["vowels", vowels], ["consonants", consonants],
+  ["aytham", [aytham]], ["compounds", compounds], ...families,
+]);
 const practiceMode = new URLSearchParams(window.location.search).get("practice");
-const defaultLetters = new Map([["vowels", vowels], ["consonants", consonants]]).get(practiceMode) ?? letters;
-let practiceLetters = defaultLetters;
+let practiceLetters = basics;
 const storageKey = "tamil-world.letter-garden.completed";
 const listeningKey = "tamil-world.letter-garden.listening-completed";
 const legacyKey = "tamil-world.letter-garden.short-a.completed";
 const progress = document.querySelector("#progress");
 const start = document.querySelector("#start");
-const startMei = document.querySelector("#start-mei");
+const startListening = document.querySelector("#start-listening");
 const startOptions = document.querySelector("#start-options");
+const letterSet = document.querySelector("#letter-set");
+const setupStatus = document.querySelector("#setup-status");
 const frogStage = document.querySelector("#frog-stage");
 const flower = document.querySelector("#flower");
 const practice = document.querySelector("#practice");
 const levelTitle = document.querySelector("#level-title");
-const switchLevel = document.querySelector("#switch-level");
+const levelMenu = document.querySelector("#level-menu");
+const modeNote = document.querySelector("#mode-note");
 const letterDisplay = document.querySelector("#letter");
 const feedback = document.querySelector("#feedback");
 const pauseFlight = document.querySelector("#pause-flight");
@@ -35,6 +48,45 @@ for (const [letter, label] of [
   ["ற்", "rra"], ["ன்", "na3"],
 ]) {
   recordings.set(letter, `mei-recordings/mei-${label}.mp3`);
+}
+for (const [letter, file] of [
+  ["ஃ", "aytham.mp3"],
+  ["ஞ", "uyirmei-nya-a.mp3"],
+  ["ட", "uyirmei-ta-a.mp3"],
+  ["ப", "uyirmei-pa-a.mp3"],
+  ["கா", "uyirmei-ka-aa.mp3"],
+  ["கு", "uyirmei-ka-u.mp3"],
+  ["கூ", "uyirmei-ka-uu.mp3"],
+  ["கை", "uyirmei-ka-ai.mp3"],
+  ["கோ", "uyirmei-ka-oo.mp3"],
+  ["சா", "uyirmei-sa-aa.mp3"],
+  ["சே", "uyirmei-sa-ee.mp3"],
+  ["சோ", "uyirmei-sa-oo.mp3"],
+  ["தீ", "uyirmei-tha-ii.mp3"],
+  ["து", "uyirmei-tha-u.mp3"],
+  ["தூ", "uyirmei-tha-uu.mp3"],
+  ["தெ", "uyirmei-tha-e.mp3"],
+  ["தை", "uyirmei-tha-ai.mp3"],
+  ["நா", "uyirmei-na2-aa.mp3"],
+  ["நீ", "uyirmei-na2-ii.mp3"],
+  ["நூ", "uyirmei-na2-uu.mp3"],
+  ["நை", "uyirmei-na2-ai.mp3"],
+  ["நொ", "uyirmei-na2-o.mp3"],
+  ["நோ", "uyirmei-na2-oo.mp3"],
+  ["நௌ", "uyirmei-na2-au.mp3"],
+  ["பா", "uyirmei-pa-aa.mp3"],
+  ["பீ", "uyirmei-pa-ii.mp3"],
+  ["பூ", "uyirmei-pa-uu.mp3"],
+  ["பை", "uyirmei-pa-ai.mp3"],
+  ["மா", "uyirmei-ma-aa.mp3"],
+  ["மீ", "uyirmei-ma-ii.mp3"],
+  ["மு", "uyirmei-ma-u.mp3"],
+  ["மூ", "uyirmei-ma-uu.mp3"],
+  ["மே", "uyirmei-ma-ee.mp3"],
+  ["மை", "uyirmei-ma-ai.mp3"],
+  ["வா", "uyirmei-va-aa.mp3"],
+]) {
+  recordings.set(letter, `extra-recordings/${file}`);
 }
 const pronunciation = new Audio();
 pronunciation.preload = "none";
@@ -101,6 +153,7 @@ function updateProgress() {
 
 function chooseLetter() {
   const unfinished = practiceLetters.filter((letter) => !completed.has(letter));
+  if (practiceLetters.length === 1) return practiceLetters[0];
   const pool = unfinished.length ? unfinished : practiceLetters.filter((letter) => letter !== currentLetter);
   return pool[Math.floor(Math.random() * pool.length)];
 }
@@ -117,9 +170,11 @@ function openLetter(letter) {
   answered = false;
   heardPrompt = !listening;
   letterDisplay.textContent = listening ? "" : letter;
-  switchLevel.hidden = !practiceLetters.every((item) => visualProgress.has(item));
-  switchLevel.disabled = false;
-  const group = vowels.includes(letter) ? vowels : consonants;
+  const compound = compounds.includes(letter);
+  letterDisplay.classList.toggle("compound-letter", compound);
+  practice.classList.toggle("compound-choices", compound);
+  levelMenu.disabled = false;
+  const group = distractorGroup(letter);
   feedback.textContent = "";
   feedback.lang = "en";
   flower.hidden = true;
@@ -143,6 +198,12 @@ function openLetter(letter) {
   setChoicesEnabled(heardPrompt);
   hopWithLetter();
   playLetter();
+}
+
+function distractorGroup(letter) {
+  if (vowels.includes(letter) || letter === aytham) return vowels;
+  if (consonants.includes(letter)) return consonants;
+  return families.get(letter[0]);
 }
 
 function hopWithLetter() {
@@ -214,7 +275,7 @@ for (const choice of choices) {
     }
 
     answered = true;
-    switchLevel.disabled = true;
+    levelMenu.disabled = true;
     const newMatch = !completed.has(currentLetter);
     completed.add(currentLetter);
     const finishedRound = newMatch && practiceLetters.every((letter) => completed.has(letter));
@@ -295,29 +356,54 @@ async function playLetter() {
   speech.speak(utterance);
 }
 
-function startPractice(selectedLetters) {
-  practiceLetters = selectedLetters;
-  updateProgress();
-  startOptions.hidden = true;
-  letterDisplay.hidden = listen.hidden = audioStatus.hidden = practice.hidden = false;
-  openLetter(chooseLetter());
-  letterDisplay.focus({ preventScroll: true });
-}
+function startPractice(listenOnly) {
+  const selectedLetters = letterSets.get(letterSet.value) ?? basics;
+  const hasTamilVoice = Boolean(getTamilVoice() && window.SpeechSynthesisUtterance);
+  const playable = listenOnly && !hasTamilVoice
+    ? selectedLetters.filter((letter) => recordings.has(letter))
+    : selectedLetters;
+  if (!playable.length) {
+    setupStatus.textContent = "This set needs a Tamil voice for Level 2. Try Level 1 or change sets.";
+    return;
+  }
 
-start.addEventListener("click", () => startPractice(defaultLetters));
-startMei.addEventListener("click", () => startPractice(consonants));
-startMei.hidden = defaultLetters === consonants;
-switchLevel.addEventListener("click", () => {
-  listening = !listening;
+  listening = listenOnly;
   completed = listening ? listeningProgress : visualProgress;
-  levelTitle.textContent = listening ? "Level 2 · Listen and catch" : "Level 1 · See and catch";
-  switchLevel.textContent = listening ? "Back to Level 1" : "Level 2 · Listen and catch";
-  letterDisplay.hidden = listening;
+  practiceLetters = playable;
+  levelTitle.textContent = listening ? "Level 2 · Listen & Catch" : "Level 1 · See & Catch";
+  modeNote.hidden = playable.length === selectedLetters.length;
+  modeNote.textContent = modeNote.hidden ? "" : "Playing the letters with recordings on this device.";
   updateProgress();
+  progress.hidden = false;
+  setupStatus.textContent = "";
+  startOptions.hidden = true;
+  letterDisplay.hidden = listening;
+  listen.hidden = audioStatus.hidden = practice.hidden = false;
   openLetter(chooseLetter());
   (listening ? listen : letterDisplay).focus({ preventScroll: true });
+}
+
+const familyOptions = document.createElement("optgroup");
+familyOptions.label = "உயிர்மெய் வரிசைகள்";
+familyOptions.lang = "ta";
+for (const [base, family] of families) {
+  const option = document.createElement("option");
+  option.value = base;
+  option.textContent = `${family[0]} வரிசை`;
+  familyOptions.append(option);
+}
+letterSet.append(familyOptions);
+letterSet.value = letterSets.has(practiceMode) ? practiceMode : "basics";
+letterSet.addEventListener("change", () => { setupStatus.textContent = ""; });
+start.addEventListener("click", () => startPractice(false));
+startListening.addEventListener("click", () => startPractice(true));
+levelMenu.addEventListener("click", () => {
+  audioRequest++;
+  pronunciation.pause();
+  speech?.cancel();
+  practice.hidden = letterDisplay.hidden = listen.hidden = audioStatus.hidden = progress.hidden = true;
+  startOptions.hidden = false;
+  letterSet.focus({ preventScroll: true });
 });
 listen.addEventListener("click", playLetter);
 letterDisplay.addEventListener("click", playLetter);
-
-updateProgress();
