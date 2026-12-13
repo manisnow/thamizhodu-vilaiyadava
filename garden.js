@@ -1,13 +1,15 @@
 const vowels = "அ ஆ இ ஈ உ ஊ எ ஏ ஐ ஒ ஓ ஔ".split(" ");
 const consonants = "க் ங் ச் ஞ் ட் ண் த் ந் ப் ம் ய் ர் ல் வ் ழ் ள் ற் ன்".split(" ");
 const letters = [...vowels, ...consonants];
-const practiceLetters = new URLSearchParams(window.location.search).get("practice") === "vowels"
-  ? vowels
-  : letters;
+const practiceMode = new URLSearchParams(window.location.search).get("practice");
+const defaultLetters = new Map([["vowels", vowels], ["consonants", consonants]]).get(practiceMode) ?? letters;
+let practiceLetters = defaultLetters;
 const storageKey = "tamil-world.letter-garden.completed";
 const legacyKey = "tamil-world.letter-garden.short-a.completed";
 const progress = document.querySelector("#progress");
 const start = document.querySelector("#start");
+const startMei = document.querySelector("#start-mei");
+const startOptions = document.querySelector("#start-options");
 const frogStage = document.querySelector("#frog-stage");
 const flower = document.querySelector("#flower");
 const practice = document.querySelector("#practice");
@@ -254,12 +256,18 @@ async function playLetter() {
   speech.speak(utterance);
 }
 
-start.addEventListener("click", () => {
-  start.hidden = true;
+function startPractice(selectedLetters) {
+  practiceLetters = selectedLetters;
+  updateProgress();
+  startOptions.hidden = true;
   letterDisplay.hidden = listen.hidden = audioStatus.hidden = practice.hidden = false;
   openLetter(chooseLetter());
   letterDisplay.focus({ preventScroll: true });
-});
+}
+
+start.addEventListener("click", () => startPractice(defaultLetters));
+startMei.addEventListener("click", () => startPractice(consonants));
+startMei.hidden = defaultLetters === consonants;
 listen.addEventListener("click", playLetter);
 letterDisplay.addEventListener("click", playLetter);
 

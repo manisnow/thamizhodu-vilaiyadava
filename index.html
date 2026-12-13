@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Practice 30 Tamil letters in Letter Garden.">
     <title>Letter Garden · Tamil World</title>
-    <link rel="stylesheet" href="garden.css?v=bloom">
-    <script src="garden.js?v=nellai-cheers" defer></script>
+    <link rel="stylesheet" href="garden.css?v=mei-practice">
+    <script src="garden.js?v=mei-practice" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -21,7 +21,10 @@
             <span class="frog" aria-hidden="true">🐸</span>
             <button id="letter" class="letter" type="button" lang="ta" hidden></button>
           </div>
-          <button id="start" class="listen" type="button">Start playing</button>
+          <div id="start-options" class="start-options" role="group" aria-label="Practice mode">
+            <button id="start" class="listen" type="button">Start playing</button>
+            <button id="start-mei" class="listen" type="button" lang="ta">மெய்யெழுத்துகள்</button>
+          </div>
           <button id="listen" class="listen" type="button" hidden>♪ Listen</button>
           <p id="audio-status" class="audio-status" role="status" hidden></p>
         </div>

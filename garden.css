@@ -214,7 +214,15 @@ h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .choices button.correct .butterfly-flight::after { content: none; }
 }
-#start { margin-bottom: 1rem; }
+.start-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65rem;
+  margin: .9rem 0 1rem;
+}
+#start-mei { background: #d9f4ac; }
+#start-mei:hover { background: #c5e98f; }
 
 @media (max-width: 42rem) {
   .lesson { grid-template-columns: 1fr; }
