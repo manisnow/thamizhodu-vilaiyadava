@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Practice 30 Tamil letters in Letter Garden.">
     <title>Letter Garden · Tamil World</title>
-    <link rel="stylesheet" href="garden.css?v=letter-fit">
-    <script src="garden.js?v=recorded-vowels-2" defer></script>
+    <link rel="stylesheet" href="garden.css?v=frog-garden">
+    <script src="garden.js?v=frog-garden" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -17,21 +17,28 @@
       <section class="lesson" aria-labelledby="title">
         <div class="letter-panel">
           <h1 id="title">Letter Garden</h1>
+          <div id="frog-stage" class="frog-stage">
+            <span class="frog" aria-hidden="true">🐸</span>
+            <button id="letter" class="letter" type="button" lang="ta" hidden></button>
+          </div>
+          <p id="welcome" class="welcome">Help the frog find matching Tamil letters!</p>
           <button id="start" class="listen" type="button">Start playing</button>
-          <button id="letter" class="letter" type="button" lang="ta" hidden></button>
           <p id="sound" class="sound" lang="ta" hidden></p>
           <button id="listen" class="listen" type="button" hidden>♪ Listen</button>
           <p id="audio-status" class="audio-status" role="status" hidden></p>
         </div>
         <div id="practice" class="practice" hidden>
           <h2>Find the matching letter</h2>
-          <p>Look at the big letter, then tap the one that matches.</p>
+          <p>Tap the letter that matches the frog’s.</p>
           <div class="choices" role="group" aria-label="Letter choices">
             <button type="button" lang="ta" value="ஆ">ஆ</button>
             <button type="button" lang="ta" value="அ">அ</button>
             <button type="button" lang="ta" value="இ">இ</button>
           </div>
-          <p id="feedback" class="feedback" role="status"></p>
+          <div class="answer-result">
+            <span id="flower" class="flower" aria-hidden="true" hidden>🌼</span>
+            <p id="feedback" class="feedback" role="status"></p>
+          </div>
           <button id="next" class="replay" type="button" hidden>Next letter</button>
           <button id="replay" class="replay" type="button" hidden>Practice again</button>
         </div>
