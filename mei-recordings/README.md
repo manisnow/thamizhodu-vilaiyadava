@@ -2,6 +2,8 @@
 
 The 18 consonant clips are by [Booradleyp](https://commons.wikimedia.org/wiki/User:Booradleyp) and shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The supplied copies were converted from OGG to MP3.
 
+Quieter clips were filtered and volume-adjusted from the original recordings.
+
 | Letter | MP3 | Original recording |
 | --- | --- | --- |
 | க் | [mei-ka.mp3](mei-ka.mp3) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ta-%E0%AE%95%E0%AF%8D.ogg) |

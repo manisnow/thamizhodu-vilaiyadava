@@ -47,7 +47,7 @@ for (const [letter, label] of [
   ["ல்", "la"], ["வ்", "va"], ["ழ்", "zha"], ["ள்", "la2"],
   ["ற்", "rra"], ["ன்", "na3"],
 ]) {
-  recordings.set(letter, `mei-recordings/mei-${label}.mp3`);
+  recordings.set(letter, `mei-recordings/mei-${label}.mp3?v=balanced`);
 }
 for (const [letter, file] of [
   ["ஃ", "aytham.mp3"],
@@ -86,7 +86,7 @@ for (const [letter, file] of [
   ["மை", "uyirmei-ma-ai.mp3"],
   ["வா", "uyirmei-va-aa.mp3"],
 ]) {
-  recordings.set(letter, `extra-recordings/${file}`);
+  recordings.set(letter, `extra-recordings/${file}?v=balanced`);
 }
 const pronunciation = new Audio();
 pronunciation.preload = "none";

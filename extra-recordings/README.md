@@ -2,6 +2,8 @@
 
 The supplied recordings were converted from the original OGG files to MP3 and retain their original audio licenses.
 
+Quieter clips were filtered and volume-adjusted from the original recordings.
+
 | Letter | Original recording | Creator | License |
 | --- | --- | --- | --- |
 | ஃ | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ta-%E0%AE%83.ogg) | Booradleyp | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
