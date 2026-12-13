@@ -4,20 +4,22 @@
 
 Letter Garden offers letter matching for all 12 Tamil vowels and 18 consonants. The game picks an unfinished letter at random and saves completion in the current browser. After all 30 letters are complete, learners can continue with random practice.
 
-The Level 1 specification also calls for Hear & Repeat, Bubble Pop, Match Image, and Flash Cards. Those activities and native pronunciation recordings are pending.
+The Level 1 specification also calls for Hear & Repeat, Bubble Pop, Match Image, and Flash Cards. Those activities are pending.
 
-Tap **Start playing** to enable audio. Each new letter is read aloud when the browser has a Tamil voice. Tap the large letter or **Listen** to repeat it.
+Tap **Start playing** to enable audio. The 12 vowels use bundled recordings. The 18 consonants use the browser’s Tamil voice when available. Tap the large letter or **Listen** to repeat it.
+
+To test the 12 vowel recordings in order of play without encountering consonants, open `http://127.0.0.1:8000/?practice=vowels`.
 
 The game uses static HTML, CSS, and JavaScript. Open `index.html` in a browser for a quick preview. To test progress on a local web origin, you can optionally run `python -m http.server 8000 --bind 127.0.0.1` and visit `http://127.0.0.1:8000/`.
 
 ### Deploy to GitHub Pages
 
 1. Use the public GitHub repository `manisnow/thamizhodu-vilaiyadava`.
-2. Upload `index.html`, `garden.css`, and `garden.js` to the root of the `main` branch.
+2. Upload `index.html`, `garden.css`, `garden.js`, and the `uyir-ezhuthukkal-cleaned/` folder to the root of the `main` branch.
 3. In the repository's **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then click **Save**.
 4. Open `https://manisnow.github.io/thamizhodu-vilaiyadava/` after the deployment finishes.
 
-GitHub Free includes Pages hosting for public repositories. The hosted game needs only the three static files. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+GitHub Free includes Pages hosting for public repositories. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Overview
 

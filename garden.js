@@ -1,6 +1,9 @@
 const vowels = "அ ஆ இ ஈ உ ஊ எ ஏ ஐ ஒ ஓ ஔ".split(" ");
 const consonants = "க் ங் ச் ஞ் ட் ண் த் ந் ப் ம் ய் ர் ல் வ் ழ் ள் ற் ன்".split(" ");
 const letters = [...vowels, ...consonants];
+const practiceLetters = new URLSearchParams(window.location.search).get("practice") === "vowels"
+  ? vowels
+  : letters;
 const storageKey = "tamil-world.letter-garden.completed";
 const legacyKey = "tamil-world.letter-garden.short-a.completed";
 const progress = document.querySelector("#progress");
@@ -14,8 +17,11 @@ const replay = document.querySelector("#replay");
 const listen = document.querySelector("#listen");
 const audioStatus = document.querySelector("#audio-status");
 const choices = [...document.querySelectorAll(".choices button")];
-// Add reviewed recordings here as they become available.
-const recordings = new Map();
+const recordings = new Map([
+  ["அ", "01_a"], ["ஆ", "02_aa"], ["இ", "03_i"], ["ஈ", "04_ii"],
+  ["உ", "05_u"], ["ஊ", "06_uu"], ["எ", "07_e"], ["ஏ", "08_ee"],
+  ["ஐ", "09_ai"], ["ஒ", "10_o"], ["ஓ", "11_oo"], ["ஔ", "12_au"],
+].map(([letter, label]) => [letter, `uyir-ezhuthukkal-cleaned/${label}.mp3`]));
 const pronunciation = new Audio();
 pronunciation.preload = "none";
 let audioRequest = 0;
@@ -44,13 +50,14 @@ function loadProgress() {
 const completed = loadProgress();
 
 function updateProgress() {
-  progress.textContent = `${completed.size} of ${letters.length} letters complete`;
-  progress.classList.toggle("complete", completed.size === letters.length);
+  const count = practiceLetters.filter((letter) => completed.has(letter)).length;
+  progress.textContent = `${count} of ${practiceLetters.length} letters complete`;
+  progress.classList.toggle("complete", count === practiceLetters.length);
 }
 
 function chooseLetter() {
-  const unfinished = letters.filter((letter) => !completed.has(letter));
-  const pool = unfinished.length ? unfinished : letters.filter((letter) => letter !== currentLetter);
+  const unfinished = practiceLetters.filter((letter) => !completed.has(letter));
+  const pool = unfinished.length ? unfinished : practiceLetters.filter((letter) => letter !== currentLetter);
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
@@ -97,8 +104,8 @@ for (const choice of choices) {
     updateProgress();
     try {
       localStorage.setItem(storageKey, JSON.stringify([...completed]));
-      feedback.textContent = completed.size === letters.length
-        ? "You matched all 30 letters!"
+      feedback.textContent = practiceLetters.every((letter) => completed.has(letter))
+        ? `You matched all ${practiceLetters.length} letters!`
         : "You found it!";
     } catch {
       feedback.textContent = "You found it! This browser couldn’t save your progress.";
