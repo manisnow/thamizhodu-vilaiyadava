@@ -113,14 +113,51 @@ h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; margin: 0; }
 .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; }
 .choices button {
   min-width: 0;
-  min-height: clamp(4.75rem, 12vw, 6rem);
+  min-height: clamp(6.75rem, 16vw, 8rem);
   padding-inline: .2rem;
   border: 2px solid #a7c5a1;
   border-radius: 1rem;
-  background: white;
+  background: #ecf6ff;
   color: inherit;
   font-size: clamp(1.75rem, 5vw, 2.5rem);
   box-shadow: 0 .25rem 0 #d9e7cf;
+}
+.butterfly-flight {
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  animation: butterfly-flight 2s ease-in-out 2 alternate;
+}
+.choices button:nth-child(2) .butterfly-flight { animation-delay: -.7s; }
+.choices button:nth-child(3) .butterfly-flight { animation-delay: -1.3s; }
+.butterfly {
+  z-index: 1;
+  font-size: clamp(1.65rem, 6vw, 2.4rem);
+  line-height: 1;
+  animation: butterfly-wings .65s ease-in-out 6 alternate;
+}
+.carried-letter {
+  display: block;
+  min-width: 1.55em;
+  max-width: 100%;
+  padding: .05em .14em;
+  border: 2px solid #a7c5a1;
+  border-radius: .55rem;
+  background: #fffdf1;
+  line-height: 1.35;
+}
+.choices button[aria-disabled="true"] .butterfly-flight,
+.choices button[aria-disabled="true"] .butterfly { animation: none; }
+@keyframes butterfly-flight {
+  from { transform: translate(-.1rem, .2rem) rotate(-3deg); }
+  to { transform: translate(.1rem, -.25rem) rotate(3deg); }
+}
+@keyframes butterfly-wings {
+  from { transform: scaleX(.82); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .butterfly-flight, .butterfly { animation: none; }
 }
 .choices button:hover:not([aria-disabled="true"]) { background: #ecf7e5; }
 .choices button.incorrect { background: #fff0da; border-color: #ad6b22; }

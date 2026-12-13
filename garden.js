@@ -86,7 +86,8 @@ function openLetter(letter) {
   distractors.splice(Math.floor(Math.random() * choices.length), 0, letter);
   for (const [position, choice] of choices.entries()) {
     const value = distractors[position];
-    choice.value = choice.textContent = value;
+    choice.value = value;
+    choice.querySelector(".carried-letter").textContent = value;
     choice.removeAttribute("aria-disabled");
     choice.classList.remove("correct", "incorrect");
   }
