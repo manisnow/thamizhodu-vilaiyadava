@@ -27,6 +27,15 @@ const recordings = new Map([
   ["உ", "05_u"], ["ஊ", "06_uu"], ["எ", "07_e"], ["ஏ", "08_ee"],
   ["ஐ", "09_ai"], ["ஒ", "10_o"], ["ஓ", "11_oo"], ["ஔ", "12_au"],
 ].map(([letter, label]) => [letter, `uyir-ezhuthukkal-cleaned/${label}.mp3${letter === "அ" ? "?v=2" : ""}`]));
+for (const [letter, label] of [
+  ["க்", "ka"], ["ங்", "nga"], ["ச்", "sa"], ["ஞ்", "nya"],
+  ["ட்", "ta"], ["ண்", "na"], ["த்", "tha"], ["ந்", "na2"],
+  ["ப்", "pa"], ["ம்", "ma"], ["ய்", "ya"], ["ர்", "ra"],
+  ["ல்", "la"], ["வ்", "va"], ["ழ்", "zha"], ["ள்", "la2"],
+  ["ற்", "rra"], ["ன்", "na3"],
+]) {
+  recordings.set(letter, `mei-recordings/mei-${label}.mp3`);
+}
 const pronunciation = new Audio();
 pronunciation.preload = "none";
 let audioRequest = 0;

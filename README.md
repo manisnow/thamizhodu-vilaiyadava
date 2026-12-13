@@ -6,7 +6,7 @@ Letter Garden offers letter matching for all 12 Tamil vowels and 18 consonants. 
 
 The Level 1 specification also calls for Hear & Repeat, Bubble Pop, Match Image, and Flash Cards. Those activities are pending.
 
-Tap **Start playing** to enable audio. The 12 vowels use bundled recordings. The 18 consonants use the browser’s Tamil voice when available. Tap the large letter or **Listen** to repeat it.
+Tap **Start playing** to enable audio. All 30 letters use bundled recordings in both levels. Tap the large letter or **Listen** to repeat it. [Consonant audio credits](mei-recordings/README.md)
 
 To test the 12 vowel recordings in order of play without encountering consonants, open `http://127.0.0.1:8000/?practice=vowels`.
 
@@ -19,7 +19,7 @@ The game uses static HTML, CSS, and JavaScript. Open `index.html` in a browser f
 ### Deploy to GitHub Pages
 
 1. Use the public GitHub repository `manisnow/thamizhodu-vilaiyadava`.
-2. Upload `index.html`, `garden.css`, `garden.js`, and the `uyir-ezhuthukkal-cleaned/` folder to the root of the `main` branch.
+2. Upload `index.html`, `garden.css`, `garden.js`, `uyir-ezhuthukkal-cleaned/`, and `mei-recordings/` to the root of the `main` branch.
 3. In the repository's **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then click **Save**.
 4. Open `https://manisnow.github.io/thamizhodu-vilaiyadava/` after the deployment finishes.
 
