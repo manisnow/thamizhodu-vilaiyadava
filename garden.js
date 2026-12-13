@@ -29,9 +29,29 @@ let utterance;
 let currentLetter;
 let answered = false;
 let successAudio;
-const cheer = "அருமையா புடிச்சிட்டியே!";
+const cheers = [
+  "அருமையா புடிச்சிட்டியே!",
+  "அடடே! நல்லா புடிச்சியே!",
+  "அடடா! சரியா கண்டுபுடிச்சிட்டியே!",
+  "அடேயப்பா! எம்புட்டு அழகா புடிச்சிருக்கே!",
+  "சரியான எழுத்தைப் புடிச்சிருக்கியே!",
+  "நல்லாப் பார்த்துப் புடிச்சிருக்கே!",
+  "அழகா தேடிப் புடிச்சிட்டியே!",
+  "துள்ளுற எழுத்தையும் புடிச்சிட்டியே!",
+];
+let unusedCheers = [];
+let previousCheer;
 const speech = window.speechSynthesis;
 speech?.getVoices();
+
+function chooseCheer() {
+  if (unusedCheers.length === 0) unusedCheers = [...cheers];
+  const eligible = unusedCheers.filter((phrase) => phrase !== previousCheer);
+  const phrase = eligible[Math.floor(Math.random() * eligible.length)];
+  unusedCheers.splice(unusedCheers.indexOf(phrase), 1);
+  previousCheer = phrase;
+  return phrase;
+}
 
 function getTamilVoice() {
   return speech?.getVoices().find((voice) => /^ta(?:[-_]|$)/i.test(voice.lang));
@@ -130,7 +150,7 @@ async function playSuccessChime() {
   }
 }
 
-function playCheer() {
+function playCheer(phrase) {
   audioRequest++;
   pronunciation.pause();
   speech?.cancel();
@@ -141,12 +161,12 @@ function playCheer() {
   }
 
   return new Promise((resolve) => {
-    const fallbackTimer = setTimeout(resolve, 3200);
+    const fallbackTimer = setTimeout(resolve, 4500);
     const finish = () => {
       clearTimeout(fallbackTimer);
       resolve();
     };
-    utterance = new window.SpeechSynthesisUtterance(cheer);
+    utterance = new window.SpeechSynthesisUtterance(phrase);
     utterance.voice = voice;
     utterance.lang = voice.lang;
     utterance.onend = finish;
@@ -169,12 +189,13 @@ for (const choice of choices) {
     const newMatch = !completed.has(currentLetter);
     completed.add(currentLetter);
     const finishedRound = newMatch && practiceLetters.every((letter) => completed.has(letter));
+    const cheer = chooseCheer();
     updateProgress();
     try {
       localStorage.setItem(storageKey, JSON.stringify([...completed]));
       feedback.lang = "ta";
       feedback.textContent = finishedRound
-        ? `அருமை! ${practiceLetters.length} எழுத்துகளையும் புடிச்சிட்டியே!`
+        ? `${cheer} மொத்தம் ${practiceLetters.length} எழுத்துகள்!`
         : cheer;
     } catch {
       feedback.textContent = "You found it! This browser couldn’t save your progress.";
@@ -184,7 +205,7 @@ for (const choice of choices) {
     flower.hidden = false;
     hopWithLetter();
     await Promise.all([
-      playCheer(),
+      playCheer(cheer),
       new Promise((resolve) => setTimeout(resolve, finishedRound ? 2500 : 1400)),
     ]);
     if (choice.matches(":focus-visible")) letterDisplay.focus({ preventScroll: true });
