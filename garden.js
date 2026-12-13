@@ -21,7 +21,7 @@ const recordings = new Map([
   ["அ", "01_a"], ["ஆ", "02_aa"], ["இ", "03_i"], ["ஈ", "04_ii"],
   ["உ", "05_u"], ["ஊ", "06_uu"], ["எ", "07_e"], ["ஏ", "08_ee"],
   ["ஐ", "09_ai"], ["ஒ", "10_o"], ["ஓ", "11_oo"], ["ஔ", "12_au"],
-].map(([letter, label]) => [letter, `uyir-ezhuthukkal-cleaned/${label}.mp3`]));
+].map(([letter, label]) => [letter, `uyir-ezhuthukkal-cleaned/${label}.mp3${letter === "அ" ? "?v=2" : ""}`]));
 const pronunciation = new Audio();
 pronunciation.preload = "none";
 let audioRequest = 0;
