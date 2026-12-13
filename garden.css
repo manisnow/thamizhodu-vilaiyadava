@@ -95,7 +95,7 @@ h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); margin: 0 0 1.25rem; }
   box-shadow: 0 .35rem 0 #102e2770;
 }
 #listen { margin-top: 1rem; }
-.listen, .replay {
+.listen {
   border: 0;
   padding: .7rem 1.15rem;
   min-height: 3rem;
@@ -104,7 +104,7 @@ h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); margin: 0 0 1.25rem; }
   color: #2f280e;
   font-weight: 800;
 }
-.listen:hover, .replay:hover { background: #ffca50; }
+.listen:hover { background: #ffca50; }
 .audio-status { min-height: 1.5em; max-width: 24rem; margin: .75rem 0 0; }
 .practice { align-self: center; padding: clamp(1.25rem, 5vw, 3.5rem); }
 h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; margin: 0; }
@@ -188,12 +188,32 @@ h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; margin: 0; }
 .choices button:hover:not([aria-disabled="true"]) .carried-letter { border-color: #377348; }
 .choices button.incorrect { background: #fff0da; border-color: #ad6b22; }
 .choices button.correct { background: #d9f4ac; border-color: #377348; }
+.choices button.correct .butterfly-flight::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - .22rem);
+  left: calc(50% - .22rem);
+  width: .44rem;
+  height: .44rem;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    0 -2rem #ffbf3c, 1.6rem -1.5rem #ed76ae, 2.1rem 0 #28a7cd,
+    1.5rem 1.5rem #ffd664, 0 2rem #6bc640, -1.5rem 1.5rem #ab83e7,
+    -2.1rem 0 #ed76ae, -1.5rem -1.5rem #28a7cd;
+  animation: flower-burst 1.05s ease-out both;
+}
+@keyframes flower-burst {
+  0% { transform: rotate(-28deg) scale(.2); opacity: 0; }
+  22% { opacity: 1; }
+  100% { transform: rotate(24deg) scale(1.95); opacity: 0; }
+}
 .answer-result { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; }
 .feedback { margin: .65rem 0; font-weight: 700; }
 .flower { font-size: 2rem; }
-#next { background: #18654b; color: white; }
-#next:hover { background: #124e3b; }
-#next { margin: 0 .4rem .4rem 0; }
+@media (prefers-reduced-motion: reduce) {
+  .choices button.correct .butterfly-flight::after { content: none; }
+}
 #start { margin-bottom: 1rem; }
 
 @media (max-width: 42rem) {

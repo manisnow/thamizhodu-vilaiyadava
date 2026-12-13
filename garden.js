@@ -13,7 +13,6 @@ const flower = document.querySelector("#flower");
 const practice = document.querySelector("#practice");
 const letterDisplay = document.querySelector("#letter");
 const feedback = document.querySelector("#feedback");
-const next = document.querySelector("#next");
 const pauseFlight = document.querySelector("#pause-flight");
 const listen = document.querySelector("#listen");
 const audioStatus = document.querySelector("#audio-status");
@@ -73,7 +72,6 @@ function openLetter(letter) {
   pronunciation.pause();
   speech?.cancel();
   audioStatus.textContent = "";
-  next.hidden = true;
 
   const alternatives = group.filter((candidate) => candidate !== letter);
   const distractors = Array.from({ length: 2 }, () => {
@@ -113,11 +111,13 @@ for (const choice of choices) {
     }
 
     answered = true;
+    const newMatch = !completed.has(currentLetter);
     completed.add(currentLetter);
+    const finishedRound = newMatch && practiceLetters.every((letter) => completed.has(letter));
     updateProgress();
     try {
       localStorage.setItem(storageKey, JSON.stringify([...completed]));
-      feedback.textContent = practiceLetters.every((letter) => completed.has(letter))
+      feedback.textContent = finishedRound
         ? `You matched all ${practiceLetters.length} letters!`
         : "You caught it!";
     } catch {
@@ -127,15 +127,13 @@ for (const choice of choices) {
     choice.classList.add("correct");
     flower.hidden = false;
     hopWithLetter();
-    next.hidden = false;
-    next.focus();
+    setTimeout(() => {
+      if (choice.matches(":focus-visible")) letterDisplay.focus({ preventScroll: true });
+      openLetter(chooseLetter());
+    }, finishedRound ? 2500 : 1400);
   });
 }
 
-next.addEventListener("click", () => {
-  openLetter(chooseLetter());
-  choices[0].focus();
-});
 pauseFlight.addEventListener("click", () => {
   const paused = pauseFlight.getAttribute("aria-pressed") !== "true";
   pauseFlight.setAttribute("aria-pressed", String(paused));
