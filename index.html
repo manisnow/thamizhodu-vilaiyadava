@@ -6,7 +6,7 @@
     <meta name="description" content="Practice 30 Tamil letters in Letter Garden.">
     <title>Letter Garden · Tamil World</title>
     <link rel="stylesheet" href="garden.css?v=mei-practice">
-    <script src="garden.js?v=mei-practice" defer></script>
+    <script src="garden.js?v=listen-level" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -30,7 +30,7 @@
         </div>
         <div id="practice" class="practice" hidden>
           <div class="catch-heading">
-            <h2>Catch the letter!</h2>
+            <h2 id="level-title">Level 1 · See and catch</h2>
             <button id="pause-flight" type="button" aria-label="Pause butterflies" aria-pressed="false"><span aria-hidden="true">⏸</span></button>
           </div>
           <div class="choices" role="group" aria-label="Butterflies carrying letter choices">
@@ -42,6 +42,7 @@
             <span id="flower" class="flower" aria-hidden="true" hidden>🌼</span>
             <p id="feedback" class="feedback" role="status"></p>
           </div>
+          <button id="switch-level" class="listen" type="button" hidden>Level 2 · Listen and catch</button>
         </div>
       </section>
     </main>

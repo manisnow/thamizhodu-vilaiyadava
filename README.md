@@ -12,6 +12,8 @@ To test the 12 vowel recordings in order of play without encountering consonants
 
 Choose **மெய்யெழுத்துகள்** to practice the 18 consonants on their own, or open `http://127.0.0.1:8000/?practice=consonants`. Consonant practice counts toward the same saved progress as the full game.
 
+In Level 1, children see the prompt letter. Completing all letters in the selected mode unlocks Level 2, where they listen and catch the matching letter. Listening progress is saved separately.
+
 The game uses static HTML, CSS, and JavaScript. Open `index.html` in a browser for a quick preview. To test progress on a local web origin, you can optionally run `python -m http.server 8000 --bind 127.0.0.1` and visit `http://127.0.0.1:8000/`.
 
 ### Deploy to GitHub Pages

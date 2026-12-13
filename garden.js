@@ -5,6 +5,7 @@ const practiceMode = new URLSearchParams(window.location.search).get("practice")
 const defaultLetters = new Map([["vowels", vowels], ["consonants", consonants]]).get(practiceMode) ?? letters;
 let practiceLetters = defaultLetters;
 const storageKey = "tamil-world.letter-garden.completed";
+const listeningKey = "tamil-world.letter-garden.listening-completed";
 const legacyKey = "tamil-world.letter-garden.short-a.completed";
 const progress = document.querySelector("#progress");
 const start = document.querySelector("#start");
@@ -13,6 +14,8 @@ const startOptions = document.querySelector("#start-options");
 const frogStage = document.querySelector("#frog-stage");
 const flower = document.querySelector("#flower");
 const practice = document.querySelector("#practice");
+const levelTitle = document.querySelector("#level-title");
+const switchLevel = document.querySelector("#switch-level");
 const letterDisplay = document.querySelector("#letter");
 const feedback = document.querySelector("#feedback");
 const pauseFlight = document.querySelector("#pause-flight");
@@ -30,6 +33,8 @@ let audioRequest = 0;
 let utterance;
 let currentLetter;
 let answered = false;
+let listening = false;
+let heardPrompt = false;
 let successAudio;
 const cheers = [
   "அருமையா புடிச்சிட்டியே!",
@@ -59,11 +64,11 @@ function getTamilVoice() {
   return speech?.getVoices().find((voice) => /^ta(?:[-_]|$)/i.test(voice.lang));
 }
 
-function loadProgress() {
+function loadProgress(key) {
   const completed = new Set();
   try {
-    if (localStorage.getItem(legacyKey) === "true") completed.add(vowels[0]);
-    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (key === storageKey && localStorage.getItem(legacyKey) === "true") completed.add(vowels[0]);
+    const saved = JSON.parse(localStorage.getItem(key));
     if (Array.isArray(saved)) {
       for (const letter of letters) {
         if (saved.includes(letter)) completed.add(letter);
@@ -75,7 +80,9 @@ function loadProgress() {
   return completed;
 }
 
-const completed = loadProgress();
+const visualProgress = loadProgress(storageKey);
+const listeningProgress = loadProgress(listeningKey);
+let completed = visualProgress;
 
 function updateProgress() {
   const count = practiceLetters.filter((letter) => completed.has(letter)).length;
@@ -89,10 +96,20 @@ function chooseLetter() {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
+function setChoicesEnabled(enabled) {
+  for (const choice of choices) {
+    if (enabled) choice.removeAttribute("aria-disabled");
+    else choice.setAttribute("aria-disabled", "true");
+  }
+}
+
 function openLetter(letter) {
   currentLetter = letter;
   answered = false;
-  letterDisplay.textContent = letter;
+  heardPrompt = !listening;
+  letterDisplay.textContent = listening ? "" : letter;
+  switchLevel.hidden = !practiceLetters.every((item) => visualProgress.has(item));
+  switchLevel.disabled = false;
   const group = vowels.includes(letter) ? vowels : consonants;
   feedback.textContent = "";
   feedback.lang = "en";
@@ -112,9 +129,9 @@ function openLetter(letter) {
     const value = distractors[position];
     choice.value = value;
     choice.querySelector(".carried-letter").textContent = value;
-    choice.removeAttribute("aria-disabled");
     choice.classList.remove("correct", "incorrect");
   }
+  setChoicesEnabled(heardPrompt);
   hopWithLetter();
   playLetter();
 }
@@ -179,7 +196,7 @@ function playCheer(phrase) {
 
 for (const choice of choices) {
   choice.addEventListener("click", async () => {
-    if (answered) return;
+    if (answered || !heardPrompt) return;
     for (const option of choices) option.classList.remove("incorrect");
     if (choice.value !== currentLetter) {
       choice.classList.add("incorrect");
@@ -188,13 +205,14 @@ for (const choice of choices) {
     }
 
     answered = true;
+    switchLevel.disabled = true;
     const newMatch = !completed.has(currentLetter);
     completed.add(currentLetter);
     const finishedRound = newMatch && practiceLetters.every((letter) => completed.has(letter));
     const cheer = chooseCheer();
     updateProgress();
     try {
-      localStorage.setItem(storageKey, JSON.stringify([...completed]));
+      localStorage.setItem(listening ? listeningKey : storageKey, JSON.stringify([...completed]));
       feedback.lang = "ta";
       feedback.textContent = finishedRound
         ? `${cheer} மொத்தம் ${practiceLetters.length} எழுத்துகள்!`
@@ -202,7 +220,7 @@ for (const choice of choices) {
     } catch {
       feedback.textContent = "You found it! This browser couldn’t save your progress.";
     }
-    for (const option of choices) option.setAttribute("aria-disabled", "true");
+    setChoicesEnabled(false);
     choice.classList.add("correct");
     flower.hidden = false;
     hopWithLetter();
@@ -210,7 +228,7 @@ for (const choice of choices) {
       playCheer(cheer),
       new Promise((resolve) => setTimeout(resolve, finishedRound ? 2500 : 1400)),
     ]);
-    if (choice.matches(":focus-visible")) letterDisplay.focus({ preventScroll: true });
+    if (choice.matches(":focus-visible")) (listening ? listen : letterDisplay).focus({ preventScroll: true });
     openLetter(chooseLetter());
   });
 }
@@ -224,6 +242,13 @@ pauseFlight.addEventListener("click", () => {
 pronunciation.addEventListener("ended", () => {
   audioStatus.textContent = "";
 });
+
+function promptStarted(request) {
+  if (request !== audioRequest || answered) return;
+  heardPrompt = true;
+  setChoicesEnabled(true);
+}
+
 async function playLetter() {
   if (answered) return;
   const request = ++audioRequest;
@@ -234,6 +259,7 @@ async function playLetter() {
       if (pronunciation.getAttribute("src") !== clip) pronunciation.src = clip;
       pronunciation.currentTime = 0;
       await pronunciation.play();
+      promptStarted(request);
       return;
     } catch {
       if (request !== audioRequest) return;
@@ -242,7 +268,9 @@ async function playLetter() {
 
   const voice = getTamilVoice();
   if (!voice || !window.SpeechSynthesisUtterance) {
-    audioStatus.textContent = "Tamil audio needs a Tamil voice on this device.";
+    audioStatus.textContent = clip
+      ? "Audio didn’t play. Tap Listen to try again."
+      : "Tamil audio needs a Tamil voice on this device.";
     return;
   }
 
@@ -250,6 +278,8 @@ async function playLetter() {
   utterance = new window.SpeechSynthesisUtterance(currentLetter);
   utterance.voice = voice;
   utterance.lang = voice.lang;
+  utterance.onstart = () => promptStarted(request);
+  utterance.onend = () => promptStarted(request);
   utterance.onerror = () => {
     if (request === audioRequest) audioStatus.textContent = "Audio didn’t play. Tap Listen to try again.";
   };
@@ -268,6 +298,16 @@ function startPractice(selectedLetters) {
 start.addEventListener("click", () => startPractice(defaultLetters));
 startMei.addEventListener("click", () => startPractice(consonants));
 startMei.hidden = defaultLetters === consonants;
+switchLevel.addEventListener("click", () => {
+  listening = !listening;
+  completed = listening ? listeningProgress : visualProgress;
+  levelTitle.textContent = listening ? "Level 2 · Listen and catch" : "Level 1 · See and catch";
+  switchLevel.textContent = listening ? "Back to Level 1" : "Level 2 · Listen and catch";
+  letterDisplay.hidden = listening;
+  updateProgress();
+  openLetter(chooseLetter());
+  (listening ? listen : letterDisplay).focus({ preventScroll: true });
+});
 listen.addEventListener("click", playLetter);
 letterDisplay.addEventListener("click", playLetter);
 
