@@ -1,5 +1,5 @@
 // A single output element owns all playback. Each interrupt invalidates its queue.
-const manifest = await fetch("./audio/manifest.json?v=4").then((r) => r.json());
+const manifest = await fetch("./audio/manifest.json?v=5").then((r) => r.json());
 const output = new Audio();
 const source = (id) => manifest[id].file + "?v=" + manifest[id].version;
 let generation = 0,
@@ -15,12 +15,22 @@ export function preload(ids = []) {
   for (const id of new Set(ids.filter(Boolean)))
     cache.set(id, new Audio(source(id)));
 }
+// Invalidate callbacks before touching the media element. Removing src and
+// calling load also aborts play() requests still waiting for network data.
 export function stop() {
   generation++;
   clearTimeout(timer);
   output.onended = output.onerror = null;
-  output.pause();
+  if (output.hasAttribute("src")) {
+    output.pause();
+    output.removeAttribute("src");
+    output.load();
+  }
 }
+window.addEventListener("pagehide", stop);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stop();
+});
 export function mute(value) {
   stop();
   muted = value;
@@ -29,9 +39,12 @@ export function mute(value) {
 export function play(...ids) {
   sequence(ids);
 }
+export function playRecording(url) {
+  if (url?.startsWith("blob:")) sequence([url]);
+}
 export function sequence(ids, step = (index) => {}, end = () => {}, gap = 0) {
   stop();
-  if (muted) return;
+  if (muted || document.hidden) return;
   const token = generation;
   let pos = 0;
   function next() {
@@ -42,16 +55,25 @@ export function sequence(ids, step = (index) => {}, end = () => {}, gap = 0) {
     }
     const id = ids[pos];
     step(pos++);
-    output.src = source(id);
+    if (token !== generation) return;
+    output.src = id.startsWith("blob:") ? id : source(id);
     let finished = false;
     function finish() {
-      if (finished || token !== generation) return;
+      if (token !== generation || finished) return;
       finished = true;
+      output.onended = output.onerror = null;
       timer = setTimeout(next, gap);
     }
-    output.onended = finish;
-    output.onerror = finish;
-    output.play().catch(finish);
+    output.onended = () => {
+      if (output.ended) finish();
+    };
+    output.onerror = () => {
+      if (output.error) finish();
+    };
+    output.play().catch((error) => {
+      if (token !== generation || error.name === "AbortError") return;
+      finish();
+    });
   }
   next();
 }

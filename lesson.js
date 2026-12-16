@@ -21,6 +21,9 @@ export function fresh() {
 }
 export const mastered = (r) =>
   !!r && r.sessions.length >= 2 && r.types.length >= 2;
+function status(r) {
+  return mastered(r) ? "mastered" : r.correct > 0 ? "learning" : "seen";
+}
 export function migrate(data) {
   if (
     ![1, 2].includes(data?.version) ||
@@ -42,7 +45,7 @@ export function migrate(data) {
       throw Error("Invalid letter history");
     r.correct ??= r.sessions.length;
     r.misses ??= 0;
-    r.status = mastered(r) ? "mastered" : "learning";
+    r.status = status(r);
   }
   unlock(s);
   return s;
@@ -127,7 +130,7 @@ export function record(s, correct) {
     box: 0,
     correct: 0,
     misses: 0,
-    status: "learning",
+    status: "seen",
     lastSeen: 0,
     due: 0,
     sessions: [],
@@ -141,7 +144,7 @@ export function record(s, correct) {
         box: 0,
         correct: 0,
         misses: 0,
-        status: "learning",
+        status: "seen",
         due: Date.now() + 86400000,
         sessions: [],
         types: [],
@@ -225,7 +228,7 @@ export function record(s, correct) {
     if (!r.types.includes(type)) r.types.push(type);
     r.due = r.lastSeen + [1, 1, 3, 7][r.box] * 86400000;
   }
-  r.status = mastered(r) ? "mastered" : "learning";
+  r.status = status(r);
 }
 export function advance(s) {
   const a = s.active;

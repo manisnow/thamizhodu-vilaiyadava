@@ -1,6 +1,6 @@
 import { items, firstWord } from "./path.js";
 import { promptId } from "./prompts.js";
-import { play, stop } from "./sound.js";
+import { play, stop, playRecording } from "./sound.js";
 
 // The recorder and playback URL live only for this Meet card.
 let release = () => {};
@@ -16,13 +16,8 @@ function recorder() {
   let active = true,
     stream,
     recorder,
-    url,
-    player;
+    url;
   function clear() {
-    if (player) {
-      player.pause();
-      player = null;
-    }
     if (url) {
       URL.revokeObjectURL(url);
       url = null;
@@ -63,7 +58,7 @@ function recorder() {
         url = URL.createObjectURL(
           new Blob(chunks, { type: recorder.mimeType }),
         );
-        player = new Audio(url);
+
         button.disabled = false;
         button.textContent = "🎙 Record again";
         replay.hidden = false;
@@ -77,16 +72,11 @@ function recorder() {
       button.textContent = "Mic unavailable · Try again";
     }
   };
-  replay.onclick = () => {
-    stop();
-    player.currentTime = 0;
-    player.play().catch(() => {});
-  };
+  replay.onclick = () => playRecording(url);
   const card = button.closest("section");
   card.addEventListener(
     "click",
     (e) => {
-      if (e.target !== replay) player?.pause();
       if (recorder?.state === "recording" && e.target !== button)
         recorder.stop();
     },

@@ -111,3 +111,21 @@ test("Open early starts all combining gardens and Phase 2 saves keep progress", 
   }
   assert(s.flowers.includes(0));
 });
+
+test("Chant exposure and old zero-correct records stay Seen until retrieval", () => {
+  const s = fresh();
+  s.overrides = [3];
+  begin(s, 19);
+  record(s, true);
+  for (const i of gardens[19].group)
+    assert.equal(s.itemState[items[i].audio].status, "seen");
+  const old = JSON.parse(JSON.stringify(s));
+  for (const r of Object.values(old.itemState)) r.status = "learning";
+  const restored = migrate(old);
+  while (restored.active.pos < restored.active.tasks.length) {
+    record(restored, true);
+    if (restored.active.feedback !== null) advance(restored);
+  }
+  assert.equal(restored.itemState["uyirmei/kaa"].status, "learning");
+  assert.equal(restored.itemState["uyirmei/kau"].status, "seen");
+});

@@ -1608,5 +1608,80 @@
     "file": "audio/instructions/review.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
     "version": 1
+  },
+  "instructions/level2": {
+    "file": "audio/instructions/level2.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/level3": {
+    "file": "audio/instructions/level3.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/level4": {
+    "file": "audio/instructions/level4.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/soon": {
+    "file": "audio/instructions/soon.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/garden1": {
+    "file": "audio/instructions/garden1.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/garden2": {
+    "file": "audio/instructions/garden2.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/garden3": {
+    "file": "audio/instructions/garden3.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/garden4": {
+    "file": "audio/instructions/garden4.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/garden5": {
+    "file": "audio/instructions/garden5.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/garden6": {
+    "file": "audio/instructions/garden6.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/garden7": {
+    "file": "audio/instructions/garden7.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/garden8": {
+    "file": "audio/instructions/garden8.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/garden9": {
+    "file": "audio/instructions/garden9.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/garden10": {
+    "file": "audio/instructions/garden10.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/garden11": {
+    "file": "audio/instructions/garden11.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
   }
 }

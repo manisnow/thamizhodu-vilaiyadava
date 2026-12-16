@@ -1,3 +1,4 @@
+import {playtest} from './playtest.mjs'
 import { mkdirSync } from "node:fs";
 mkdirSync(".tools", { recursive: true });
 import { createServer } from "node:http";
@@ -61,7 +62,11 @@ try {
   });
   page.setDefaultTimeout(3500);
   await page.goto("http://127.0.0.1:" + server.address().port + prefix);
-  let fast = false;
+  if(process.env.PLAYTEST){
+ await playtest(page)
+ assert.deepEqual(errors,[])
+ }else{
+ let fast = false;
   const click = (sel) =>
     fast
       ? page.locator(sel).evaluate((b) => b.click())
@@ -382,6 +387,7 @@ try {
   console.log(
     "PASS 33 gardens, old save, parents, playlists, word builder, microphone simulation, Pages subpath, pause, miss audio sequence, retry, reload and ending (360px / 768px)",
   );
+}
 } finally {
   await browser?.close();
   server.close();

@@ -57,13 +57,23 @@ export function unlock(s) {
   }
   s.unlocked = [...new Set(open)];
 }
+export function blocker(s, index) {
+  const g = gardens[index];
+  if (!g || !s.unlocked.includes(g.level)) return "level";
+  if (s.overrides.includes(g.level) || s.flowers.includes(index)) return null;
+  return (
+    byLevel(g.level).find(
+      (other) => other.index < index && !s.flowers.includes(other.index),
+    ) ?? null
+  );
+}
 export function nextGarden(s) {
   return (
-    s.active?.index ??
-    s.parked.at(-1)?.index ??
-    gardens.find(
-      (g) => s.unlocked.includes(g.level) && !s.flowers.includes(g.index),
+    [s.active, ...s.parked.slice().reverse()].find(
+      (a) => a && !blocker(s, a.index),
     )?.index ??
+    gardens.find((g) => !blocker(s, g.index) && !s.flowers.includes(g.index))
+      ?.index ??
     0
   );
 }

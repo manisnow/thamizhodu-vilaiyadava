@@ -1,7 +1,6 @@
 import { items } from "./path.js";
 import {
   words,
-  signs,
   column,
   base,
   family,
@@ -96,7 +95,7 @@ export function special(t, panel, glyph, next, practice, answer, muted) {
   function show(title, body, ...sounds) {
     panel(title, body + next("Next"));
     document.getElementById("next").onclick = practice;
-    play(intro, ...sounds);
+    if (sounds.length) play(intro, ...sounds);
   }
   if (mode === "Pulli") {
     show(
@@ -198,7 +197,7 @@ export function special(t, panel, glyph, next, practice, answer, muted) {
       `<button data-sound="${audio}">♫ Listen</button>
  ${t.guided || muted || mode === "Combine" ? glyph(i, "big " + animation(i)) : ""}
  <div><button id="base" class="tile" lang="ta" aria-label="Place sign on ${items[b].glyph}">${items[b].glyph} + □</button></div>
- ${options.map((n) => `<button draggable="true" class="tile" data-sign="${n}" lang="ta" aria-label="Vowel ${items[column(n)].glyph}">${column(n) ? "◌" + signs[column(n)] : "அ"}<small>${items[column(n)].glyph}</small></button>`).join("")}`,
+ ${options.map((n) => `<button draggable="true" class="tile" data-sign="${n}" lang="ta" aria-label="${items[column(n)].glyph} · ${items[n].glyph}"><span class="shape">${items[n].glyph}</span><small>${items[column(n)].glyph}</small></button>`).join("")}`,
     );
     let selected;
     const target = document.getElementById("base");

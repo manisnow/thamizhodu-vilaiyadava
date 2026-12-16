@@ -14,6 +14,10 @@ export function parents(s, screen, save, map, glyph) {
       document.querySelector("[role=alert]").textContent = "Please try again";
   };
   function show() {
+    const vocabulary = byLevel(4).flatMap((g) => g.group);
+    const countWords = (status) =>
+      vocabulary.filter((i) => s.itemState[items[i].audio]?.status === status)
+        .length;
     const pairs = Object.entries(s.confusions)
       .sort((a, b) => Number(b[1]) - Number(a[1]))
       .slice(0, 6);
@@ -21,7 +25,7 @@ export function parents(s, screen, save, map, glyph) {
  <p>All activities use a synthetic female Tamil voice. The audio is stored with the game and balanced for consistent volume.</p>
  <label><input type="checkbox" id="audioOn" ${s.settings.muted ? "" : "checked"}> Sound</label>
  <label><input type="checkbox" id="latin" ${s.settings.latin ? "checked" : ""}> Transliteration</label>
- <h2>Progress</h2><p>✓ Mastered · ◒ Learning · ○ New</p>
+ <h2>Progress</h2><p>✓ Mastered · ◒ Learning · ◇ Seen · ○ New</p>
  ${[1, 2, 3, 4]
    .map((l) => {
      const list = byLevel(l);
@@ -45,14 +49,13 @@ export function parents(s, screen, save, map, glyph) {
    .join("")}</details>`;
    })
    .join("")}
- <h2>Words learned</h2><p>Mixed check · best ${s.bestCheck}/20</p>
- ${
-   byLevel(4)
-     .flatMap((g) => g.group)
-     .filter((i) => s.itemState[items[i].audio]?.status === "mastered")
-     .map((i) => glyph(i, "vocab"))
-     .join("") || "No mastered words yet."
- }
+ <p>Mixed check · best ${s.bestCheck}/20</p><h2>Words learned</h2>
+ <p id="word-counts">Learning · ${countWords("learning")} &nbsp; Mastered · ${countWords("mastered")}</p>
+ ${byLevel(4)
+   .flatMap((g) => g.group)
+   .filter((i) => s.itemState[items[i].audio]?.status === "mastered")
+   .map((i) => glyph(i, "vocab"))
+   .join("")}
  <h2>Most missed pairs</h2>
  ${
    pairs

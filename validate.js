@@ -1,5 +1,5 @@
 import { readFileSync, statSync } from "node:fs";
-import { instructions, promptId } from "./prompts.js";
+import { lockPrompts, instructions, promptId } from "./prompts.js";
 import {
   scripts,
   vocabulary,
@@ -75,6 +75,7 @@ console.log(
 );
 const m = JSON.parse(readFileSync("audio/manifest.json", "utf8"));
 const ids = [
+  ...Object.keys(lockPrompts).map(promptId),
   ...Object.keys(scripts),
   ...Object.keys(instructions).map(promptId),
   ...vowels.flatMap((x) => [x.audio, x.example.audio]),
