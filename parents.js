@@ -18,7 +18,7 @@ export function parents(s, screen, save, map, glyph) {
       .sort((a, b) => Number(b[1]) - Number(a[1]))
       .slice(0, 6);
     screen(`<section class="parents"><h1>Parents</h1>
- <p>Original vowel recordings. Other clips use temporary synthetic Tamil (eSpeak NG) while native recordings are pending.</p>
+ <p>All activities use a synthetic female Tamil voice. The audio is stored with the game and balanced for consistent volume.</p>
  <label><input type="checkbox" id="audioOn" ${s.settings.muted ? "" : "checked"}> Sound</label>
  <label><input type="checkbox" id="latin" ${s.settings.latin ? "checked" : ""}> Transliteration</label>
  <h2>Progress</h2><p>✓ Mastered · ◒ Learning · ○ New</p>

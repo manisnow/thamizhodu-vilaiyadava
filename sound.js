@@ -1,5 +1,5 @@
 // A single output element owns all playback. Each interrupt invalidates its queue.
-const manifest = await fetch("./audio/manifest.json?v=2").then((r) => r.json());
+const manifest = await fetch("./audio/manifest.json?v=3").then((r) => r.json());
 const output = new Audio();
 const source = (id) => manifest[id].file + "?v=" + manifest[id].version;
 let generation = 0,

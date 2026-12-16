@@ -1,6 +1,6 @@
 # Tamil World · Letter Garden
 
-Phase 1 teaches the twelve uyir vowels in seven ordered lessons. Levels 2–6 are previews only. The playground is unscored. Progress belongs to the current browser and origin, under `tamil-world.uyir.v1`. The original prototype’s completion lists remain untouched.
+The game teaches vowels, consonants and combination patterns. The playground is unscored. Progress belongs to the current browser and origin, under `tamil-world.uyir.v1`.
 
 ## Play locally
 
@@ -14,7 +14,7 @@ With Node 22 or newer run `npm ci`, then `npm test`. For the Chrome test run `np
 
 GitHub Pages serves the root of main at [Tamil World](https://manisnow.github.io/thamizhodu-vilaiyadava/). Publish index.html, garden.css, all browser modules in the repository root, fonts/, audio/manifest.json and all clip directories referenced by the manifest. Keep the tests and package files in source control too. No build or workflow change is needed.
 
-The vowel MP3s are copies from uyir-ezhuthukkal-cleaned/. The remaining clips, including mei and uyirmei, use interim synthetic eSpeak NG Tamil. To replace a recording, overwrite its MP3 at the same path, set the voice credit in audio/manifest.json and increment version. Rerun validation. Check spoken examples and praise with a native speaker before publishing.
+The app uses a synthetic female Tamil voice from Google Translate. All clips are served locally, with balanced speech levels and adjusted short and long vowel timing. The original recordings remain in uyir-ezhuthukkal-cleaned/. To replace a recording, overwrite its MP3 at the same path, set the voice credit in audio/manifest.json and increment version. Rerun validation. Check spoken examples and praise with a native speaker before publishing.
 
 ## Course files
 
