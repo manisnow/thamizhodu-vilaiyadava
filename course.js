@@ -124,7 +124,61 @@ export const stages = [
     cols: [],
   },
 ];
-export const words = [...new Set([...examples, ...reading].filter(Boolean))];
+export const themes = ["Family", "Food", "Animals", "Body", "Home", "Colours"];
+export const vocabulary = [
+  vowels[0].example,
+  examples[8],
+  examples[0],
+  examples[12],
+  word("pazham", "பழம்", "ப ழ ம்", "🍎", "fruit"),
+  word("muttai", "முட்டை", "மு ட் டை", "🥚", "egg"),
+  vowels[1].example,
+  examples[17],
+  word("poonai", "பூனை", "பூ னை", "🐈", "cat"),
+  examples[5],
+  reading[4],
+  word("kaal", "கால்", "கா ல்", "🦵", "leg"),
+  word("veedu", "வீடு", "வீ டு", "🏠", "house"),
+  word("vilakku", "விளக்கு", "வி ள க் கு", "🪔", "lamp"),
+  word("kathavu", "கதவு", "க த வு", "🚪", "door"),
+  word("sivappu", "சிவப்பு", "சி வ ப் பு", "🔴", "red"),
+  examples[2],
+  word("neelam", "நீலம்", "நீ ல ம்", "🔵", "blue"),
+];
+export const distractors = [
+  "ஆ",
+  "ஆ",
+  "ஆ",
+  "ள்",
+  "ள",
+  "மூ",
+  "அ",
+  "மி",
+  "பு",
+  "ன்",
+  "கெ",
+  "க",
+  "வி",
+  "ழ",
+  "கா",
+  "சீ",
+  "பா",
+  "ள",
+];
+export const extraReading = [
+  null,
+  examples[11],
+  examples[17],
+  word("poo", "பூ", "பூ", "🌸", "flower"),
+  vocabulary[5],
+  word("kodu", "கொடு", "கொ டு", "🤲", "give"),
+  null,
+];
+export const words = [
+  ...new Set(
+    [...examples, ...reading, ...extraReading, ...vocabulary].filter(Boolean),
+  ),
+];
 export const scripts = {
   ...Object.fromEntries(familyTamil.map((text, i) => ["family/" + i, text])),
   ...Object.fromEntries(

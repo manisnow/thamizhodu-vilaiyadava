@@ -1,5 +1,5 @@
 // A single output element owns all playback. Each interrupt invalidates its queue.
-const manifest = await fetch("./audio/manifest.json?v=3").then((r) => r.json());
+const manifest = await fetch("./audio/manifest.json?v=4").then((r) => r.json());
 const output = new Audio();
 const source = (id) => manifest[id].file + "?v=" + manifest[id].version;
 let generation = 0,
@@ -7,6 +7,10 @@ let generation = 0,
   timer;
 const cache = new Map();
 export function preload(ids = []) {
+  for (const clip of cache.values()) {
+    clip.removeAttribute("src");
+    clip.load();
+  }
   cache.clear();
   for (const id of new Set(ids.filter(Boolean)))
     cache.set(id, new Audio(source(id)));

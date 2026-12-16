@@ -1,6 +1,6 @@
 import { gardens, items, byLevel, levels, unlock } from "./path.js";
 import { instructions } from "./prompts.js";
-import { words } from "./course.js";
+import { words, reading, extraReading } from "./course.js";
 import { fresh, migrate } from "./lesson.js";
 export function parents(s, screen, save, map, glyph) {
   const q = 13 + Math.floor(Math.random() * 20);
@@ -22,14 +22,37 @@ export function parents(s, screen, save, map, glyph) {
  <label><input type="checkbox" id="audioOn" ${s.settings.muted ? "" : "checked"}> Sound</label>
  <label><input type="checkbox" id="latin" ${s.settings.latin ? "checked" : ""}> Transliteration</label>
  <h2>Progress</h2><p>✓ Mastered · ◒ Learning · ○ New</p>
- ${[1, 2, 3]
+ ${[1, 2, 3, 4]
    .map((l) => {
      const list = byLevel(l);
      return `<details><summary>${levels[l - 1]} · ${list.filter((g) => s.flowers.includes(g.index)).length}/${list.length}</summary>
  ${l > 1 ? `<label><input type="checkbox" data-open="${l}" ${s.overrides.includes(l) ? "checked" : ""}> Open early</label>` : ""}
- ${list.map((g) => `<h3>${s.flowers.includes(g.index) ? "🌼 " : ""}${g.title}</h3>${g.group.map((i) => `<div class="stat">${glyph(i, "tile mark")}<small>${s.itemState[items[i].audio]?.correct ?? 0} correct</small></div>`).join("")}`).join("")}</details>`;
+ ${list
+   .map(
+     (g, j) =>
+       `<h3>${s.flowers.includes(g.index) ? "🌼 " : ""}${g.title}</h3>${
+         l === 3
+           ? [reading[j], extraReading[j]]
+               .filter(Boolean)
+               .map(
+                 (w) =>
+                   `<button lang="ta" data-sound="${w.audio}">${w.text}</button>`,
+               )
+               .join("")
+           : ""
+       }${g.group.map((i) => `<div class="stat">${glyph(i, "tile mark")}<small>${s.itemState[items[i].audio]?.correct ?? 0} correct</small></div>`).join("")}`,
+   )
+   .join("")}</details>`;
    })
    .join("")}
+ <h2>Words learned</h2><p>Mixed check · best ${s.bestCheck}/20</p>
+ ${
+   byLevel(4)
+     .flatMap((g) => g.group)
+     .filter((i) => s.itemState[items[i].audio]?.status === "mastered")
+     .map((i) => glyph(i, "vocab"))
+     .join("") || "No mastered words yet."
+ }
  <h2>Most missed pairs</h2>
  ${
    pairs
@@ -60,7 +83,9 @@ export function parents(s, screen, save, map, glyph) {
           }
           unlock(s);
           save();
-          show();
+          document.getElementById("sound").textContent = s.settings.muted
+            ? "🔇"
+            : "🔊";
         }),
     );
     document.getElementById("export").onclick = () => {
@@ -88,7 +113,7 @@ export function parents(s, screen, save, map, glyph) {
         const data = migrate(JSON.parse(await file.files[0].text()));
         if (
           !data.flowers.every((i) => Number.isInteger(i) && gardens[i]) ||
-          !data.overrides.every((l) => [2, 3].includes(l)) ||
+          !data.overrides.every((l) => [2, 3, 4].includes(l)) ||
           !Object.values(data.itemState).every((r) =>
             Number.isInteger(r.correct),
           ) ||
@@ -100,7 +125,8 @@ export function parents(s, screen, save, map, glyph) {
           )
         )
           throw Error();
-        const a = data.active;
+        if (!Array.isArray(data.parked) || !Number.isInteger(data.bestCheck))
+          throw Error();
         const valid = (i) => Number.isInteger(i) && !!items[i];
         if (
           !data.days.every((d) => typeof d === "string") ||
@@ -109,7 +135,7 @@ export function parents(s, screen, save, map, glyph) {
           !data.flowers.every((i) => gardens[i])
         )
           throw Error();
-        if (a) {
+        for (const a of [data.active, ...data.parked].filter(Boolean)) {
           if (
             !Number.isInteger(a.index) ||
             !gardens[a.index] ||
@@ -136,6 +162,14 @@ export function parents(s, screen, save, map, glyph) {
             )
               throw Error();
             if (t.mode === "Word" && !items[t.i].example) throw Error();
+            if (
+              t.mode === "Spell" &&
+              (!t.tiles.every(valid) ||
+                !t.placed.every(
+                  (k) => Number.isInteger(k) && valid(t.tiles[k]),
+                ))
+            )
+              throw Error();
           }
         }
         replace(data);

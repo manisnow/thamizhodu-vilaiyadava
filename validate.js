@@ -1,6 +1,15 @@
 import { readFileSync, statSync } from "node:fs";
 import { instructions, promptId } from "./prompts.js";
-import { scripts, words, reading, stages, signs } from "./course.js";
+import {
+  scripts,
+  vocabulary,
+  distractors,
+  extraReading,
+  words,
+  reading,
+  stages,
+  signs,
+} from "./course.js";
 import { items, gardens } from "./path.js";
 import assert from "node:assert/strict";
 import { vowels, mei, combinations, cheers } from "./content.js";
@@ -44,16 +53,24 @@ for (const [j, g] of stages.entries()) {
       combinations.forEach((v, i) => {
         if (i % 12 === c) taught.add(v);
       });
+  if (extraReading[j])
+    assert(extraReading[j].tiles.every((t) => taught.has(t)));
   if (reading[j])
     assert(
       reading[j].tiles.every((t) => taught.has(t)),
       reading[j].text,
     );
 }
-assert.equal(new Set(items.map((i) => i.audio)).size, 246);
+assert.equal(new Set(items.map((i) => i.audio)).size, 246 + vocabulary.length);
+for (const [n, w] of vocabulary.entries()) {
+  assert(w.tiles.every((x) => taught.has(x)) && !/[ஜஷஸஹ]/.test(w.text));
+  assert(letters.has(distractors[n]) && !w.tiles.includes(distractors[n]));
+}
+assert.equal(vocabulary.length, 18);
+console.log("PASS 6 gardens, 18 decodable words with distractors");
 console.log(
   "PASS",
-  words.length + 12,
+  new Set([...words, ...vowels.map((v) => v.example)]).size,
   "words reconstructed, Level 3 patterns checked",
 );
 const m = JSON.parse(readFileSync("audio/manifest.json", "utf8"));
@@ -63,7 +80,7 @@ const ids = [
   ...vowels.flatMap((x) => [x.audio, x.example.audio]),
   ...cheers.map((x) => x.audio),
 ];
-assert.deepEqual(Object.keys(m).sort(), ids.sort());
+assert.deepEqual(Object.keys(m).sort(), [...new Set(ids)].sort());
 for (const [id, a] of Object.entries(m)) {
   assert.match(id, /^[a-z]+\/[a-z0-9]+$/);
   assert.equal(a.file, "audio/" + id + ".mp3");
@@ -72,4 +89,4 @@ for (const [id, a] of Object.entries(m)) {
     a.file,
   );
 }
-console.log("PASS " + ids.length + " manifest clips found");
+console.log("PASS " + Object.keys(m).length + " manifest clips found");

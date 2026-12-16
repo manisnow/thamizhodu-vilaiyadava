@@ -482,13 +482,183 @@ h1[tabindex="-1"]:focus {
       clip-path: inset(0);
     }
   }
-  .attach {
-    animation: attach 1s ease-out;
+  .attach .shape {
+    animation: showForm 1.45s ease-out;
   }
-  @keyframes attach {
-    from {
-      transform: translateY(-9px);
-      opacity: 0.2;
+  .attach .shape::before,
+  .attach .shape::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: #143f3c;
+    animation: baseForm 1.45s both;
+  }
+  .attach .shape::before {
+    content: attr(data-base);
+  }
+  .attach .shape::after {
+    content: attr(data-text);
+    animation-name: joinForm;
+  }
+  .above .shape::after {
+    --dy: -0.32em;
+    clip-path: inset(0 0 50%);
+  }
+  .below .shape::after {
+    --dy: 0.32em;
+    clip-path: inset(45% 0 0);
+  }
+  .after .shape::after {
+    --dx: 0.32em;
+    clip-path: inset(0 0 0 68%);
+  }
+  @keyframes showForm {
+    0%,
+    56% {
+      color: transparent;
+    }
+    80%,
+    100% {
+      color: #143f3c;
     }
   }
+  @keyframes baseForm {
+    0%,
+    56% {
+      opacity: 1;
+    }
+    80%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes joinForm {
+    0%,
+    16% {
+      transform: translate(var(--dx, 0), var(--dy, 0));
+      opacity: 0;
+    }
+    55% {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+    80%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  cursor: pointer;
+  min-height: 64px;
+  border-bottom: 1px solid var(--edge);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:before {
+  content: "▶";
+  font-size: 1rem;
+}
+details[open] > summary:before {
+  content: "▼";
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 22px;
+}
+.grid .mark {
+  margin: 0;
+  min-width: 0;
+  padding: 5px 1px;
+}
+.mark .shape {
+  font-size: 1.55rem;
+  line-height: 1.9;
+}
+.mark .state {
+  display: block;
+  background: #e8f2eb;
+  border-radius: 10px;
+  font:
+    700 0.74rem/1.9 Arial,
+    sans-serif;
+  color: #205044;
+  letter-spacing: 0;
+}
+.mark .earned {
+  background: #ffe5a0;
+  color: #593900;
+}
+.optical .shape,
+.wide-ee {
+  transform: scale(1.23);
+}
+.optical.grow {
+  font-size: 1.2em;
+}
+.row summary {
+  font-size: 1.4rem;
+}
+@media (min-width: 540px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.wordgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.wordgrid .shape,
+.parents .mark .wordPic + .shape {
+  display: block;
+  font-size: 1.14rem;
+}
+.wordPic {
+  display: block;
+  font-size: 2.45rem;
+  line-height: 1.45;
+}
+.picture {
+  min-width: 76px;
+  padding: 5px;
+}
+.vocab {
+  margin: 12px auto;
+  display: block;
+  font-size: clamp(1.35rem, 6vw, 2rem);
+  line-height: 1.8;
+  max-width: 100%;
+}
+#slots {
+  background: #ebf4e4;
+  border: 2px dashed #8dad93;
+  border-radius: 20px;
+  padding: 8px;
+  margin: 14px auto;
+}
+#slots .tile {
+  min-width: 64px;
+}
+.blank {
+  display: inline-block;
+  width: 45px;
+  line-height: 64px;
+}
+.mark .state::first-letter {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.wordgrid .mark {
+  margin: 4px 0;
+}
+.wordgrid .mark .shape {
+  letter-spacing: -0.02em;
 }

@@ -1,10 +1,18 @@
 # Tamil World · Letter Garden
 
-The game teaches vowels, consonants and combination patterns. The playground is unscored. Progress belongs to the current browser and origin, under `tamil-world.uyir.v1`.
+The game teaches vowels, consonants, combinations and 18 single words across six themes. The playground is unscored. Progress belongs to the current browser and origin, under `tamil-world.uyir.v1`.
 
 ## Play locally
 
 From the repository root run `python -m http.server 8000 --bind 127.0.0.1` and visit [Letter Garden](http://127.0.0.1:8000/). Use the same address on return. The browser needs HTTP to load the JavaScript modules and audio manifest.
+
+## Progress and privacy
+
+Continue resumes the most recent unfinished garden. Switching gardens keeps the other attempt on this device. Parents can open Levels 2–4 early and back up progress as JSON. The existing storage key and the first 26 garden indices are preserved.
+
+Level 3 offers seven sign gardens followed by a 20-item decoding check. The check prefers combinations without recorded practice and requires 18 correct first attempts. Level 4 opens after four sign gardens. Each word card introduces its sound and authored tiles before building or matching.
+
+Record is optional and needs microphone access on HTTPS or localhost. Playback uses a temporary recording in memory. Leaving the card stops the microphone and discards the recording. There is no speech recognition, voice upload or audio in backups.
 
 ## Check the app
 
@@ -22,7 +30,7 @@ The app uses a synthetic female Tamil voice from Google Translate. All clips are
 - course.js defines families, examples, chants, sign groups and reading words.
 - path.js assigns stable inventory and garden indices. Append new gardens instead of renumbering existing saves.
 - lesson.js maintains attempts and spaced review. plans.js builds mei and uyirmei tasks.
-- garden.js and activities.js handle screens and interaction. sound.js owns playback and prompts.js lists spoken instructions.
+- garden.js, activities.js and word-play.js handle screens and interaction. sound.js owns playback and prompts.js lists spoken instructions.
 - parents.js handles the gate, local settings and progress files.
 
 ## Earlier planning documents

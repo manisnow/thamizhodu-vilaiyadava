@@ -1523,5 +1523,90 @@
     "file": "audio/instructions/patterns.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
     "version": 2
+  },
+  "words/poo": {
+    "file": "audio/words/poo.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "words/muttai": {
+    "file": "audio/words/muttai.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "words/kodu": {
+    "file": "audio/words/kodu.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "words/pazham": {
+    "file": "audio/words/pazham.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "words/poonai": {
+    "file": "audio/words/poonai.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "words/kaal": {
+    "file": "audio/words/kaal.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "words/veedu": {
+    "file": "audio/words/veedu.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "words/vilakku": {
+    "file": "audio/words/vilakku.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "words/kathavu": {
+    "file": "audio/words/kathavu.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "words/sivappu": {
+    "file": "audio/words/sivappu.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "words/neelam": {
+    "file": "audio/words/neelam.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/decode": {
+    "file": "audio/instructions/decode.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/say": {
+    "file": "audio/instructions/say.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/picture": {
+    "file": "audio/instructions/picture.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/spell": {
+    "file": "audio/instructions/spell.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/silent": {
+    "file": "audio/instructions/silent.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/review": {
+    "file": "audio/instructions/review.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
   }
 }

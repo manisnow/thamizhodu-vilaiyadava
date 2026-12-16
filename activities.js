@@ -71,7 +71,17 @@ export async function outline(i, j) {
 export function animation(i) {
   if (i < 30) return "";
   const c = column(i);
-  return c >= 9 ? "wrap" : c >= 6 ? "before" : "attach";
+  return c >= 9
+    ? "wrap"
+    : c >= 6
+      ? "before"
+      : c === 0
+        ? ""
+        : c === 1
+          ? "attach after"
+          : c >= 4
+            ? "attach below"
+            : "attach above";
 }
 function position(i, glyph) {
   if (i < 30) return "";
@@ -231,12 +241,10 @@ export function playlists(screen, glyph, muted) {
       name: families[n],
       ids: r.map((x) => 12 + x),
     })),
-    ...familyRows
-      .flat()
-      .map((r) => ({
-        name: items[30 + 12 * r].glyph + " · Chant",
-        ids: row(r),
-      })),
+    ...familyRows.flat().map((r) => ({
+      name: items[30 + 12 * r].glyph + " · Chant",
+      ids: row(r),
+    })),
   ];
   let j = 0,
     pos = 0,

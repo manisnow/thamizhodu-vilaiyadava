@@ -63,3 +63,51 @@ test("Mastery needs two visits and two retrieval types", () => {
     s.flowers = [];
   }
 });
+
+import { checkIndex, items, gardens, unlock } from "./path.js";
+import { migrate } from "./lesson.js";
+test("Only first attempts count toward 18/20, unseen targets and distractors are separate", () => {
+  for (const score of [17, 18, 20]) {
+    const s = fresh();
+    s.flowers = Array.from({ length: 26 }, (_, i) => i);
+    for (let i = 30; i < 110; i++)
+      s.itemState[items[i].audio] = { lastSeen: 1 };
+    begin(s, checkIndex);
+    const a = s.active,
+      targets = a.tasks.map((t) => t.i);
+    assert.equal(new Set(targets).size, 20);
+    for (const t of a.tasks.slice()) {
+      assert(t.i >= 110);
+      assert.equal(t.options.filter((x) => targets.includes(x)).length, 1);
+      record(s, a.pos < score);
+      advance(s);
+    }
+    while (a.pos < a.tasks.length) {
+      record(s, true);
+      advance(s);
+    }
+    assert.equal(s.bestCheck, score);
+    assert.equal(s.flowers.includes(checkIndex), score >= 18);
+  }
+});
+test("Open early starts all combining gardens and Phase 2 saves keep progress", () => {
+  const s = migrate({
+    version: 2,
+    settings: { paused: false },
+    attempt: 2,
+    days: [],
+    flowers: [0],
+    itemState: {},
+    overrides: [2, 3, 4],
+  });
+  for (const g of gardens.filter((x) => x.level === 3 || x.index === 16)) {
+    begin(s, g.index);
+    while (s.active.pos < s.active.tasks.length) {
+      record(s, true);
+      if (s.active.feedback !== null) advance(s);
+    }
+    assert(s.flowers.includes(g.index));
+    s.active = null;
+  }
+  assert(s.flowers.includes(0));
+});

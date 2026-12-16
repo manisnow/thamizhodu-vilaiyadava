@@ -1,6 +1,21 @@
 import { vowels, lessons } from "./content.js";
-import { consonants, joined, meiGardens, stages } from "./course.js";
+import {
+  vocabulary,
+  themes,
+  consonants,
+  joined,
+  meiGardens,
+  stages,
+} from "./course.js";
 export const items = [...vowels, ...consonants, ...joined];
+export const firstWord = items.length;
+for (const w of vocabulary)
+  items.push({
+    glyph: w.text,
+    latin: w.audio.slice(6),
+    audio: w.audio,
+    example: w,
+  });
 export const gardens = lessons.map((group, index) => ({
   group,
   index,
@@ -10,6 +25,16 @@ export const gardens = lessons.map((group, index) => ({
 for (const [offset, list] of [meiGardens, stages].entries())
   for (const garden of list)
     gardens.push({ ...garden, index: gardens.length, level: offset + 2 });
+export const checkIndex = gardens.length;
+gardens.push({ title: "Mixed check", level: 3, index: checkIndex, group: [] });
+themes.forEach((title, k) =>
+  gardens.push({
+    title,
+    level: 4,
+    index: gardens.length,
+    group: [0, 1, 2].map((j) => firstWord + 3 * k + j),
+  }),
+);
 export const levels = [
   "Uyir · Vowels",
   "Mei · Consonants",
@@ -22,7 +47,7 @@ export const byLevel = (l) => gardens.filter((g) => g.level === l);
 export function unlock(s) {
   const open = [1, ...s.overrides];
   for (const level of [1, 2, 3]) {
-    const list = byLevel(level);
+    const list = byLevel(level).filter((g) => g.index !== checkIndex);
     if (
       list.length &&
       list.filter((g) => s.flowers.includes(g.index)).length >=
@@ -35,6 +60,7 @@ export function unlock(s) {
 export function nextGarden(s) {
   return (
     s.active?.index ??
+    s.parked.at(-1)?.index ??
     gardens.find(
       (g) => s.unlocked.includes(g.level) && !s.flowers.includes(g.index),
     )?.index ??

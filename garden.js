@@ -1,3 +1,4 @@
+import { wordPlay, leaveCard } from "./word-play.js";
 import {
   special,
   meetDetails,
@@ -14,6 +15,8 @@ import { promptId } from "./prompts.js";
 import { parents } from "./parents.js";
 import {
   items as vowels,
+  firstWord,
+  checkIndex,
   gardens,
   levels,
   byLevel,
@@ -43,9 +46,22 @@ function save() {
     console.warn("Progress storage unavailable");
   }
 }
-function start(index = nextGarden(s)) {
+function start(index = nextGarden(s), confirmed = false) {
   if (s.active && s.active.index !== index) {
-    if (!confirm("Leave the current garden and start another?")) return;
+    if (
+      !confirmed &&
+      (s.active.pos > 0 ||
+        s.active.feedback !== null ||
+        s.active.tasks[0]?.placed?.length)
+    ) {
+      screen(
+        `<section><h1>Start here?</h1><h2>${gardens[index].title}</h2><p>We’ll save your place in ${gardens[s.active.index].title}.</p><button class="primary" id="switch">Start here →</button><button id="stay">Keep playing</button></section>`,
+      );
+      document.getElementById("switch").onclick = () => start(index, true);
+      document.getElementById("stay").onclick = () => start(s.active.index);
+      return;
+    }
+    s.parked.push(s.active);
     s.active = null;
   }
   begin(s, index);
@@ -55,6 +71,7 @@ function start(index = nextGarden(s)) {
       ...t.options.map((i) => vowels[i].audio),
       vowels[t.i].example?.audio,
       t.word,
+      ...(t.tiles ?? []).map((i) => vowels[i].audio),
       promptId(t.mode),
       ...(t.samples ?? []).map((i) => vowels[i].audio),
     ]),
@@ -62,6 +79,7 @@ function start(index = nextGarden(s)) {
   draw();
 }
 function screen(text) {
+  leaveCard();
   stop();
   root.innerHTML =
     '<header><button class="brand" id="home">🌱 Tamil World</button><button id="sound"></button><button id="side"></button></header>' +
@@ -80,7 +98,7 @@ function screen(text) {
     s.settings.muted = !s.settings.muted;
     save();
     label();
-    if (root.querySelector("progress")) draw();
+    if (s.active && root.querySelector(".lesson")) draw();
   };
   const side = document.getElementById("side");
   side.textContent = "⌂ Map";
@@ -97,27 +115,47 @@ function screen(text) {
 }
 function glyph(i, style = "tile") {
   const v = vowels[i];
+  if (i >= firstWord)
+    style = style
+      .replace("big", "vocab")
+      .replace("attach", "")
+      .replace("before", "")
+      .replace("wrap", "");
   return (
     '<button class="' +
     style +
+    (v.glyph === "ஈ" ? " optical" : "") +
     '" lang="ta" aria-label="Hear ' +
     v.glyph +
     '" data-sound="' +
     v.audio +
     '">' +
-    '<span class="shape" data-text="' +
+    (i >= firstWord && style.includes("mark")
+      ? '<span class="wordPic">' + v.example.picture + "</span>"
+      : "") +
+    '<span class="shape" data-base="' +
+    (i >= 30 && i < firstWord
+      ? vowels[30 + 12 * Math.floor((i - 30) / 12)].glyph
+      : "") +
+    '" data-text="' +
     v.glyph +
     '">' +
     v.glyph +
     "</span>" +
     (s.settings.latin ? "<small>" + v.latin + "</small>" : "") +
-    (style.includes("mark")
-      ? "<small>" +
-        ({ mastered: "✓", learning: "◒" }[s.itemState[v.audio]?.status] ??
-          "○") +
-        "</small>"
-      : "") +
+    (style.includes("mark") ? mark(v) : "") +
     "</button>"
+  );
+}
+function mark(v) {
+  const status = s.itemState[v.audio]?.status ?? "new";
+  return (
+    '<span lang="en" class="state ' +
+    (status === "mastered" ? "earned" : "") +
+    '">' +
+    ({ mastered: "✓ Mastered", learning: "◒ Learning", new: "○ New" }[status] ??
+      "○ New") +
+    "</span>"
   );
 }
 function map() {
@@ -138,7 +176,7 @@ function map() {
    .map((name, j) => {
      const open = s.unlocked.includes(j + 1),
        list = byLevel(j + 1);
-     return `<button class="level ${open ? "active" : "soon"}" data-level="${j + 1}"><span>${["🌱", "🌿", "🌷", "🍎", "🦋", "📖"][j]}</span><b>${j + 1}. ${name}<small>${open ? (j === 3 ? "Preview" : list.filter((x) => s.flowers.includes(x.index)).length + " of " + list.length + " gardens complete") : j < 3 ? "Finish Level " + j : "Coming soon"}</small></b></button>`;
+     return `<button class="level ${open ? "active" : "soon"}" data-level="${j + 1}"><span>${["🌱", "🌿", "🌷", "🍎", "🦋", "📖"][j]}</span><b>${j + 1}. ${name}<small>${open ? list.filter((x) => s.flowers.includes(x.index)).length + " of " + list.length + " gardens complete" : j === 3 ? "Finish 4 combining gardens" : j < 3 ? "Finish Level " + j : "Coming soon"}</small></b></button>`;
    })
    .join("")}</div>`);
   document.getElementById("side").textContent = "Explore";
@@ -156,9 +194,11 @@ function map() {
           void b.offsetWidth;
           b.classList.add("wobble");
           b.querySelector("small").textContent =
-            l < 4
-              ? "🌱 Finish Level " + (l - 1) + " to open"
-              : "🌱 Coming soon!";
+            l === 4
+              ? "🌱 Finish 4 combining gardens"
+              : l < 4
+                ? "🌱 Finish Level " + (l - 1) + " to open"
+                : "🌱 Coming soon!";
           return;
         }
         listGardens(l);
@@ -166,18 +206,6 @@ function map() {
   );
 }
 function listGardens(l) {
-  if (l === 4) {
-    screen(
-      "<section><h1>Word preview</h1>" +
-        reading
-          .slice(1)
-          .filter((_, j) => s.flowers.includes(byLevel(3)[j + 1].index))
-          .map(picture)
-          .join("") +
-        "<p>More words coming soon!</p></section>",
-    );
-    return;
-  }
   screen(
     "<section><h1>" +
       levels[l - 1] +
@@ -185,7 +213,7 @@ function listGardens(l) {
       byLevel(l)
         .map(
           (g) =>
-            `<button data-start="${g.index}">${s.flowers.includes(g.index) ? "🌼 " : ""}${g.title}</button>`,
+            `<button type="button" data-start="${g.index}">${s.flowers.includes(g.index) ? "🌼 " : ""}${g.title}</button>`,
         )
         .join("") +
       "</section>",
@@ -197,8 +225,15 @@ function listGardens(l) {
         const earlier = byLevel(l).find(
           (g) => g.index < j && !s.flowers.includes(g.index),
         );
-        if (earlier && !s.overrides.includes(l)) {
+        if (
+          earlier &&
+          !s.overrides.includes(l) &&
+          !s.flowers.includes(j) &&
+          j !== s.active?.index &&
+          !s.parked.some((a) => a.index === j)
+        ) {
           b.textContent = "First finish " + earlier.title;
+          b.classList.add("wobble");
           return;
         }
         start(j);
@@ -206,19 +241,47 @@ function listGardens(l) {
   );
 }
 function explore() {
+  const grid = (from, n) =>
+    '<div class="grid">' +
+    Array.from({ length: n }, (_, j) => glyph(j + from, "tile mark")).join("") +
+    "</div>";
   screen(
-    "<section><h1>Explore</h1><p>✓ Mastered · ◒ Learning · ○ New</p>" +
-      vowels
-        .slice(0, 12)
-        .map((_, i) => glyph(i, "tile mark"))
-        .join("") +
-      "<h2>Mei</h2>" +
-      vowels
-        .slice(12, 30)
-        .map((_, i) => glyph(i + 12, "tile mark"))
+    '<section><h1>Explore</h1><div class="jump"><button data-jump="uyir">Uyir</button><button data-jump="mei">Mei</button><button data-jump="joined">Uyirmei</button><button data-jump="vocabulary">Words</button></div><h2 id="uyir">Uyir</h2>' +
+      grid(0, 12) +
+      '<h2 id="mei">Mei</h2>' +
+      grid(12, 18) +
+      '<h2 id="joined">Uyirmei</h2>' +
+      Array.from(
+        { length: 18 },
+        (_, r) =>
+          '<details class="row"><summary lang="ta">' +
+          vowels[30 + r * 12].glyph +
+          " · " +
+          vowels[31 + r * 12].glyph +
+          "</summary>" +
+          grid(30 + r * 12, 12) +
+          "</details>",
+      ).join("") +
+      '<h2 id="vocabulary">Words</h2>' +
+      byLevel(4)
+        .map(
+          (g) =>
+            "<h3>" +
+            g.title +
+            '</h3><div class="wordgrid">' +
+            g.group.map((i) => glyph(i, "tile mark")).join("") +
+            "</div>",
+        )
         .join("") +
       "</section>",
   );
+  root
+    .querySelectorAll("[data-jump]")
+    .forEach(
+      (/** @type {HTMLButtonElement} */ b) =>
+        (b.onclick = () =>
+          document.getElementById(b.dataset.jump).scrollIntoView()),
+    );
 }
 function listen() {
   playlists(screen, glyph, () => s.settings.muted);
@@ -232,16 +295,22 @@ function draw() {
   const a = s.active,
     t = a.tasks[a.pos];
   if (!t) {
-    const group = gardens[a.index].group;
+    const check = a.index === checkIndex,
+      passed = !check || a.score >= 18;
+    const group = check
+      ? [...new Set(a.tasks.map((t) => t.i))]
+      : gardens[a.index].group;
     unlock(s);
     const following = gardens[a.index + 1];
     const more = following && s.unlocked.includes(following.level);
-    screen(`<section><span class="art">🌼</span><h1>${gardens[a.index].title} complete!</h1>
+    screen(`<section><progress value="1" max="1" aria-label="Garden complete"></progress><span class="art">${passed ? "🌼" : "🐸"}</span><h1>${passed ? gardens[a.index].title + " complete!" : "Nice practice!"}${check ? "<small>" + Number(a.score ?? 0) + " / 20 · Goal 18</small>" : ""}</h1>
  <p>${"🌼".repeat(s.flowers.length)}</p><h2>You practiced</h2>${group.map((i) => glyph(i)).join("")}
- <p>Time for a break.</p>${more ? '<button class="primary" id="another">Next garden →</button>' : ""}<button id="done">Home</button></section>`);
+ <p>Time for a break.</p>${check && !passed ? '<button id="retry">Try a new set</button>' : ""}${more ? '<button class="primary" id="another">Next garden →</button>' : ""}<button id="done">Home</button></section>`);
     s.active = null;
     save();
     document.getElementById("done").onclick = map;
+    if (!passed)
+      document.getElementById("retry").onclick = () => start(checkIndex);
     if (more)
       document.getElementById("another").onclick = () => start(following.index);
     play(promptId("Finish"));
@@ -251,23 +320,29 @@ function draw() {
     v = vowels[i],
     word = v.example,
     meet = mode === "Meet" || mode === "Word";
-  const stage = ["Pulli", "Read", "Chant", "Patterns", "Compare"].includes(mode)
-    ? "Meet"
-    : ["Combine", "Puzzle", "Inside"].includes(mode)
+  const stage = ["Silent", "Review", "Decode"].includes(mode)
+    ? "Mix"
+    : mode === "Spell"
       ? "Build"
-      : mode === "Sort"
-        ? "Mix"
-        : meet
+      : mode === "Say"
+        ? "Meet"
+        : ["Pulli", "Read", "Chant", "Patterns", "Compare"].includes(mode)
           ? "Meet"
-          : mode === "Mix"
-            ? "Mix"
-            : mode === "Build"
-              ? "Build"
-              : "Choose";
+          : ["Combine", "Puzzle", "Inside"].includes(mode)
+            ? "Build"
+            : mode === "Sort"
+              ? "Mix"
+              : meet
+                ? "Meet"
+                : mode === "Mix"
+                  ? "Mix"
+                  : mode === "Build"
+                    ? "Build"
+                    : "Choose";
   const cheer = cheers[(a.pos + a.index) % cheers.length];
   const panel = (title, html) => {
     screen(
-      `<section class="lesson"><small>${stage}</small><progress value="${a.pos + 1}" max="${a.tasks.length}"></progress><h1>${title}</h1><button id="prompt" aria-label="Replay instructions" data-sound="${promptId(mode)}">🗣️</button>${html}</section>`,
+      `<section class="lesson"><small>${stage}</small><progress aria-label="Garden progress" value="${a.pos}" max="${a.tasks.length}"></progress><h1>${title}</h1><button id="prompt" aria-label="Replay instructions" data-sound="${promptId(mode)}">🗣️</button>${html}</section>`,
     );
   };
   const next = (title) =>
@@ -280,11 +355,12 @@ function draw() {
   if (a.feedback !== null) {
     panel(
       a.feedback ? "You caught it!" : "Let’s try it together",
-      `<div role="status" class="${a.feedback ? "" : "wobble"}">${glyph(i, "big " + animation(i))}${mode === "Sort" ? badge(i) : ""}
+      `<div role="status" class="${a.feedback ? "" : "wobble"}">${glyph(i, "big " + animation(i))}${i >= firstWord ? picture(v.example) : ""}${mode === "Sort" ? badge(i) : ""}
  ${a.feedback ? `<button lang="ta" data-sound="${cheer.audio}">${cheer.text}</button>` : mode === "Sort" ? "<p>Listen to this family</p>" : "<p>Listen for this one</p><div>Compare with " + glyph(a.pick) + "</div>" + contrast(i, a.pick, glyph)}</div>${next(a.pos + 1 === a.tasks.length ? "Finish" : "Next")}`,
     );
     document.getElementById("next").onclick = onward;
     if (!a.feedback) outline(i, a.pick);
+    if (mode === "Silent" && a.feedback) return;
     if (mode === "Sort") {
       play(
         ...(a.feedback
@@ -326,6 +402,8 @@ function draw() {
     save();
     draw();
   }
+  if (wordPlay(t, panel, glyph, next, practice, answer, save, s.settings.muted))
+    return;
   if (special(t, panel, glyph, next, practice, answer, s.settings.muted))
     return;
   if (mode === "Build") {
@@ -348,11 +426,12 @@ function draw() {
     play(promptId(mode), v.audio);
     return;
   }
-  const visible = mode === "See" || t.guided || s.settings.muted;
+  const visible =
+    mode === "See" || t.guided || (s.settings.muted && mode !== "Decode");
   panel(
     visible ? "See & catch" : "Listen & catch",
-    `${visible ? glyph(i, "big") : ""}<button data-sound="${v.audio}">♫ Listen</button><button id="pause"></button>
- <div class="choices">${t.options.map((j) => `<button lang="ta" aria-label="Catch ${vowels[j].glyph}" data-choice="${j}"><span aria-hidden="true">🦋</span>${vowels[j].glyph}</button>`).join("")}</div>`,
+    `${mode === "Decode" && s.settings.muted && !t.guided ? glyph(12 + Math.floor((i - 30) / 12)) + " + " + glyph((i - 30) % 12) : visible ? glyph(i, "big") : ""}<button data-sound="${v.audio}">♫ Listen</button><button id="pause"></button>
+ <div class="choices">${t.options.map((j) => `<button lang="ta" aria-label="Catch ${vowels[j].glyph}" data-choice="${j}"><span aria-hidden="true">🦋</span><span class="shape ${j === 3 ? "wide-ee" : ""}">${vowels[j].glyph}</span></button>`).join("")}</div>`,
   );
   const pause = document.getElementById("pause");
   function flight() {

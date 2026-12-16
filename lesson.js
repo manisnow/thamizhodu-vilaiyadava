@@ -1,5 +1,5 @@
 import { lessons, contrasts } from "./content.js";
-import { items as vowels, gardens, unlock } from "./path.js";
+import { items as vowels, gardens, unlock, checkIndex } from "./path.js";
 import { plan } from "./plans.js";
 export const key = "tamil-world.uyir.v1";
 export function fresh() {
@@ -15,6 +15,8 @@ export function fresh() {
     flowers: [],
     attempt: 0,
     active: null,
+    parked: [],
+    bestCheck: 0,
   };
 }
 export const mastered = (r) =>
@@ -47,6 +49,11 @@ export function migrate(data) {
 }
 export function begin(s, requested = undefined) {
   if (s.active) return;
+  const resume = s.parked.findIndex((a) => a.index === requested);
+  if (resume >= 0) {
+    s.active = s.parked.splice(resume, 1)[0];
+    return;
+  }
   const lesson = lessons.findIndex((_, j) => !s.flowers.includes(j));
   const index = requested ?? (lesson < 0 ? s.attempt % lessons.length : lesson);
   if (index >= lessons.length) {
@@ -145,6 +152,7 @@ export function record(s, correct) {
   if (
     [
       "Meet",
+      "Say",
       "Word",
       "Build",
       "Pulli",
@@ -159,6 +167,8 @@ export function record(s, correct) {
   }
   a.feedback = correct;
   if (correct) r.correct++;
+  if (mode === "Decode" && !task.guided && correct)
+    a.score = (a.score ?? 0) + 1;
   if (!correct) {
     r.misses++;
     r.needsReview = true;
@@ -174,7 +184,18 @@ export function record(s, correct) {
       a.missed.push(i);
       const retry = {
         ...task,
-        mode: ["Sort", "Combine", "Puzzle", "Inside"].includes(mode)
+        placed: [],
+        mode: [
+          "Sort",
+          "Combine",
+          "Puzzle",
+          "Inside",
+          "Picture",
+          "Spell",
+          "Review",
+          "Silent",
+          "Decode",
+        ].includes(mode)
           ? mode
           : "Mix",
         guided: true,
@@ -186,7 +207,15 @@ export function record(s, correct) {
     const type =
       mode === "See"
         ? "visual"
-        : ["Sort", "Combine", "Puzzle", "Inside"].includes(mode)
+        : [
+              "Sort",
+              "Combine",
+              "Puzzle",
+              "Inside",
+              "Picture",
+              "Spell",
+              "Silent",
+            ].includes(mode)
           ? mode
           : "listening";
     if (!r.sessions.includes(a.id)) {
@@ -202,6 +231,10 @@ export function advance(s) {
   const a = s.active;
   a.feedback = null;
   a.pos++;
+  if (a.pos === a.tasks.length && a.index === checkIndex) {
+    s.bestCheck = Math.max(s.bestCheck, a.score ?? 0);
+    if ((a.score ?? 0) < 18) return;
+  }
   if (a.pos === a.tasks.length && !s.flowers.includes(a.index)) {
     s.flowers.push(a.index);
     unlock(s);
