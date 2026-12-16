@@ -1,29 +1,24 @@
-# Tamil World Game - PRD Implementation Summary
+# Tamil World · Letter Garden
 
-## Play the Letter Garden prototype
+Phase 1 teaches the twelve uyir vowels in seven ordered lessons. Levels 2–6 are previews only. The playground is unscored. Progress belongs to the current browser and origin, under `tamil-world.uyir.v1`. The original prototype’s completion lists remain untouched.
 
-Letter Garden offers all 247 Tamil letters, including 12 vowels, 18 consonants, ஆய்த எழுத்து (ஃ), and 216 உயிர்மெய்யெழுத்துகள். The picker also offers individual உயிர்மெய் families. The game picks unfinished letters at random and saves progress in the browser.
+## Play locally
 
-The Level 1 specification also calls for Hear & Repeat, Bubble Pop, Match Image, and Flash Cards. Those activities are pending.
+From the repository root run `python -m http.server 8000 --bind 127.0.0.1` and visit [Letter Garden](http://127.0.0.1:8000/). Use the same address on return. The browser needs HTTP to load the JavaScript modules and audio manifest.
 
-The first 31 letters and 34 உயிர்மெய் letters have bundled recordings. The other 182 use the device’s Tamil voice when available. Level 2 uses only recorded letters on devices without a Tamil voice. Tap **Listen** to replay. [Consonant audio credits](mei-recordings/README.md) · [Aytham and uyirmei audio credits](extra-recordings/README.md)
+## Check the app
 
-To test the 12 vowel recordings in order of play without encountering consonants, open `http://127.0.0.1:8000/?practice=vowels`.
+With Node 22 or newer run `npm ci`, then `npm test`. For the Chrome test run `npm run browser` with Chrome installed. The test uses a temporary browser profile and serves the project at its GitHub Pages subpath. Run `node validate.js` independently without installing packages.
 
-Choose **மெய்யெழுத்துகள்** to practice the 18 consonants on their own, or open `http://127.0.0.1:8000/?practice=consonants` to preselect them. Each letter counts toward the same saved progress for its level across all sets.
+## Publish
 
-Choose **See & Catch** for Level 1, or **Listen & Catch** for Level 2. Listening progress is saved separately.
+GitHub Pages serves the root of main at [Tamil World](https://manisnow.github.io/thamizhodu-vilaiyadava/). Commit and push index.html, garden.css, garden.js, content.js, lesson.js, fonts/, audio/manifest.json and the audio/uyir/, audio/words/ and audio/praise/ folders to main. Keep the tests and package files in source control too. No build or workflow change is needed.
 
-The game uses static HTML, CSS, and JavaScript. Open `index.html` in a browser for a quick preview. To test progress on a local web origin, you can optionally run `python -m http.server 8000 --bind 127.0.0.1` and visit `http://127.0.0.1:8000/`.
+The vowel MP3s are copies from uyir-ezhuthukkal-cleaned/. Word and praise clips use interim synthetic eSpeak NG Tamil. To replace a recording, overwrite its MP3 at the same path, set the voice credit in audio/manifest.json and increment version. Rerun validation. Check spoken examples and praise with a native speaker before publishing.
 
-### Deploy to GitHub Pages
+## Earlier planning documents
 
-1. Use the public GitHub repository `manisnow/thamizhodu-vilaiyadava`.
-2. Upload `index.html`, `garden.css`, `garden.js`, `uyir-ezhuthukkal-cleaned/`, `mei-recordings/`, and `extra-recordings/` to the root of the `main` branch.
-3. In the repository's **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then click **Save**.
-4. Open `https://manisnow.github.io/thamizhodu-vilaiyadava/` after the deployment finishes.
-
-GitHub Free includes Pages hosting for public repositories. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+The following historical project overview describes broader plans beyond the playable phase.
 
 ## Overview
 

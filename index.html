@@ -1,71 +1,13 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Practice all 247 Tamil letters in Letter Garden.">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Letter Garden · Tamil World</title>
-    <link rel="stylesheet" href="garden.css?v=full-alphabet">
-    <script src="garden.js?v=balanced-audio" defer></script>
+    <link rel="stylesheet" href="./garden.css" />
+    <script type="module" src="./garden.js"></script>
   </head>
   <body>
-    <header class="topbar">
-      <span class="brand"><span aria-hidden="true">🌱</span> Tamil World</span>
-      <p id="progress" class="progress" hidden></p>
-    </header>
-    <main>
-      <section class="lesson" aria-labelledby="title">
-        <div class="letter-panel">
-          <h1 id="title">Letter Garden</h1>
-          <div id="frog-stage" class="frog-stage">
-            <span class="frog" aria-hidden="true">🐸</span>
-            <button id="letter" class="letter" type="button" lang="ta" hidden></button>
-          </div>
-          <div id="start-options" class="start-options">
-            <label for="letter-set">Choose letters</label>
-            <select id="letter-set">
-              <option value="basics">First 31 letters</option>
-              <option value="all">All 247 letters</option>
-              <option value="vowels" lang="ta">உயிரெழுத்துகள்</option>
-              <option value="consonants" lang="ta">மெய்யெழுத்துகள்</option>
-              <option value="aytham" lang="ta">ஆய்த எழுத்து · ஃ</option>
-              <option value="compounds" lang="ta">உயிர்மெய்யெழுத்துகள்</option>
-            </select>
-            <div class="level-options" role="group" aria-label="Choose a level">
-              <button id="start" class="level-choice" type="button">
-                <span class="level-icon" aria-hidden="true">👀</span>
-                <span>Level 1</span>
-                <strong>See &amp; Catch</strong>
-              </button>
-              <button id="start-listening" class="level-choice" type="button">
-                <span class="level-icon" aria-hidden="true">🎧</span>
-                <span>Level 2</span>
-                <strong>Listen &amp; Catch</strong>
-              </button>
-            </div>
-            <p id="setup-status" role="status"></p>
-          </div>
-          <button id="listen" class="listen" type="button" hidden>♪ Listen</button>
-          <p id="audio-status" class="audio-status" role="status" hidden></p>
-        </div>
-        <div id="practice" class="practice" hidden>
-          <div class="catch-heading">
-            <h2 id="level-title">Level 1 · See and catch</h2>
-            <button id="pause-flight" type="button" aria-label="Pause butterflies" aria-pressed="false"><span aria-hidden="true">⏸</span></button>
-          </div>
-          <div class="choices" role="group" aria-label="Butterflies carrying letter choices">
-            <button type="button" lang="ta"><span class="butterfly-flight"><span class="butterfly" aria-hidden="true">🦋</span><span class="carried-letter"></span></span></button>
-            <button type="button" lang="ta"><span class="butterfly-flight"><span class="butterfly" aria-hidden="true">🦋</span><span class="carried-letter"></span></span></button>
-            <button type="button" lang="ta"><span class="butterfly-flight"><span class="butterfly" aria-hidden="true">🦋</span><span class="carried-letter"></span></span></button>
-          </div>
-          <div class="answer-result">
-            <span id="flower" class="flower" aria-hidden="true" hidden>🌼</span>
-            <p id="feedback" class="feedback" role="status"></p>
-          </div>
-          <button id="level-menu" class="listen" type="button">Choose a level</button>
-          <p id="mode-note" role="status" hidden></p>
-        </div>
-      </section>
-    </main>
+    <main id="game"></main>
   </body>
 </html>

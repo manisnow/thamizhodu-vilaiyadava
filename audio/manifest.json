@@ -1,0 +1,162 @@
+{
+  "uyir/a": {
+    "file": "audio/uyir/a.mp3",
+    "voice": "Original cleaned recording",
+    "version": 1
+  },
+  "words/amma": {
+    "file": "audio/words/amma.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "uyir/aa": {
+    "file": "audio/uyir/aa.mp3",
+    "voice": "Original cleaned recording",
+    "version": 1
+  },
+  "words/aadu": {
+    "file": "audio/words/aadu.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "uyir/i": {
+    "file": "audio/uyir/i.mp3",
+    "voice": "Original cleaned recording",
+    "version": 1
+  },
+  "words/ilai": {
+    "file": "audio/words/ilai.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "uyir/ii": {
+    "file": "audio/uyir/ii.mp3",
+    "voice": "Original cleaned recording",
+    "version": 1
+  },
+  "words/ee": {
+    "file": "audio/words/ee.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "uyir/u": {
+    "file": "audio/uyir/u.mp3",
+    "voice": "Original cleaned recording",
+    "version": 1
+  },
+  "words/uppu": {
+    "file": "audio/words/uppu.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "uyir/uu": {
+    "file": "audio/uyir/uu.mp3",
+    "voice": "Original cleaned recording",
+    "version": 1
+  },
+  "words/oosi": {
+    "file": "audio/words/oosi.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "uyir/e": {
+    "file": "audio/uyir/e.mp3",
+    "voice": "Original cleaned recording",
+    "version": 1
+  },
+  "words/eli": {
+    "file": "audio/words/eli.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "uyir/ee": {
+    "file": "audio/uyir/ee.mp3",
+    "voice": "Original cleaned recording",
+    "version": 1
+  },
+  "words/aeni": {
+    "file": "audio/words/aeni.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "uyir/ai": {
+    "file": "audio/uyir/ai.mp3",
+    "voice": "Original cleaned recording",
+    "version": 1
+  },
+  "words/ainthu": {
+    "file": "audio/words/ainthu.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "uyir/o": {
+    "file": "audio/uyir/o.mp3",
+    "voice": "Original cleaned recording",
+    "version": 1
+  },
+  "words/ottagam": {
+    "file": "audio/words/ottagam.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "uyir/oo": {
+    "file": "audio/uyir/oo.mp3",
+    "voice": "Original cleaned recording",
+    "version": 1
+  },
+  "words/odam": {
+    "file": "audio/words/odam.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "uyir/au": {
+    "file": "audio/uyir/au.mp3",
+    "voice": "Original cleaned recording",
+    "version": 1
+  },
+  "words/auvai": {
+    "file": "audio/words/auvai.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "praise/1": {
+    "file": "audio/praise/1.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "praise/2": {
+    "file": "audio/praise/2.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "praise/3": {
+    "file": "audio/praise/3.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "praise/4": {
+    "file": "audio/praise/4.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "praise/5": {
+    "file": "audio/praise/5.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "praise/6": {
+    "file": "audio/praise/6.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "praise/7": {
+    "file": "audio/praise/7.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  },
+  "praise/8": {
+    "file": "audio/praise/8.mp3",
+    "voice": "eSpeak NG ta (synthetic)",
+    "version": 1
+  }
+}
