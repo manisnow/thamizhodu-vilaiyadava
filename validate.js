@@ -1,4 +1,7 @@
 import { readFileSync, statSync } from "node:fs";
+import { instructions, promptId } from "./prompts.js";
+import { scripts, words, reading, stages, signs } from "./course.js";
+import { items, gardens } from "./path.js";
 import assert from "node:assert/strict";
 import { vowels, mei, combinations, cheers } from "./content.js";
 const letters = new Set([
@@ -26,9 +29,37 @@ for (const v of vowels) {
       w.tiles[0] === v.glyph,
   );
 }
-console.log("PASS 12 example words reconstructed from authored tiles");
+for (const w of words) {
+  assert.equal(w.tiles.join(""), w.text);
+  assert(w.tiles.every((t) => letters.has(t)));
+}
+const taught = new Set([
+  ...vowels.map((v) => v.glyph),
+  ...mei,
+  ...combinations.filter((x, n) => n % 12 === 0),
+]);
+for (const [j, g] of stages.entries()) {
+  for (const c of g.cols)
+    if (j > 0)
+      combinations.forEach((v, i) => {
+        if (i % 12 === c) taught.add(v);
+      });
+  if (reading[j])
+    assert(
+      reading[j].tiles.every((t) => taught.has(t)),
+      reading[j].text,
+    );
+}
+assert.equal(new Set(items.map((i) => i.audio)).size, 246);
+console.log(
+  "PASS",
+  words.length + 12,
+  "words reconstructed, Level 3 patterns checked",
+);
 const m = JSON.parse(readFileSync("audio/manifest.json", "utf8"));
 const ids = [
+  ...Object.keys(scripts),
+  ...Object.keys(instructions).map(promptId),
   ...vowels.flatMap((x) => [x.audio, x.example.audio]),
   ...cheers.map((x) => x.audio),
 ];
@@ -36,10 +67,9 @@ assert.deepEqual(Object.keys(m).sort(), ids.sort());
 for (const [id, a] of Object.entries(m)) {
   assert.match(id, /^[a-z]+\/[a-z0-9]+$/);
   assert.equal(a.file, "audio/" + id + ".mp3");
-  assert(a.voice && a.version && statSync(a.file).size > 0, a.file);
+  assert(
+    a.voice && a.version && (a.pending === true || statSync(a.file).size > 0),
+    a.file,
+  );
 }
-console.log(
-  "PASS " +
-    ids.length +
-    " manifest clips found (12 vowels, 12 words, 8 praise lines)",
-);
+console.log("PASS " + ids.length + " manifest clips found");

@@ -73,7 +73,7 @@ export const contrasts = [
   [6, 7, 8],
   [9, 10, 11],
 ];
-// Inventory only. The child course exposes no later-level activities.
+// Regular forms share a row-major index with the combining activities.
 const bases = "க ங ச ஞ ட ண த ந ப ம ய ர ல வ ழ ள ற ன".split(" ");
 export const mei = bases.map((b) => b + "்");
 const signs = ["", "ா", "ி", "ீ", "ு", "ூ", "ெ", "ே", "ை", "ொ", "ோ", "ௌ"];

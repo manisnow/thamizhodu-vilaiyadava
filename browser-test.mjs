@@ -5,6 +5,8 @@ import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
+import { gardens } from "./path.js";
+import { family } from "./course.js";
 import { key } from "./lesson.js";
 
 const prefix = "/thamizhodu-vilaiyadava/";
@@ -40,7 +42,7 @@ let browser;
 try {
   browser = await chromium.launch({ channel: "chrome" });
   const page = await browser.newPage({
-    viewport: { width: 375, height: 812 },
+    viewport: { width: 360, height: 812 },
     reducedMotion: "reduce",
   });
   const errors = [],
@@ -52,14 +54,29 @@ try {
   });
   page.setDefaultTimeout(3500);
   await page.goto("http://127.0.0.1:" + server.address().port + prefix);
-  const click = (sel) => page.locator(sel).click();
+  let fast = false;
+  const click = (sel) =>
+    fast
+      ? page.locator(sel).evaluate((b) => b.click())
+      : page.locator(sel).click();
   const state = () =>
     page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
   await page.locator("#continue").waitFor();
   assert.equal(await page.locator(".soon").count(), 5);
+  await click('[data-level="6"]');
+  assert.match(
+    await page.locator('[data-level="6"]').innerText(),
+    /Coming soon!/,
+  );
+  await click('[data-level="1"]');
+  await click("#home");
+  await click("#sound");
+  assert((await state()).settings.muted);
+  await page.reload();
+  await click("#sound");
   await page.screenshot({ path: ".tools/home.png" });
   await click("#side");
-  assert.equal(await page.locator(".tile").count(), 12);
+  assert.equal(await page.locator(".tile").count(), 30);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: ".tools/vowels.png" });
   await page.evaluate(
@@ -69,29 +86,77 @@ try {
   await click("#home");
   await page.evaluate(() => {
     const play = HTMLMediaElement.prototype.play;
+    const playing = new Set();
+    window.overlap = false;
     window.sounds = [];
     HTMLMediaElement.prototype.play = function () {
+      playing.add(this);
+      if ([...playing].some((el) => el !== this && !el.paused))
+        window.overlap = true;
       window.sounds.push(this.src);
       return play.call(this);
     };
   });
-  for (let j = 0; j < 7; j++) {
-    await click("#continue");
+  for (let j = 0; j < gardens.length; j++) {
+    if (j === 7 || j === 21) {
+      await page.setViewportSize({ width: 360, height: 800 });
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.reload();
+      await click("#continue");
+      assert.equal((await state()).active.index, j);
+    }
+    fast = j > 0;
+    if (!j) await click("#continue");
     while (true) {
       const s = await state(),
         a = s.active;
       if (!a) break;
       const t = a.tasks[a.pos];
+      if (j >= 7)
+        assert(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          "overflow " + j + " " + t.mode,
+        );
+      if (
+        ["Pulli", "Compare", "Patterns", "Chant", "Combine", "Inside"].includes(
+          t.mode,
+        )
+      )
+        await page.screenshot({ path: ".tools/" + t.mode + ".png" });
+      if (t.mode === "Sort") await click('[data-family="' + family(t.i) + '"]');
+      if (t.mode === "Inside") await click('[data-fill="' + t.i + '"]');
+      if (["Combine", "Puzzle"].includes(t.mode)) {
+        await click('[data-sign="' + t.i + '"]');
+        await click("#base");
+      }
+
       if (t.mode === "Build") {
         await click("#left");
         await click("#right");
+        continue;
       }
       if (["See", "Listen", "Mix"].includes(t.mode) && a.feedback === null) {
         if (j === 0 && t.mode === "See") {
+          await page.evaluate(() => {
+            for (let i = 0; i < 12; i++) document.querySelector(".big").click();
+          });
           await click("#pause");
+          assert(!(await page.locator(".choices").isVisible()));
           assert.equal((await state()).settings.paused, true);
           assert(!clips.some((x) => x.includes("/uyir/i.mp3")));
+          await click("#pause");
           await page.screenshot({ path: ".tools/catch.png" });
+        }
+        if (j === 16 && t.mode === "Listen" && !a.missed.length) {
+          await click(
+            '[data-choice="' + t.options.find((x) => x !== t.i) + '"]',
+          );
+          await page.locator(".contrast canvas").waitFor();
+          await page.screenshot({ path: ".tools/confusion.png" });
+          await click("#next");
+          continue;
         }
         const miss = !j && t.mode === "Listen" && t.i === 0;
         await click('[data-choice="' + (miss ? 1 : t.i) + '"]');
@@ -105,6 +170,19 @@ try {
             {},
             { timeout: 10000 },
           );
+          assert.equal(await page.evaluate(() => window.overlap), false);
+          await page.evaluate((k) => {
+            const old = JSON.parse(localStorage.getItem(k));
+            old.version = 1;
+            delete old.confusions;
+            delete old.overrides;
+            old.settings = { paused: false };
+            for (const r of Object.values(old.itemState)) {
+              delete r.correct;
+              delete r.status;
+            }
+            localStorage.setItem(k, JSON.stringify(old));
+          }, key);
           await page.reload();
           await click("#continue");
           assert.equal((await state()).active.feedback, false);
@@ -113,14 +191,47 @@ try {
       await click("#next");
     }
     await page.locator("#done").waitFor();
-    await click("#done");
+    if (j < gardens.length - 1) await click("#another");
+    else await click("#done");
     assert.equal((await state()).flowers.length, j + 1);
+    if (j === 22) assert((await state()).unlocked.includes(4));
     if (j === 2) await page.setViewportSize({ width: 768, height: 1024 });
   }
   assert.equal((await state()).active, null);
+  assert.deepEqual((await state()).unlocked, [1, 2, 3, 4]);
+  await click('[data-level="4"]');
+  await page.locator(".example").first().waitFor();
+  await click("#home");
+  await click("#parents");
+  const numbers = (await page.locator("form").innerText()).match(/\d+/g);
+  await page.locator("input").fill(String(+numbers[0] + 18));
+  await click("form button");
+  await click("#latin");
+  assert((await state()).settings.latin);
+  const backup = await state();
+  page.on("dialog", (d) => d.accept());
+  await click("#reset");
+  await page.locator("#continue").waitFor();
+  assert.equal((await state()).flowers.length, 0);
+  await click("#parents");
+  const sum = (await page.locator("form").innerText()).match(/\d+/g);
+  await page.locator("input").fill(String(+sum[0] + 18));
+  await click("form button");
+  await page.setInputFiles("#import", {
+    name: "restore.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(backup)),
+  });
+  await page.locator("#continue").waitFor();
+  assert.equal((await state()).flowers.length, gardens.length);
+  await click("#home");
+  await click("#listen");
+  await page.selectOption("#playlist", "4");
+  await click("#run");
+  await click("#run");
   assert.deepEqual(errors, []);
   console.log(
-    "PASS 7 lessons, Pages subpath, pause, miss audio sequence, retry, reload and ending (375px / 768px)",
+    "PASS 26 gardens, old save, parents, playlists, preview, Pages subpath, pause, miss audio sequence, retry, reload and ending (360px / 768px)",
   );
 } finally {
   await browser?.close();

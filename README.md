@@ -12,9 +12,18 @@ With Node 22 or newer run `npm ci`, then `npm test`. For the Chrome test run `np
 
 ## Publish
 
-GitHub Pages serves the root of main at [Tamil World](https://manisnow.github.io/thamizhodu-vilaiyadava/). Commit and push index.html, garden.css, garden.js, content.js, lesson.js, fonts/, audio/manifest.json and the audio/uyir/, audio/words/ and audio/praise/ folders to main. Keep the tests and package files in source control too. No build or workflow change is needed.
+GitHub Pages serves the root of main at [Tamil World](https://manisnow.github.io/thamizhodu-vilaiyadava/). Publish index.html, garden.css, all browser modules in the repository root, fonts/, audio/manifest.json and all clip directories referenced by the manifest. Keep the tests and package files in source control too. No build or workflow change is needed.
 
-The vowel MP3s are copies from uyir-ezhuthukkal-cleaned/. Word and praise clips use interim synthetic eSpeak NG Tamil. To replace a recording, overwrite its MP3 at the same path, set the voice credit in audio/manifest.json and increment version. Rerun validation. Check spoken examples and praise with a native speaker before publishing.
+The vowel MP3s are copies from uyir-ezhuthukkal-cleaned/. The remaining clips, including mei and uyirmei, use interim synthetic eSpeak NG Tamil. To replace a recording, overwrite its MP3 at the same path, set the voice credit in audio/manifest.json and increment version. Rerun validation. Check spoken examples and praise with a native speaker before publishing.
+
+## Course files
+
+- content.js holds vowels, letter inventory, u-form overrides and praise.
+- course.js defines families, examples, chants, sign groups and reading words.
+- path.js assigns stable inventory and garden indices. Append new gardens instead of renumbering existing saves.
+- lesson.js maintains attempts and spaced review. plans.js builds mei and uyirmei tasks.
+- garden.js and activities.js handle screens and interaction. sound.js owns playback and prompts.js lists spoken instructions.
+- parents.js handles the gate, local settings and progress files.
 
 ## Earlier planning documents
 

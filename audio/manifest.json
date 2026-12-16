@@ -158,5 +158,1370 @@
     "file": "audio/praise/8.mp3",
     "voice": "eSpeak NG ta (synthetic)",
     "version": 1
+  },
+  "instructions/meet": {
+    "file": "audio/instructions/meet.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/word": {
+    "file": "audio/instructions/word.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/see": {
+    "file": "audio/instructions/see.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/listen": {
+    "file": "audio/instructions/listen.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/mix": {
+    "file": "audio/instructions/mix.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/build": {
+    "file": "audio/instructions/build.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/finish": {
+    "file": "audio/instructions/finish.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/pulli": {
+    "file": "audio/instructions/pulli.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/compare": {
+    "file": "audio/instructions/compare.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/sort": {
+    "file": "audio/instructions/sort.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/chant": {
+    "file": "audio/instructions/chant.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/combine": {
+    "file": "audio/instructions/combine.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/puzzle": {
+    "file": "audio/instructions/puzzle.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/read": {
+    "file": "audio/instructions/read.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "family/0": {
+    "file": "audio/family/0.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "family/1": {
+    "file": "audio/family/1.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "family/2": {
+    "file": "audio/family/2.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/k": {
+    "file": "audio/mei/k.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/ng": {
+    "file": "audio/mei/ng.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/ch": {
+    "file": "audio/mei/ch.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/nj": {
+    "file": "audio/mei/nj.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/tt": {
+    "file": "audio/mei/tt.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/nn": {
+    "file": "audio/mei/nn.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/th": {
+    "file": "audio/mei/th.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/n": {
+    "file": "audio/mei/n.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/p": {
+    "file": "audio/mei/p.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/m": {
+    "file": "audio/mei/m.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/y": {
+    "file": "audio/mei/y.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/r": {
+    "file": "audio/mei/r.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/l": {
+    "file": "audio/mei/l.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/v": {
+    "file": "audio/mei/v.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/zh": {
+    "file": "audio/mei/zh.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/ll": {
+    "file": "audio/mei/ll.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/rr": {
+    "file": "audio/mei/rr.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "mei/nh": {
+    "file": "audio/mei/nh.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ka": {
+    "file": "audio/uyirmei/ka.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/kaa": {
+    "file": "audio/uyirmei/kaa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ki": {
+    "file": "audio/uyirmei/ki.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/kii": {
+    "file": "audio/uyirmei/kii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ku": {
+    "file": "audio/uyirmei/ku.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/kuu": {
+    "file": "audio/uyirmei/kuu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ke": {
+    "file": "audio/uyirmei/ke.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/kee": {
+    "file": "audio/uyirmei/kee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/kai": {
+    "file": "audio/uyirmei/kai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ko": {
+    "file": "audio/uyirmei/ko.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/koo": {
+    "file": "audio/uyirmei/koo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/kau": {
+    "file": "audio/uyirmei/kau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nga": {
+    "file": "audio/uyirmei/nga.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ngaa": {
+    "file": "audio/uyirmei/ngaa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ngi": {
+    "file": "audio/uyirmei/ngi.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ngii": {
+    "file": "audio/uyirmei/ngii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ngu": {
+    "file": "audio/uyirmei/ngu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nguu": {
+    "file": "audio/uyirmei/nguu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nge": {
+    "file": "audio/uyirmei/nge.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ngee": {
+    "file": "audio/uyirmei/ngee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ngai": {
+    "file": "audio/uyirmei/ngai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ngo": {
+    "file": "audio/uyirmei/ngo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ngoo": {
+    "file": "audio/uyirmei/ngoo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ngau": {
+    "file": "audio/uyirmei/ngau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/cha": {
+    "file": "audio/uyirmei/cha.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/chaa": {
+    "file": "audio/uyirmei/chaa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/chi": {
+    "file": "audio/uyirmei/chi.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/chii": {
+    "file": "audio/uyirmei/chii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/chu": {
+    "file": "audio/uyirmei/chu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/chuu": {
+    "file": "audio/uyirmei/chuu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/che": {
+    "file": "audio/uyirmei/che.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/chee": {
+    "file": "audio/uyirmei/chee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/chai": {
+    "file": "audio/uyirmei/chai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/cho": {
+    "file": "audio/uyirmei/cho.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/choo": {
+    "file": "audio/uyirmei/choo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/chau": {
+    "file": "audio/uyirmei/chau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nja": {
+    "file": "audio/uyirmei/nja.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/njaa": {
+    "file": "audio/uyirmei/njaa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nji": {
+    "file": "audio/uyirmei/nji.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/njii": {
+    "file": "audio/uyirmei/njii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nju": {
+    "file": "audio/uyirmei/nju.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/njuu": {
+    "file": "audio/uyirmei/njuu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nje": {
+    "file": "audio/uyirmei/nje.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/njee": {
+    "file": "audio/uyirmei/njee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/njai": {
+    "file": "audio/uyirmei/njai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/njo": {
+    "file": "audio/uyirmei/njo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/njoo": {
+    "file": "audio/uyirmei/njoo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/njau": {
+    "file": "audio/uyirmei/njau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/tta": {
+    "file": "audio/uyirmei/tta.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ttaa": {
+    "file": "audio/uyirmei/ttaa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/tti": {
+    "file": "audio/uyirmei/tti.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ttii": {
+    "file": "audio/uyirmei/ttii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ttu": {
+    "file": "audio/uyirmei/ttu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ttuu": {
+    "file": "audio/uyirmei/ttuu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/tte": {
+    "file": "audio/uyirmei/tte.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ttee": {
+    "file": "audio/uyirmei/ttee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ttai": {
+    "file": "audio/uyirmei/ttai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/tto": {
+    "file": "audio/uyirmei/tto.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ttoo": {
+    "file": "audio/uyirmei/ttoo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ttau": {
+    "file": "audio/uyirmei/ttau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nna": {
+    "file": "audio/uyirmei/nna.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nnaa": {
+    "file": "audio/uyirmei/nnaa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nni": {
+    "file": "audio/uyirmei/nni.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nnii": {
+    "file": "audio/uyirmei/nnii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nnu": {
+    "file": "audio/uyirmei/nnu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nnuu": {
+    "file": "audio/uyirmei/nnuu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nne": {
+    "file": "audio/uyirmei/nne.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nnee": {
+    "file": "audio/uyirmei/nnee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nnai": {
+    "file": "audio/uyirmei/nnai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nno": {
+    "file": "audio/uyirmei/nno.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nnoo": {
+    "file": "audio/uyirmei/nnoo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nnau": {
+    "file": "audio/uyirmei/nnau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/tha": {
+    "file": "audio/uyirmei/tha.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/thaa": {
+    "file": "audio/uyirmei/thaa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/thi": {
+    "file": "audio/uyirmei/thi.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/thii": {
+    "file": "audio/uyirmei/thii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/thu": {
+    "file": "audio/uyirmei/thu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/thuu": {
+    "file": "audio/uyirmei/thuu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/the": {
+    "file": "audio/uyirmei/the.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/thee": {
+    "file": "audio/uyirmei/thee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/thai": {
+    "file": "audio/uyirmei/thai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/tho": {
+    "file": "audio/uyirmei/tho.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/thoo": {
+    "file": "audio/uyirmei/thoo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/thau": {
+    "file": "audio/uyirmei/thau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/na": {
+    "file": "audio/uyirmei/na.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/naa": {
+    "file": "audio/uyirmei/naa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ni": {
+    "file": "audio/uyirmei/ni.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nii": {
+    "file": "audio/uyirmei/nii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nu": {
+    "file": "audio/uyirmei/nu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nuu": {
+    "file": "audio/uyirmei/nuu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ne": {
+    "file": "audio/uyirmei/ne.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nee": {
+    "file": "audio/uyirmei/nee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nai": {
+    "file": "audio/uyirmei/nai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/no": {
+    "file": "audio/uyirmei/no.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/noo": {
+    "file": "audio/uyirmei/noo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nau": {
+    "file": "audio/uyirmei/nau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/pa": {
+    "file": "audio/uyirmei/pa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/paa": {
+    "file": "audio/uyirmei/paa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/pi": {
+    "file": "audio/uyirmei/pi.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/pii": {
+    "file": "audio/uyirmei/pii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/pu": {
+    "file": "audio/uyirmei/pu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/puu": {
+    "file": "audio/uyirmei/puu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/pe": {
+    "file": "audio/uyirmei/pe.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/pee": {
+    "file": "audio/uyirmei/pee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/pai": {
+    "file": "audio/uyirmei/pai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/po": {
+    "file": "audio/uyirmei/po.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/poo": {
+    "file": "audio/uyirmei/poo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/pau": {
+    "file": "audio/uyirmei/pau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ma": {
+    "file": "audio/uyirmei/ma.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/maa": {
+    "file": "audio/uyirmei/maa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/mi": {
+    "file": "audio/uyirmei/mi.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/mii": {
+    "file": "audio/uyirmei/mii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/mu": {
+    "file": "audio/uyirmei/mu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/muu": {
+    "file": "audio/uyirmei/muu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/me": {
+    "file": "audio/uyirmei/me.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/mee": {
+    "file": "audio/uyirmei/mee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/mai": {
+    "file": "audio/uyirmei/mai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/mo": {
+    "file": "audio/uyirmei/mo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/moo": {
+    "file": "audio/uyirmei/moo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/mau": {
+    "file": "audio/uyirmei/mau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ya": {
+    "file": "audio/uyirmei/ya.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/yaa": {
+    "file": "audio/uyirmei/yaa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/yi": {
+    "file": "audio/uyirmei/yi.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/yii": {
+    "file": "audio/uyirmei/yii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/yu": {
+    "file": "audio/uyirmei/yu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/yuu": {
+    "file": "audio/uyirmei/yuu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ye": {
+    "file": "audio/uyirmei/ye.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/yee": {
+    "file": "audio/uyirmei/yee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/yai": {
+    "file": "audio/uyirmei/yai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/yo": {
+    "file": "audio/uyirmei/yo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/yoo": {
+    "file": "audio/uyirmei/yoo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/yau": {
+    "file": "audio/uyirmei/yau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ra": {
+    "file": "audio/uyirmei/ra.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/raa": {
+    "file": "audio/uyirmei/raa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ri": {
+    "file": "audio/uyirmei/ri.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rii": {
+    "file": "audio/uyirmei/rii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ru": {
+    "file": "audio/uyirmei/ru.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ruu": {
+    "file": "audio/uyirmei/ruu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/re": {
+    "file": "audio/uyirmei/re.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ree": {
+    "file": "audio/uyirmei/ree.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rai": {
+    "file": "audio/uyirmei/rai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ro": {
+    "file": "audio/uyirmei/ro.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/roo": {
+    "file": "audio/uyirmei/roo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rau": {
+    "file": "audio/uyirmei/rau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/la": {
+    "file": "audio/uyirmei/la.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/laa": {
+    "file": "audio/uyirmei/laa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/li": {
+    "file": "audio/uyirmei/li.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/lii": {
+    "file": "audio/uyirmei/lii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/lu": {
+    "file": "audio/uyirmei/lu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/luu": {
+    "file": "audio/uyirmei/luu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/le": {
+    "file": "audio/uyirmei/le.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/lee": {
+    "file": "audio/uyirmei/lee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/lai": {
+    "file": "audio/uyirmei/lai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/lo": {
+    "file": "audio/uyirmei/lo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/loo": {
+    "file": "audio/uyirmei/loo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/lau": {
+    "file": "audio/uyirmei/lau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/va": {
+    "file": "audio/uyirmei/va.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/vaa": {
+    "file": "audio/uyirmei/vaa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/vi": {
+    "file": "audio/uyirmei/vi.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/vii": {
+    "file": "audio/uyirmei/vii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/vu": {
+    "file": "audio/uyirmei/vu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/vuu": {
+    "file": "audio/uyirmei/vuu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/ve": {
+    "file": "audio/uyirmei/ve.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/vee": {
+    "file": "audio/uyirmei/vee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/vai": {
+    "file": "audio/uyirmei/vai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/vo": {
+    "file": "audio/uyirmei/vo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/voo": {
+    "file": "audio/uyirmei/voo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/vau": {
+    "file": "audio/uyirmei/vau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/zha": {
+    "file": "audio/uyirmei/zha.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/zhaa": {
+    "file": "audio/uyirmei/zhaa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/zhi": {
+    "file": "audio/uyirmei/zhi.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/zhii": {
+    "file": "audio/uyirmei/zhii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/zhu": {
+    "file": "audio/uyirmei/zhu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/zhuu": {
+    "file": "audio/uyirmei/zhuu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/zhe": {
+    "file": "audio/uyirmei/zhe.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/zhee": {
+    "file": "audio/uyirmei/zhee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/zhai": {
+    "file": "audio/uyirmei/zhai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/zho": {
+    "file": "audio/uyirmei/zho.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/zhoo": {
+    "file": "audio/uyirmei/zhoo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/zhau": {
+    "file": "audio/uyirmei/zhau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/lla": {
+    "file": "audio/uyirmei/lla.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/llaa": {
+    "file": "audio/uyirmei/llaa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/lli": {
+    "file": "audio/uyirmei/lli.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/llii": {
+    "file": "audio/uyirmei/llii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/llu": {
+    "file": "audio/uyirmei/llu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/lluu": {
+    "file": "audio/uyirmei/lluu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/lle": {
+    "file": "audio/uyirmei/lle.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/llee": {
+    "file": "audio/uyirmei/llee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/llai": {
+    "file": "audio/uyirmei/llai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/llo": {
+    "file": "audio/uyirmei/llo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/lloo": {
+    "file": "audio/uyirmei/lloo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/llau": {
+    "file": "audio/uyirmei/llau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rra": {
+    "file": "audio/uyirmei/rra.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rraa": {
+    "file": "audio/uyirmei/rraa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rri": {
+    "file": "audio/uyirmei/rri.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rrii": {
+    "file": "audio/uyirmei/rrii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rru": {
+    "file": "audio/uyirmei/rru.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rruu": {
+    "file": "audio/uyirmei/rruu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rre": {
+    "file": "audio/uyirmei/rre.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rree": {
+    "file": "audio/uyirmei/rree.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rrai": {
+    "file": "audio/uyirmei/rrai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rro": {
+    "file": "audio/uyirmei/rro.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rroo": {
+    "file": "audio/uyirmei/rroo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/rrau": {
+    "file": "audio/uyirmei/rrau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nha": {
+    "file": "audio/uyirmei/nha.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nhaa": {
+    "file": "audio/uyirmei/nhaa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nhi": {
+    "file": "audio/uyirmei/nhi.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nhii": {
+    "file": "audio/uyirmei/nhii.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nhu": {
+    "file": "audio/uyirmei/nhu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nhuu": {
+    "file": "audio/uyirmei/nhuu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nhe": {
+    "file": "audio/uyirmei/nhe.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nhee": {
+    "file": "audio/uyirmei/nhee.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nhai": {
+    "file": "audio/uyirmei/nhai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nho": {
+    "file": "audio/uyirmei/nho.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nhoo": {
+    "file": "audio/uyirmei/nhoo.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "uyirmei/nhau": {
+    "file": "audio/uyirmei/nhau.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/akka": {
+    "file": "audio/words/akka.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/pachai": {
+    "file": "audio/words/pachai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/pattu": {
+    "file": "audio/words/pattu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/kan": {
+    "file": "audio/words/kan.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/paththu": {
+    "file": "audio/words/paththu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/panthu": {
+    "file": "audio/words/panthu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/appa": {
+    "file": "audio/words/appa.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/maram": {
+    "file": "audio/words/maram.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/naai": {
+    "file": "audio/words/naai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/kaar": {
+    "file": "audio/words/kaar.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/paal": {
+    "file": "audio/words/paal.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/avvai": {
+    "file": "audio/words/avvai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/yaazh": {
+    "file": "audio/words/yaazh.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/thaal": {
+    "file": "audio/words/thaal.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/kaatru": {
+    "file": "audio/words/kaatru.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/meen": {
+    "file": "audio/words/meen.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/kili": {
+    "file": "audio/words/kili.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/koodu": {
+    "file": "audio/words/koodu.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/kai": {
+    "file": "audio/words/kai.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "words/kozhi": {
+    "file": "audio/words/kozhi.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/inside": {
+    "file": "audio/instructions/inside.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
+  },
+  "instructions/patterns": {
+    "file": "audio/instructions/patterns.mp3",
+    "voice": "eSpeak NG ta",
+    "version": 1
   }
 }
