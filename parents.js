@@ -22,11 +22,14 @@ export function parents(s, screen, save, map, glyph) {
       .sort((a, b) => Number(b[1]) - Number(a[1]))
       .slice(0, 6);
     screen(`<section class="parents"><h1>Parents</h1>
- <p>All activities use a synthetic female Tamil voice. The audio is stored with the game and balanced for consistent volume.</p>
+ <p>All activities use a synthetic female Tamil voice. Until native recordings arrive, long vowels are stretched to about twice the short duration for practice. The audio is stored with the game and balanced for consistent volume.</p>
  <label><input type="checkbox" id="audioOn" ${s.settings.muted ? "" : "checked"}> Sound</label>
  <label><input type="checkbox" id="latin" ${s.settings.latin ? "checked" : ""}> Transliteration</label>
+ <label><input type="checkbox" id="music" ${s.settings.music ? "checked" : ""}> Soft music</label><p>Seen means introduced. Learning means at least one correct answer. Mastered means correct answers in two types of activity across two visits. A flower means every garden target was answered correctly at least once, including guided retries.</p>
+ <p>Mixed check counts first answers only. 18 of 20 completes the check. Practice after a miss does not change that score.</p>
+ <p>ē and ō are long e and o. ṉ marks ன். The letter ச் is introduced as “ch”. In words it can sound like “s”, as in சிவப்பு (sivappu).</p>
  <h2>Progress</h2><p>✓ Mastered · ◒ Learning · ◇ Seen · ○ New</p>
- ${[1, 2, 3, 4]
+ ${[1, 2, 3, 4, 5, 6]
    .map((l) => {
      const list = byLevel(l);
      return `<details><summary>${levels[l - 1]} · ${list.filter((g) => s.flowers.includes(g.index)).length}/${list.length}</summary>
@@ -77,7 +80,8 @@ export function parents(s, screen, save, map, glyph) {
     document.querySelectorAll(".parents input[type=checkbox]").forEach(
       (/** @type {HTMLInputElement} */ b) =>
         (b.onchange = () => {
-          if (b.id === "latin") s.settings.latin = b.checked;
+          if (b.id === "music") s.settings.music = b.checked;
+          else if (b.id === "latin") s.settings.latin = b.checked;
           else if (b.id === "audioOn") s.settings.muted = !b.checked;
           else {
             const l = +b.dataset.open;
@@ -115,8 +119,17 @@ export function parents(s, screen, save, map, glyph) {
       try {
         const data = migrate(JSON.parse(await file.files[0].text()));
         if (
+          !Number.isInteger(data.hat) ||
+          data.hat < 0 ||
+          data.hat > 4 ||
+          !Object.values(data.pond).every(
+            (/** @type {any} */ p) =>
+              Number.isInteger(p.position) &&
+              p.position >= 0 &&
+              p.position <= gardens.length + 1,
+          ) ||
           !data.flowers.every((i) => Number.isInteger(i) && gardens[i]) ||
-          !data.overrides.every((l) => [2, 3, 4].includes(l)) ||
+          !data.overrides.every((l) => [2, 3, 4, 5, 6].includes(l)) ||
           !Object.values(data.itemState).every((r) =>
             Number.isInteger(r.correct),
           ) ||

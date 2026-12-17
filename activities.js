@@ -1,4 +1,6 @@
-import { items } from "./path.js";
+import { tone } from "./fun.js";
+import { sentence, highlight } from "./reader.js";
+import { items, gardens } from "./path.js";
 import {
   words,
   column,
@@ -13,9 +15,9 @@ import {
 } from "./course.js";
 import { play, sequence, stop } from "./sound.js";
 import { promptId } from "./prompts.js";
-export function picture(w) {
+export function picture(w, target = "") {
   return w
-    ? `<button class="example" data-sound="${w.audio}"><span role="img" aria-label="${w.pictureName}">${w.picture}</span> <span lang="ta">${w.text}</span></button>`
+    ? `<button class="example" data-sound="${w.audio}"><span role="img" aria-label="${w.pictureName}">${w.picture}</span> <span lang="ta">${w.tiles.map((x) => (x === target ? `<mark>${x}</mark>` : x)).join("")}</span></button>`
     : "";
 }
 export function badge(i) {
@@ -100,8 +102,8 @@ export function special(t, panel, glyph, next, practice, answer, muted) {
   if (mode === "Pulli") {
     show(
       "The dot takes the sound’s tail away",
-      `<div class="dot">${glyph(30, "big")} → ${glyph(12, "big land")}</div>`,
-      items[30].audio,
+      `<div class="dot">${glyph(30 + (i - 12) * 12, "big")} → ${glyph(i, "big land")}</div>`,
+      items[30 + (i - 12) * 12].audio,
       audio,
     );
   } else if (mode === "Compare") {
@@ -138,7 +140,7 @@ export function special(t, panel, glyph, next, practice, answer, muted) {
   } else if (mode === "Read") {
     show(
       "Read together",
-      picture(word) +
+      picture(word, items[i].glyph) +
         "<div>" +
         word.tiles
           .map((x) => glyph(items.findIndex((v) => v.glyph === x)))
@@ -149,7 +151,7 @@ export function special(t, panel, glyph, next, practice, answer, muted) {
     );
   } else if (mode === "Inside") {
     panel(
-      "Fill in the dot letter",
+      "Find the missing letter",
       `<button data-sound="${word.audio}" lang="ta">${word.tiles.map((x) => (x === items[i].glyph ? "＿" : x)).join("")}</button>` +
         (t.guided || muted ? glyph(i) : "") +
         "<div>" +
@@ -179,10 +181,12 @@ export function special(t, panel, glyph, next, practice, answer, muted) {
     const repeat = () =>
       sequence(
         [intro, ...list.map((n) => items[n].audio)],
-        (k) =>
+        (k) => {
+          if (k) tone(450);
           document
             .querySelectorAll(".samples button")
-            .forEach((b, j) => b.classList.toggle("sing", k === j + 1)),
+            .forEach((b, j) => b.classList.toggle("sing", k === j + 1));
+        },
         () => {},
         mode === "Chant" ? 360 : 550,
       );
@@ -225,7 +229,7 @@ export function special(t, panel, glyph, next, practice, answer, muted) {
       if (selected != null) answer(selected);
     };
     target.onclick = () =>
-      selected == null ? play(items[b].audio) : answer(selected);
+      selected == null ? play(intro, items[b].audio) : answer(selected);
     play(intro, items[b].audio, audio);
   } else return false;
   return true;
@@ -235,6 +239,12 @@ export function meetDetails(i, glyph) {
 }
 export function playlists(screen, glyph, muted) {
   const lists = [
+    ...gardens
+      .filter((g) => g.level >= 5)
+      .map((g) => ({ name: g.title, ids: g.group })),
+    ...gardens
+      .filter((g) => g.level === 4)
+      .map((g) => ({ name: g.title, ids: g.group })),
     { name: "Uyir", ids: items.slice(0, 12).map((_, i) => i) },
     ...familyRows.map((r, n) => ({
       name: families[n],
@@ -245,18 +255,38 @@ export function playlists(screen, glyph, muted) {
       ids: row(r),
     })),
   ];
-  let j = 0,
+  let j = 12,
     pos = 0,
     running = false;
   function render() {
     const list = lists[j];
-    screen(`<section class="dim"><h1>Listen only</h1><select id="playlist" aria-label="Choose a playlist" lang="ta">${lists.map((x, k) => `<option value="${k}" ${j === k ? "selected" : ""}>${x.name}</option>`).join("")}</select>
- <div id="now"></div><button id="run">▶ Play</button><button id="again">↻ Replay</button><p>Listen, then say it back.</p></section>`);
+    screen(`<section class="dim"><h1>Listen only</h1><h2>${list.name}</h2>
+ <div id="now"></div><button id="run">▶ Play</button><div id="strip" lang="ta"></div><p>Listen, then say it back.</p>${lists.map((x, k) => `<button data-list="${k}"><span class="scenePic">${items[x.ids[0]].example?.picture ?? "🎶"}</span>${x.name}</button>`).join("")}</section>`);
     const run = document.getElementById("run");
     function display() {
       const now = document.getElementById("now");
       now.innerHTML =
         pos === list.ids.length ? "All done!" : glyph(list.ids[pos], "big");
+      const v = items[list.ids[pos]];
+      document.getElementById("strip").innerHTML = v?.parts
+        ? sentence(v)
+        : list.ids
+            .map(
+              (n, k) =>
+                '<span class="' +
+                (pos === k ? "sing" : "") +
+                '">' +
+                items[n].glyph +
+                "</span>",
+            )
+            .join(" ");
+      document.querySelectorAll("#strip button").forEach(
+        (/** @type {HTMLButtonElement} */ b) =>
+          (b.onclick = () => {
+            pause();
+            play(b.dataset.sound);
+          }),
+      );
       if (now.firstChild instanceof HTMLButtonElement)
         now.firstChild.onclick = () => {
           pause();
@@ -280,6 +310,7 @@ export function playlists(screen, glyph, muted) {
       sequence(
         list.ids.slice(pos).map((n) => items[n].audio),
         (k) => {
+          tone(520);
           pos = from + k;
           display();
         },
@@ -288,20 +319,24 @@ export function playlists(screen, glyph, muted) {
           pos = list.ids.length;
           display();
         },
-        1200,
+        900,
+        (f) => {
+          const v = items[list.ids[pos]];
+          if (v?.parts) highlight(v, f);
+        },
       );
     }
     run.onclick = () => (running ? pause() : start());
-    document.getElementById("again").onclick = () => {
-      pos = 0;
-      start();
-    };
-    document.getElementById("playlist").onchange = (e) => {
-      j = +e.target["value"];
-      pos = 0;
-      running = false;
-      render();
-    };
+    document.querySelectorAll("[data-list]").forEach(
+      (/** @type {HTMLButtonElement} */ b) =>
+        (b.onclick = () => {
+          pause();
+          pos = 0;
+          j = +b.dataset.list;
+          render();
+          document.getElementById("run").click();
+        }),
+    );
     document.getElementById("sound").addEventListener("click", pause);
     display();
   }

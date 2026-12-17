@@ -20,7 +20,7 @@ export async function playtest(page) {
   const reference = await page
     .locator(".row .shape")
     .evaluateAll((nodes) => nodes.map((n) => n.textContent));
-  const samples = [0, 4, 16].flatMap((r) =>
+  const samples = [0, 4, 8, 16].flatMap((r) =>
     Array.from({ length: 12 }, (_, c) => 30 + 12 * r + c),
   );
   const s = fresh();
@@ -59,7 +59,7 @@ export async function playtest(page) {
   });
   await page.evaluate((texts) => {
     document.querySelectorAll(".lesson button").forEach((button, k) => {
-      button.className = k < 36 ? "tile mark" : "big";
+      button.className = k < 48 ? "tile mark" : "big";
       const shape = document.createElement("span");
       shape.className = "shape";
       shape.textContent = texts[k];
@@ -68,7 +68,9 @@ export async function playtest(page) {
   }, shapes);
   const after = await page.screenshot({ fullPage: true });
   assert(before.equals(after), "Resting glyphs must match the fused reference");
-  console.log("PASS 72 pixel comparisons, 12 signs on க / ட / ற at two sizes");
+  console.log(
+    "PASS 96 pixel comparisons, 12 signs on க / ட / ப / ற at two sizes",
+  );
   await load(fresh());
   await page.evaluate(() => {
     const play = HTMLMediaElement.prototype.play,
@@ -169,6 +171,13 @@ export async function playtest(page) {
     ),
   );
   await click("#home");
+  await click("#continue");
+  await click("#sound");
+  await page.waitForTimeout(600);
+  assert(
+    await page.evaluate(() => [...window.audit.live].every((x) => x.paused)),
+  );
+  await click("#home");
   const count = await page.evaluate(() => window.audit.started.length);
   await page.waitForTimeout(3500);
   assert.deepEqual(
@@ -218,5 +227,67 @@ export async function playtest(page) {
   assert.equal((await state()).index, 16);
   console.log(
     "PASS parent learning / mastered counts, re-lock then reload and resume",
+  );
+  async function at(index, mode) {
+    const s = fresh();
+    s.overrides = [2, 3, 4, 5, 6];
+    begin(s, index);
+    const a = s.active;
+    a.pos = a.tasks.findIndex((t) => t.mode === mode);
+    await load(s);
+    await click("#continue");
+    return a.tasks[a.pos];
+  }
+  const spell = await at(28, "Spell");
+  const wrong = spell.tiles.findIndex(
+    (n) => !items[spell.i].example.tiles.includes(items[n].glyph),
+  );
+  await click('[data-part="' + wrong + '"]');
+  assert.equal(await page.locator(".big .shape").innerText(), "பா");
+  await click("#next");
+  assert((await state()).tasks.some((t) => t.review && t.i === spell.i));
+  await click(
+    '[data-part="' +
+      spell.tiles.findIndex((n) => items[n].glyph === "பா") +
+      '"]',
+  );
+  await click(
+    '[data-part="' +
+      spell.tiles.findIndex((n) => items[n].glyph === "ல்") +
+      '"]',
+  );
+  await page.reload();
+  await click("#continue");
+  assert.equal((await state()).feedback, null);
+  const swap = await at(33, "Swap");
+  await page.screenshot({ path: ".tools/swap.png" });
+  await click('[data-piece="' + swap.from + '"]');
+  await click("#next");
+  await click('[data-piece="' + swap.i + '"]');
+  assert.equal((await state()).feedback, true);
+  await at(38, "Page");
+  await page.screenshot({ path: ".tools/story.png" });
+  await click(".sentence button:first-child");
+  await at(7, "Trace");
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: ".tools/trace.png" });
+  const done = fresh();
+  done.flowers = [37, 29];
+  done.overrides = [6];
+  await load(done);
+  await click("#pond");
+  await click('[data-bed="0"]');
+  await click('[data-bed="5"]');
+  await click('[data-hat="1"]');
+  await page.reload();
+  await click("#pond");
+  assert.match(await page.locator('[data-bed="5"]').innerText(), /🪷/);
+  await click("#home");
+  await click("#shelf");
+  await click("#book37");
+  for (let j = 0; j < 3; j++) await click("#next");
+  await page.locator("#continue").waitFor();
+  console.log(
+    "PASS பால் piece remediation, reload, swapping, shelf, pond and trace at 360px",
   );
 }

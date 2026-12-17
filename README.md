@@ -1,6 +1,6 @@
 # Tamil World · Letter Garden
 
-The game teaches vowels, consonants, combinations and 18 single words across six themes. The playground is unscored. Progress belongs to the current browser and origin, under `tamil-world.uyir.v1`.
+The 39 gardens cover vowels, consonants, combinations, 18 words, nine phrases, three longer sentences and two three-page stories. Progress belongs to the current browser and origin under `tamil-world.uyir.v1`.
 
 ## Play locally
 
@@ -8,7 +8,11 @@ From the repository root run `python -m http.server 8000 --bind 127.0.0.1` and v
 
 ## Progress and privacy
 
-Continue resumes the most recent unfinished garden. Switching gardens keeps the other attempt on this device. Parents can open Levels 2–4 early and back up progress as JSON. The existing storage key and the first 26 garden indices are preserved.
+Continue resumes the most recent unfinished unlocked garden. Switching gardens keeps the other attempt on this device. Parents can open Levels 2–6 early and back up progress as JSON. The first 33 garden indices are preserved.
+
+Finishing the word gardens opens phrases. Finishing phrases opens sentences and stories. Each finished story stays on the shelf. Butterfly Rush has ten untimed catches. Daily review offers eight prompts and leaves the current lesson in place.
+
+The duration report in vowel-durations.csv covers five vowel pairs and five pairs in each of 18 consonant rows. Each measurement runs from the first through the last active 10 ms frame in the decoded audio, with a threshold of 2.5% of peak frame RMS or 0.001, whichever is greater. Regenerate measurements when replacing clips. Timing alone cannot establish pronunciation.
 
 Level 3 offers seven sign gardens followed by a 20-item decoding check. The check prefers combinations without recorded practice and requires 18 correct first attempts. Level 4 opens after four sign gardens. Each word card introduces its sound and authored tiles before building or matching.
 
@@ -28,6 +32,7 @@ The app uses a synthetic female Tamil voice from Google Translate. All clips are
 
 - content.js holds vowels, letter inventory, u-form overrides and praise.
 - course.js defines families, examples, chants, sign groups and reading words.
+- reading.js holds authored word and letter boundaries. reader.js handles phrases, sentences and story pages. fun.js handles Muthu, replay and garden activities.
 - path.js assigns stable inventory and garden indices. Append new gardens instead of renumbering existing saves.
 - lesson.js maintains attempts and spaced review. plans.js builds mei and uyirmei tasks.
 - garden.js, activities.js and word-play.js handle screens and interaction. sound.js owns playback and prompts.js lists spoken instructions.

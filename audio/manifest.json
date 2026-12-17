@@ -2,7 +2,7 @@
   "uyir/a": {
     "file": "audio/uyir/a.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "words/amma": {
     "file": "audio/words/amma.mp3",
@@ -12,7 +12,7 @@
   "uyir/aa": {
     "file": "audio/uyir/aa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "words/aadu": {
     "file": "audio/words/aadu.mp3",
@@ -22,7 +22,7 @@
   "uyir/i": {
     "file": "audio/uyir/i.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "words/ilai": {
     "file": "audio/words/ilai.mp3",
@@ -32,7 +32,7 @@
   "uyir/ii": {
     "file": "audio/uyir/ii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "words/ee": {
     "file": "audio/words/ee.mp3",
@@ -42,7 +42,7 @@
   "uyir/u": {
     "file": "audio/uyir/u.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "words/uppu": {
     "file": "audio/words/uppu.mp3",
@@ -52,7 +52,7 @@
   "uyir/uu": {
     "file": "audio/uyir/uu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "words/oosi": {
     "file": "audio/words/oosi.mp3",
@@ -62,7 +62,7 @@
   "uyir/e": {
     "file": "audio/uyir/e.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "words/eli": {
     "file": "audio/words/eli.mp3",
@@ -72,7 +72,7 @@
   "uyir/ee": {
     "file": "audio/uyir/ee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "words/aeni": {
     "file": "audio/words/aeni.mp3",
@@ -92,7 +92,7 @@
   "uyir/o": {
     "file": "audio/uyir/o.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "words/ottagam": {
     "file": "audio/words/ottagam.mp3",
@@ -102,7 +102,7 @@
   "uyir/oo": {
     "file": "audio/uyir/oo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "words/odam": {
     "file": "audio/words/odam.mp3",
@@ -337,42 +337,42 @@
   "uyirmei/ka": {
     "file": "audio/uyirmei/ka.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/kaa": {
     "file": "audio/uyirmei/kaa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ki": {
     "file": "audio/uyirmei/ki.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/kii": {
     "file": "audio/uyirmei/kii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ku": {
     "file": "audio/uyirmei/ku.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/kuu": {
     "file": "audio/uyirmei/kuu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ke": {
     "file": "audio/uyirmei/ke.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/kee": {
     "file": "audio/uyirmei/kee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/kai": {
     "file": "audio/uyirmei/kai.mp3",
@@ -382,12 +382,12 @@
   "uyirmei/ko": {
     "file": "audio/uyirmei/ko.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/koo": {
     "file": "audio/uyirmei/koo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/kau": {
     "file": "audio/uyirmei/kau.mp3",
@@ -397,42 +397,42 @@
   "uyirmei/nga": {
     "file": "audio/uyirmei/nga.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ngaa": {
     "file": "audio/uyirmei/ngaa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ngi": {
     "file": "audio/uyirmei/ngi.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ngii": {
     "file": "audio/uyirmei/ngii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ngu": {
     "file": "audio/uyirmei/ngu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nguu": {
     "file": "audio/uyirmei/nguu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nge": {
     "file": "audio/uyirmei/nge.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ngee": {
     "file": "audio/uyirmei/ngee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ngai": {
     "file": "audio/uyirmei/ngai.mp3",
@@ -442,12 +442,12 @@
   "uyirmei/ngo": {
     "file": "audio/uyirmei/ngo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ngoo": {
     "file": "audio/uyirmei/ngoo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ngau": {
     "file": "audio/uyirmei/ngau.mp3",
@@ -457,42 +457,42 @@
   "uyirmei/cha": {
     "file": "audio/uyirmei/cha.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/chaa": {
     "file": "audio/uyirmei/chaa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/chi": {
     "file": "audio/uyirmei/chi.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/chii": {
     "file": "audio/uyirmei/chii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/chu": {
     "file": "audio/uyirmei/chu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/chuu": {
     "file": "audio/uyirmei/chuu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/che": {
     "file": "audio/uyirmei/che.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/chee": {
     "file": "audio/uyirmei/chee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/chai": {
     "file": "audio/uyirmei/chai.mp3",
@@ -502,12 +502,12 @@
   "uyirmei/cho": {
     "file": "audio/uyirmei/cho.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/choo": {
     "file": "audio/uyirmei/choo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/chau": {
     "file": "audio/uyirmei/chau.mp3",
@@ -517,42 +517,42 @@
   "uyirmei/nja": {
     "file": "audio/uyirmei/nja.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/njaa": {
     "file": "audio/uyirmei/njaa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nji": {
     "file": "audio/uyirmei/nji.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/njii": {
     "file": "audio/uyirmei/njii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nju": {
     "file": "audio/uyirmei/nju.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/njuu": {
     "file": "audio/uyirmei/njuu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nje": {
     "file": "audio/uyirmei/nje.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/njee": {
     "file": "audio/uyirmei/njee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/njai": {
     "file": "audio/uyirmei/njai.mp3",
@@ -562,12 +562,12 @@
   "uyirmei/njo": {
     "file": "audio/uyirmei/njo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/njoo": {
     "file": "audio/uyirmei/njoo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/njau": {
     "file": "audio/uyirmei/njau.mp3",
@@ -577,42 +577,42 @@
   "uyirmei/tta": {
     "file": "audio/uyirmei/tta.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ttaa": {
     "file": "audio/uyirmei/ttaa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/tti": {
     "file": "audio/uyirmei/tti.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ttii": {
     "file": "audio/uyirmei/ttii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ttu": {
     "file": "audio/uyirmei/ttu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ttuu": {
     "file": "audio/uyirmei/ttuu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/tte": {
     "file": "audio/uyirmei/tte.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ttee": {
     "file": "audio/uyirmei/ttee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ttai": {
     "file": "audio/uyirmei/ttai.mp3",
@@ -622,12 +622,12 @@
   "uyirmei/tto": {
     "file": "audio/uyirmei/tto.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ttoo": {
     "file": "audio/uyirmei/ttoo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ttau": {
     "file": "audio/uyirmei/ttau.mp3",
@@ -637,42 +637,42 @@
   "uyirmei/nna": {
     "file": "audio/uyirmei/nna.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nnaa": {
     "file": "audio/uyirmei/nnaa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nni": {
     "file": "audio/uyirmei/nni.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nnii": {
     "file": "audio/uyirmei/nnii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nnu": {
     "file": "audio/uyirmei/nnu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nnuu": {
     "file": "audio/uyirmei/nnuu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nne": {
     "file": "audio/uyirmei/nne.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nnee": {
     "file": "audio/uyirmei/nnee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nnai": {
     "file": "audio/uyirmei/nnai.mp3",
@@ -682,12 +682,12 @@
   "uyirmei/nno": {
     "file": "audio/uyirmei/nno.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nnoo": {
     "file": "audio/uyirmei/nnoo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nnau": {
     "file": "audio/uyirmei/nnau.mp3",
@@ -697,42 +697,42 @@
   "uyirmei/tha": {
     "file": "audio/uyirmei/tha.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/thaa": {
     "file": "audio/uyirmei/thaa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/thi": {
     "file": "audio/uyirmei/thi.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/thii": {
     "file": "audio/uyirmei/thii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/thu": {
     "file": "audio/uyirmei/thu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/thuu": {
     "file": "audio/uyirmei/thuu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/the": {
     "file": "audio/uyirmei/the.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/thee": {
     "file": "audio/uyirmei/thee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/thai": {
     "file": "audio/uyirmei/thai.mp3",
@@ -742,12 +742,12 @@
   "uyirmei/tho": {
     "file": "audio/uyirmei/tho.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/thoo": {
     "file": "audio/uyirmei/thoo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/thau": {
     "file": "audio/uyirmei/thau.mp3",
@@ -757,42 +757,42 @@
   "uyirmei/na": {
     "file": "audio/uyirmei/na.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/naa": {
     "file": "audio/uyirmei/naa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ni": {
     "file": "audio/uyirmei/ni.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nii": {
     "file": "audio/uyirmei/nii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nu": {
     "file": "audio/uyirmei/nu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nuu": {
     "file": "audio/uyirmei/nuu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ne": {
     "file": "audio/uyirmei/ne.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nee": {
     "file": "audio/uyirmei/nee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nai": {
     "file": "audio/uyirmei/nai.mp3",
@@ -802,12 +802,12 @@
   "uyirmei/no": {
     "file": "audio/uyirmei/no.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/noo": {
     "file": "audio/uyirmei/noo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nau": {
     "file": "audio/uyirmei/nau.mp3",
@@ -817,42 +817,42 @@
   "uyirmei/pa": {
     "file": "audio/uyirmei/pa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/paa": {
     "file": "audio/uyirmei/paa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/pi": {
     "file": "audio/uyirmei/pi.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/pii": {
     "file": "audio/uyirmei/pii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/pu": {
     "file": "audio/uyirmei/pu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/puu": {
     "file": "audio/uyirmei/puu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/pe": {
     "file": "audio/uyirmei/pe.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/pee": {
     "file": "audio/uyirmei/pee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/pai": {
     "file": "audio/uyirmei/pai.mp3",
@@ -862,12 +862,12 @@
   "uyirmei/po": {
     "file": "audio/uyirmei/po.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/poo": {
     "file": "audio/uyirmei/poo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/pau": {
     "file": "audio/uyirmei/pau.mp3",
@@ -877,42 +877,42 @@
   "uyirmei/ma": {
     "file": "audio/uyirmei/ma.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/maa": {
     "file": "audio/uyirmei/maa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/mi": {
     "file": "audio/uyirmei/mi.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/mii": {
     "file": "audio/uyirmei/mii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/mu": {
     "file": "audio/uyirmei/mu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/muu": {
     "file": "audio/uyirmei/muu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/me": {
     "file": "audio/uyirmei/me.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/mee": {
     "file": "audio/uyirmei/mee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/mai": {
     "file": "audio/uyirmei/mai.mp3",
@@ -922,12 +922,12 @@
   "uyirmei/mo": {
     "file": "audio/uyirmei/mo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/moo": {
     "file": "audio/uyirmei/moo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/mau": {
     "file": "audio/uyirmei/mau.mp3",
@@ -937,42 +937,42 @@
   "uyirmei/ya": {
     "file": "audio/uyirmei/ya.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/yaa": {
     "file": "audio/uyirmei/yaa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/yi": {
     "file": "audio/uyirmei/yi.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/yii": {
     "file": "audio/uyirmei/yii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/yu": {
     "file": "audio/uyirmei/yu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/yuu": {
     "file": "audio/uyirmei/yuu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ye": {
     "file": "audio/uyirmei/ye.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/yee": {
     "file": "audio/uyirmei/yee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/yai": {
     "file": "audio/uyirmei/yai.mp3",
@@ -982,12 +982,12 @@
   "uyirmei/yo": {
     "file": "audio/uyirmei/yo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/yoo": {
     "file": "audio/uyirmei/yoo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/yau": {
     "file": "audio/uyirmei/yau.mp3",
@@ -997,42 +997,42 @@
   "uyirmei/ra": {
     "file": "audio/uyirmei/ra.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/raa": {
     "file": "audio/uyirmei/raa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ri": {
     "file": "audio/uyirmei/ri.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rii": {
     "file": "audio/uyirmei/rii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ru": {
     "file": "audio/uyirmei/ru.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ruu": {
     "file": "audio/uyirmei/ruu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/re": {
     "file": "audio/uyirmei/re.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ree": {
     "file": "audio/uyirmei/ree.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rai": {
     "file": "audio/uyirmei/rai.mp3",
@@ -1042,12 +1042,12 @@
   "uyirmei/ro": {
     "file": "audio/uyirmei/ro.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/roo": {
     "file": "audio/uyirmei/roo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rau": {
     "file": "audio/uyirmei/rau.mp3",
@@ -1057,42 +1057,42 @@
   "uyirmei/la": {
     "file": "audio/uyirmei/la.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/laa": {
     "file": "audio/uyirmei/laa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/li": {
     "file": "audio/uyirmei/li.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/lii": {
     "file": "audio/uyirmei/lii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/lu": {
     "file": "audio/uyirmei/lu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/luu": {
     "file": "audio/uyirmei/luu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/le": {
     "file": "audio/uyirmei/le.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/lee": {
     "file": "audio/uyirmei/lee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/lai": {
     "file": "audio/uyirmei/lai.mp3",
@@ -1102,12 +1102,12 @@
   "uyirmei/lo": {
     "file": "audio/uyirmei/lo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/loo": {
     "file": "audio/uyirmei/loo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/lau": {
     "file": "audio/uyirmei/lau.mp3",
@@ -1117,42 +1117,42 @@
   "uyirmei/va": {
     "file": "audio/uyirmei/va.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/vaa": {
     "file": "audio/uyirmei/vaa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/vi": {
     "file": "audio/uyirmei/vi.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/vii": {
     "file": "audio/uyirmei/vii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/vu": {
     "file": "audio/uyirmei/vu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/vuu": {
     "file": "audio/uyirmei/vuu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/ve": {
     "file": "audio/uyirmei/ve.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/vee": {
     "file": "audio/uyirmei/vee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/vai": {
     "file": "audio/uyirmei/vai.mp3",
@@ -1162,12 +1162,12 @@
   "uyirmei/vo": {
     "file": "audio/uyirmei/vo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/voo": {
     "file": "audio/uyirmei/voo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/vau": {
     "file": "audio/uyirmei/vau.mp3",
@@ -1177,42 +1177,42 @@
   "uyirmei/zha": {
     "file": "audio/uyirmei/zha.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/zhaa": {
     "file": "audio/uyirmei/zhaa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/zhi": {
     "file": "audio/uyirmei/zhi.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/zhii": {
     "file": "audio/uyirmei/zhii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/zhu": {
     "file": "audio/uyirmei/zhu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/zhuu": {
     "file": "audio/uyirmei/zhuu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/zhe": {
     "file": "audio/uyirmei/zhe.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/zhee": {
     "file": "audio/uyirmei/zhee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/zhai": {
     "file": "audio/uyirmei/zhai.mp3",
@@ -1222,12 +1222,12 @@
   "uyirmei/zho": {
     "file": "audio/uyirmei/zho.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/zhoo": {
     "file": "audio/uyirmei/zhoo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/zhau": {
     "file": "audio/uyirmei/zhau.mp3",
@@ -1237,42 +1237,42 @@
   "uyirmei/lla": {
     "file": "audio/uyirmei/lla.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/llaa": {
     "file": "audio/uyirmei/llaa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/lli": {
     "file": "audio/uyirmei/lli.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/llii": {
     "file": "audio/uyirmei/llii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/llu": {
     "file": "audio/uyirmei/llu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/lluu": {
     "file": "audio/uyirmei/lluu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/lle": {
     "file": "audio/uyirmei/lle.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/llee": {
     "file": "audio/uyirmei/llee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/llai": {
     "file": "audio/uyirmei/llai.mp3",
@@ -1282,12 +1282,12 @@
   "uyirmei/llo": {
     "file": "audio/uyirmei/llo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/lloo": {
     "file": "audio/uyirmei/lloo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/llau": {
     "file": "audio/uyirmei/llau.mp3",
@@ -1297,42 +1297,42 @@
   "uyirmei/rra": {
     "file": "audio/uyirmei/rra.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rraa": {
     "file": "audio/uyirmei/rraa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rri": {
     "file": "audio/uyirmei/rri.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rrii": {
     "file": "audio/uyirmei/rrii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rru": {
     "file": "audio/uyirmei/rru.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rruu": {
     "file": "audio/uyirmei/rruu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rre": {
     "file": "audio/uyirmei/rre.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rree": {
     "file": "audio/uyirmei/rree.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rrai": {
     "file": "audio/uyirmei/rrai.mp3",
@@ -1342,12 +1342,12 @@
   "uyirmei/rro": {
     "file": "audio/uyirmei/rro.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rroo": {
     "file": "audio/uyirmei/rroo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/rrau": {
     "file": "audio/uyirmei/rrau.mp3",
@@ -1357,42 +1357,42 @@
   "uyirmei/nha": {
     "file": "audio/uyirmei/nha.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nhaa": {
     "file": "audio/uyirmei/nhaa.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nhi": {
     "file": "audio/uyirmei/nhi.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nhii": {
     "file": "audio/uyirmei/nhii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nhu": {
     "file": "audio/uyirmei/nhu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nhuu": {
     "file": "audio/uyirmei/nhuu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nhe": {
     "file": "audio/uyirmei/nhe.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nhee": {
     "file": "audio/uyirmei/nhee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nhai": {
     "file": "audio/uyirmei/nhai.mp3",
@@ -1402,12 +1402,12 @@
   "uyirmei/nho": {
     "file": "audio/uyirmei/nho.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nhoo": {
     "file": "audio/uyirmei/nhoo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
+    "version": 3
   },
   "uyirmei/nhau": {
     "file": "audio/uyirmei/nhau.mp3",
@@ -1471,11 +1471,6 @@
   },
   "words/avvai": {
     "file": "audio/words/avvai.mp3",
-    "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 2
-  },
-  "words/yaazh": {
-    "file": "audio/words/yaazh.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
     "version": 2
   },
@@ -1681,6 +1676,341 @@
   },
   "instructions/garden11": {
     "file": "audio/instructions/garden11.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/runs": {
+    "file": "audio/lex/runs.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/jumps": {
+    "file": "audio/lex/jumps.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/sleeps": {
+    "file": "audio/lex/sleeps.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/home": {
+    "file": "audio/lex/home.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/muthu": {
+    "file": "audio/lex/muthu.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/pond": {
+    "file": "audio/lex/pond.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/swims": {
+    "file": "audio/lex/swims.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/garden": {
+    "file": "audio/lex/garden.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/sees": {
+    "file": "audio/lex/sees.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/seed": {
+    "file": "audio/lex/seed.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/plants": {
+    "file": "audio/lex/plants.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/waters": {
+    "file": "audio/lex/waters.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/water": {
+    "file": "audio/lex/water.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/blooms": {
+    "file": "audio/lex/blooms.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/today": {
+    "file": "audio/lex/today.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/fish": {
+    "file": "audio/lex/fish.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/both": {
+    "file": "audio/lex/both.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/together": {
+    "file": "audio/lex/together.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/play": {
+    "file": "audio/lex/play.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "lex/blue": {
+    "file": "audio/lex/blue.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "phrases/g0n0": {
+    "file": "audio/phrases/g0n0.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "phrases/g0n1": {
+    "file": "audio/phrases/g0n1.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "phrases/g0n2": {
+    "file": "audio/phrases/g0n2.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "phrases/g1n0": {
+    "file": "audio/phrases/g1n0.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "phrases/g1n1": {
+    "file": "audio/phrases/g1n1.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "phrases/g1n2": {
+    "file": "audio/phrases/g1n2.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "phrases/g2n0": {
+    "file": "audio/phrases/g2n0.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "phrases/g2n1": {
+    "file": "audio/phrases/g2n1.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "phrases/g2n2": {
+    "file": "audio/phrases/g2n2.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "stories/g3n0": {
+    "file": "audio/stories/g3n0.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "stories/g3n1": {
+    "file": "audio/stories/g3n1.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "stories/g3n2": {
+    "file": "audio/stories/g3n2.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "stories/g4n0": {
+    "file": "audio/stories/g4n0.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "stories/g4n1": {
+    "file": "audio/stories/g4n1.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "stories/g4n2": {
+    "file": "audio/stories/g4n2.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "stories/g5n0": {
+    "file": "audio/stories/g5n0.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "stories/g5n1": {
+    "file": "audio/stories/g5n1.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "stories/g5n2": {
+    "file": "audio/stories/g5n2.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/hello": {
+    "file": "audio/instructions/hello.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/start": {
+    "file": "audio/instructions/start.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/seed": {
+    "file": "audio/instructions/seed.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/trace": {
+    "file": "audio/instructions/trace.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/feed": {
+    "file": "audio/instructions/feed.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/pond": {
+    "file": "audio/instructions/pond.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/memory": {
+    "file": "audio/instructions/memory.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/odd": {
+    "file": "audio/instructions/odd.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/scene": {
+    "file": "audio/instructions/scene.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/line": {
+    "file": "audio/instructions/line.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/page": {
+    "file": "audio/instructions/page.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/hearscene": {
+    "file": "audio/instructions/hearscene.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/readscene": {
+    "file": "audio/instructions/readscene.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/arrange": {
+    "file": "audio/instructions/arrange.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/swap": {
+    "file": "audio/instructions/swap.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/water": {
+    "file": "audio/instructions/water.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/fish": {
+    "file": "audio/instructions/fish.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/retell": {
+    "file": "audio/instructions/retell.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/wordwin": {
+    "file": "audio/instructions/wordwin.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/bravo": {
+    "file": "audio/instructions/bravo.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/happy": {
+    "file": "audio/instructions/happy.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/together": {
+    "file": "audio/instructions/together.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/level5": {
+    "file": "audio/instructions/level5.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/level6": {
+    "file": "audio/instructions/level6.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/dot": {
+    "file": "audio/instructions/dot.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/ladder": {
+    "file": "audio/instructions/ladder.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/found": {
+    "file": "audio/instructions/found.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/first": {
+    "file": "audio/instructions/first.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/missing": {
+    "file": "audio/instructions/missing.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
     "version": 1
   }

@@ -7,15 +7,17 @@ import {
   meiGardens,
   stages,
 } from "./course.js";
+/** @type {Array<{glyph:string,latin:string,audio:string,example:any,parts?:Array<{text:string,tiles:string[],audio:string}>}>} */
 export const items = [...vowels, ...consonants, ...joined];
 export const firstWord = items.length;
 for (const w of vocabulary)
   items.push({
     glyph: w.text,
-    latin: w.audio.slice(6),
+    latin: w.audio.slice(6).replaceAll("ee", "ii").replaceAll("oo", "uu"),
     audio: w.audio,
     example: w,
   });
+/** @type {Array<{index:number,title:string,level:number,group:number[],kind?:string,cols?:number[]}>} */
 export const gardens = lessons.map((group, index) => ({
   group,
   index,
@@ -35,6 +37,18 @@ themes.forEach((title, k) =>
     group: [0, 1, 2].map((j) => firstWord + 3 * k + j),
   }),
 );
+import { books, lines } from "./reading.js";
+export const firstLine = items.length;
+items.push(...lines);
+books.forEach(([title], k) =>
+  gardens.push({
+    title,
+    level: k < 3 ? 5 : 6,
+    index: gardens.length,
+    kind: k < 4 ? "Line" : "Story",
+    group: [0, 1, 2].map((n) => firstLine + k * 3 + n),
+  }),
+);
 export const levels = [
   "Uyir · Vowels",
   "Mei · Consonants",
@@ -46,7 +60,7 @@ export const levels = [
 export const byLevel = (l) => gardens.filter((g) => g.level === l);
 export function unlock(s) {
   const open = [1, ...s.overrides];
-  for (const level of [1, 2, 3]) {
+  for (const level of [1, 2, 3, 4, 5]) {
     const list = byLevel(level).filter((g) => g.index !== checkIndex);
     if (
       list.length &&
@@ -60,7 +74,13 @@ export function unlock(s) {
 export function blocker(s, index) {
   const g = gardens[index];
   if (!g || !s.unlocked.includes(g.level)) return "level";
-  if (s.overrides.includes(g.level) || s.flowers.includes(index)) return null;
+  if (
+    g.level === 4 ||
+    g.level === 5 ||
+    s.overrides.includes(g.level) ||
+    s.flowers.includes(index)
+  )
+    return null;
   return (
     byLevel(g.level).find(
       (other) => other.index < index && !s.flowers.includes(other.index),

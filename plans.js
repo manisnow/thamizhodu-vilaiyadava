@@ -1,4 +1,4 @@
-import { checkIndex, firstWord, items } from "./path.js";
+import { firstLine, checkIndex, firstWord, items } from "./path.js";
 import {
   column,
   distractors,
@@ -45,12 +45,59 @@ function decoding(s) {
     };
   });
 }
+export function focusFor(g, s) {
+  if (g.kind !== "Combine") return g.group;
+  const visit = s.visits[g.index] ?? 0;
+  const batch = visit % 3;
+  return [
+    [0, 8, 9, 6, 12, 13],
+    [2, 4, 7, 10, 11, 14],
+    [1, 3, 5, 15, 16, 17],
+  ][batch].map((r, n) =>
+    syllable(r, g.cols[(n + Math.floor(visit / 3)) % g.cols.length]),
+  );
+}
 export function plan(g, s) {
   if (g.index === checkIndex) return decoding(s);
-  const { group, kind } = g;
+  const { kind } = g;
+  const group = focusFor(g, s);
   const tasks = [];
   function add(mode, i, pool = group, extra = {}) {
     tasks.push({ mode, i, options: choices(i, pool), ...extra });
+  }
+  if (g.level >= 5) {
+    if (kind === "Story") {
+      group.forEach((i, j) => {
+        add("Page", i);
+        if (j === 1) add(group[0] === firstLine + 12 ? "Water" : "Fish", i);
+      });
+      if (s.visits[g.index]) for (const i of group) add("ReadScene", i);
+      group.forEach((i, j) => add("Retell", i, shuffle(group), { order: j }));
+    } else {
+      for (const i of group) add("Line", i);
+      for (const mode of g.index % 2
+        ? ["HearScene", "ReadScene"]
+        : ["ReadScene", "HearScene"])
+        for (const i of group) add(mode, i);
+      group.forEach((i, j) => {
+        const other = group[(j + 1) % 3];
+        add("Arrange", i, group, {
+          other,
+          placed: [],
+          tray: shuffle([...items[i].parts.map((_, k) => k), -1]),
+        });
+        if (g.level === 5) add("Swap", other, group, { from: i });
+      });
+      if (g.level === 5) {
+        const pool = [
+          [261, 262, 263],
+          [252, 253, 254],
+          [246, 247, 248],
+        ][(group[0] - firstLine) / 3];
+        add("Review", pool[s.attempt % 3], pool);
+      }
+    }
+    return tasks;
   }
   if (g.level === 4) {
     for (const i of group) add("Say", i);
@@ -62,9 +109,13 @@ export function plan(g, s) {
       );
       add("Spell", i, group, { tiles: shuffle(tiles), placed: [] });
     }
+    add(["Memory", "Odd", "Scene"][g.index % 3], group[s.attempt % 3]);
     const older = items
       .map((v, i) => ({ i, r: s.itemState[v.audio] }))
-      .filter((x) => x.i >= firstWord && !group.includes(x.i) && x.r)
+      .filter(
+        (x) =>
+          x.i < firstLine && x.i >= firstWord && !group.includes(x.i) && x.r,
+      )
       .sort(
         (a, b) =>
           Number(!!b.r.needsReview) - Number(!!a.r.needsReview) ||
@@ -105,6 +156,7 @@ export function plan(g, s) {
   }
   if (kind === "Pulli") {
     add("Pulli", 12);
+    for (const n of [20, 21]) add("Pulli", n, [n, syllable(n - 12, 0)]);
     for (const i of group) add("Meet", i);
     add("See", 12);
     for (const i of group) add("Listen", i);
@@ -150,15 +202,36 @@ export function plan(g, s) {
   } else {
     const j = stages.findIndex((x) => x.title === g.title);
     const cols = [...new Set([...g.cols, 0, 1, 2])].slice(0, 3);
-    const across = [0, 8, 9, 6, 12, 13].map((r) => syllable(r, g.cols[0]));
-    const down = cols.map((c) => syllable(0, c));
+    const across = group.map((i) => syllable(base(i), g.cols[0]));
+    const down = cols.map((c) => syllable(base(group[0]), c));
     add("Patterns", group[0], group, {
       samples: [...new Set([...down, ...across, ...group])],
     });
     for (const i of group.slice(0, 3)) add("Meet", i);
-    add("Read", group[0], group, { word: reading[j].audio });
+    const link = (w) =>
+      items.findIndex(
+        (x) =>
+          x.glyph ===
+          w.tiles.find((tile) =>
+            items.some(
+              (y, i) =>
+                i >= 30 &&
+                i < firstWord &&
+                g.cols.includes(column(i)) &&
+                tile === y.glyph,
+            ),
+          ),
+      );
+    add("Read", link(reading[j]) < 0 ? group[0] : link(reading[j]), group, {
+      word: reading[j].audio,
+    });
     if (extraReading[j])
-      add("Read", group[1], group, { word: extraReading[j].audio });
+      add(
+        "Read",
+        link(extraReading[j]) < 0 ? group[1] : link(extraReading[j]),
+        group,
+        { word: extraReading[j].audio },
+      );
     add("Listen", down[0], down);
     add("Listen", across[1], across);
     add("Combine", group[0], down);

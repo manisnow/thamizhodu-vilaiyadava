@@ -16,7 +16,7 @@ function add(
 ) {
   vowels.push({
     glyph,
-    latin,
+    latin: latin === "ee" ? "ē" : latin === "oo" ? "ō" : latin,
     kind,
     pair,
     audio: "uyir/" + latin,

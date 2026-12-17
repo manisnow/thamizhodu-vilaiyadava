@@ -8,7 +8,7 @@ export function leaveCard() {
   release();
   release = () => {};
 }
-function recorder() {
+export function recorder() {
   const button = /** @type {HTMLButtonElement} */ (
     document.getElementById("record")
   );
@@ -134,7 +134,10 @@ export function wordPlay(t, panel, glyph, next, practice, answer, save, muted) {
             if (!b.isConnected) return;
             const k = +b.dataset.part,
               n = t.tiles[k];
-            if (items[n].glyph !== w.tiles[t.placed.length]) return answer(n);
+            if (items[n].glyph !== w.tiles[t.placed.length]) {
+              t.expected = indexOf(w.tiles[t.placed.length]);
+              return answer(n);
+            }
             t.placed.push(k);
             if (t.placed.length === w.tiles.length) return answer(i);
             save();

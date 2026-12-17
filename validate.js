@@ -13,6 +13,7 @@ import {
 import { items, gardens } from "./path.js";
 import assert from "node:assert/strict";
 import { vowels, mei, combinations, cheers } from "./content.js";
+import { lines, narration } from "./reading.js";
 const letters = new Set([
   ...vowels.map((x) => x.glyph),
   ...mei,
@@ -61,7 +62,10 @@ for (const [j, g] of stages.entries()) {
       reading[j].text,
     );
 }
-assert.equal(new Set(items.map((i) => i.audio)).size, 246 + vocabulary.length);
+assert.equal(
+  new Set(items.map((i) => i.audio)).size,
+  246 + vocabulary.length + lines.length,
+);
 for (const [n, w] of vocabulary.entries()) {
   assert(w.tiles.every((x) => taught.has(x)) && !/[ஜஷஸஹ]/.test(w.text));
   assert(letters.has(distractors[n]) && !w.tiles.includes(distractors[n]));
@@ -74,7 +78,22 @@ console.log(
   "words reconstructed, Level 3 patterns checked",
 );
 const m = JSON.parse(readFileSync("audio/manifest.json", "utf8"));
+for (const l of lines) {
+  assert.equal(l.parts.map((w) => w.tiles.join("")).join(" "), l.glyph);
+  for (const w of l.parts)
+    assert(w.tiles.every((t) => letters.has(t)) && m[w.audio], w.text);
+}
+const measurements = readFileSync("vowel-durations.csv", "utf8")
+  .trim()
+  .split(/\r?\n/)
+  .slice(1);
+assert.equal(measurements.length, 95);
+for (const row of measurements) {
+  const [a, b, x, y] = row.split(",");
+  assert(letters.has(a) && letters.has(b) && +y / +x > 1.85 && +y / +x < 2.15);
+}
 const ids = [
+  ...Object.keys(narration),
   ...Object.keys(lockPrompts).map(promptId),
   ...Object.keys(scripts),
   ...Object.keys(instructions).map(promptId),

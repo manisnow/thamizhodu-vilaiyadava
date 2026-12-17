@@ -1,6 +1,6 @@
 import { lessons, contrasts } from "./content.js";
 import { items as vowels, gardens, unlock, checkIndex } from "./path.js";
-import { plan } from "./plans.js";
+import { plan, focusFor } from "./plans.js";
 export const key = "tamil-world.uyir.v1";
 export function fresh() {
   return {
@@ -17,6 +17,9 @@ export function fresh() {
     active: null,
     parked: [],
     bestCheck: 0,
+    visits: {},
+    pond: {},
+    hat: 0,
   };
 }
 export const mastered = (r) =>
@@ -47,6 +50,31 @@ export function migrate(data) {
     r.misses ??= 0;
     r.status = status(r);
   }
+  for (const a of [s.active, ...s.parked].filter(Boolean)) {
+    a.wins ??= [
+      ...new Set(
+        a.tasks
+          .filter((t) =>
+            s.itemState[vowels[t.i]?.audio]?.sessions?.includes(a.id),
+          )
+          .map((t) => t.i),
+      ),
+    ];
+    if (a.feedback === true) {
+      a.feedback = null;
+      a.pos++;
+    }
+    if (a.feedback === false) {
+      a.tasks[a.pos].guided = true;
+      a.feedback = null;
+    }
+    if (a.pos >= a.tasks.length) {
+      a.pos = 0;
+      a.wins = [];
+      a.score = 0;
+      for (const t of a.tasks) if (t.placed) t.placed = [];
+    }
+  }
   unlock(s);
   return s;
 }
@@ -62,7 +90,9 @@ export function begin(s, requested = undefined) {
   if (index >= lessons.length) {
     s.active = {
       index,
-      tasks: plan(gardens[index], s),
+      tasks: vary(plan(gardens[index], s), index, s),
+      focus: focusFor(gardens[index], s),
+      wins: [],
       pos: 0,
       missed: [],
       id: ++s.attempt,
@@ -108,7 +138,8 @@ export function begin(s, requested = undefined) {
   }
   s.active = {
     index,
-    tasks,
+    tasks: vary(tasks, index, s),
+    wins: [],
     pos: 0,
     missed: [],
     id: ++s.attempt,
@@ -154,6 +185,9 @@ export function record(s, correct) {
   }
   if (
     [
+      "Line",
+      "Page",
+      "Trace",
       "Meet",
       "Say",
       "Word",
@@ -169,14 +203,17 @@ export function record(s, correct) {
     return;
   }
   a.feedback = correct;
-  if (correct) r.correct++;
-  if (mode === "Decode" && !task.guided && correct)
+  if (correct) {
+    r.correct++;
+    if (!a.wins.includes(i)) a.wins.push(i);
+  }
+  if (mode === "Decode" && !task.review && !task.guided && correct)
     a.score = (a.score ?? 0) + 1;
   if (!correct) {
     r.misses++;
     r.needsReview = true;
     if (Number.isInteger(a.pick) && i !== a.pick) {
-      const pair = [i, a.pick].sort((x, y) => x - y).join(",");
+      const pair = [task.expected ?? i, a.pick].sort((x, y) => x - y).join(",");
       s.confusions[pair] = (s.confusions[pair] ?? 0) + 1;
     }
     r.sessions = r.sessions.filter((id) => id !== a.id);
@@ -185,24 +222,7 @@ export function record(s, correct) {
     // Keep every missed target in the review queue. A guided retry is practice only.
     if (!a.missed.includes(i)) {
       a.missed.push(i);
-      const retry = {
-        ...task,
-        placed: [],
-        mode: [
-          "Sort",
-          "Combine",
-          "Puzzle",
-          "Inside",
-          "Picture",
-          "Spell",
-          "Review",
-          "Silent",
-          "Decode",
-        ].includes(mode)
-          ? mode
-          : "Mix",
-        guided: true,
-      };
+      const retry = { ...task, placed: [], guided: false, review: true };
       a.tasks.push(retry);
     }
   } else if (!a.missed.includes(i)) {
@@ -217,6 +237,16 @@ export function record(s, correct) {
               "Inside",
               "Picture",
               "Spell",
+              "Memory",
+              "Odd",
+              "Scene",
+              "Pond",
+              "ReadScene",
+              "Arrange",
+              "Swap",
+              "Retell",
+              "Water",
+              "Fish",
               "Silent",
             ].includes(mode)
           ? mode
@@ -232,8 +262,27 @@ export function record(s, correct) {
 }
 export function advance(s) {
   const a = s.active;
+  if (a.feedback === false) {
+    const t = a.tasks[a.pos];
+    t.guided = true;
+    a.feedback = null;
+    return;
+  }
   a.feedback = null;
   a.pos++;
+  if (a.pos === a.tasks.length) {
+    const group = a.focus ?? gardens[a.index].group;
+    for (const i of group.filter((n) => !a.wins.includes(n))) {
+      const pool = group.filter((n) => n !== i).sort(() => Math.random() - 0.5);
+      a.tasks.push({
+        mode: "Mix",
+        i,
+        options: [...pool.slice(0, 2), i].sort(() => Math.random() - 0.5),
+      });
+    }
+  }
+  if (a.pos === a.tasks.length)
+    s.visits[a.index] = (s.visits[a.index] ?? 0) + 1;
   if (a.pos === a.tasks.length && a.index === checkIndex) {
     s.bestCheck = Math.max(s.bestCheck, a.score ?? 0);
     if ((a.score ?? 0) < 18) return;
@@ -242,4 +291,45 @@ export function advance(s) {
     s.flowers.push(a.index);
     unlock(s);
   }
+}
+function vary(tasks, index, s) {
+  if (index === checkIndex || gardens[index].level > 3) return tasks;
+  for (const t of tasks.filter((t) => ["Listen", "Mix"].includes(t.mode))) {
+    const missed = Object.entries(s.confusions)
+      .sort((a, b) => Number(b[1]) - Number(a[1]))
+      .map(([p]) => p.split(",").map(Number))
+      .find(
+        (pair) =>
+          pair.includes(t.i) &&
+          pair.every(
+            (j) => j < 246 && j !== undefined && s.itemState[vowels[j].audio],
+          ),
+      );
+    const more = Object.keys(vowels)
+      .map(Number)
+      .filter(
+        (n) =>
+          n < 246 &&
+          s.itemState[vowels[n].audio] &&
+          Math.sign(n - 11.5) === Math.sign(t.i - 11.5),
+      );
+    if (index >= 4 || missed) {
+      const pool = [
+        ...new Set([t.i, ...(missed ?? []), ...t.options, ...more]),
+      ].slice(0, index >= 4 ? 4 : 3);
+      t.options = pool.sort(() => Math.random() - 0.5);
+    }
+  }
+  const target = tasks.find((t) => t.mode === "Listen");
+  if (target && index) {
+    const mode =
+      { 1: "Memory", 2: "Pond", 3: "Feed", 4: "Odd", 5: "Pond", 6: "Scene" }[
+        index
+      ] ?? ["Feed", "Memory", "Odd", "Scene"][index % 4];
+    tasks.splice(-1, 0, { ...target, mode });
+    if (mode === "Pond")
+      tasks.splice(-1, 0, { ...target, mode, i: target.i + 1 });
+  }
+  if (index === 7) tasks.splice(1, 0, { mode: "Trace", i: 12, options: [12] });
+  return tasks;
 }

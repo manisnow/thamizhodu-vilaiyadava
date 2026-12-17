@@ -216,19 +216,13 @@ progress {
   accent-color: #108061;
   margin: 10px;
 }
-button.grow,
-button.grow:hover {
-  --a: #8a9f99;
-  --b: #8a9f99;
-  background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%);
-  background-clip: text;
-  color: transparent;
+.grow {
+  opacity: 0.65;
+  scale: 0.8;
 }
-button.grow.left {
-  --a: #106655;
-}
-button.grow.right {
-  --b: #106655;
+.grow.left {
+  opacity: 1;
+  scale: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
   .wobble {
@@ -420,35 +414,16 @@ h1[tabindex="-1"]:focus {
   outline: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Reveal a single shaped text run. No split marks or retained overlay. */
+  .land .shape,
+  .attach .shape,
+  .wrap .shape,
   .before .shape {
-    --start: inset(0 0 0 48%);
+    animation: landWhole 0.4s;
   }
-  .wrap .shape {
-    --start: inset(0 30%);
-  }
-  .after .shape {
-    --start: inset(0 30% 0 0);
-  }
-  .above .shape {
-    --start: inset(43% 0 0);
-  }
-  .below .shape {
-    --start: inset(0 0 42%);
-  }
-  .land .shape {
-    --start: inset(29% 0 0);
-  }
-  :is(.land, .before, .wrap, .attach) .shape {
-    animation: reveal-sign 1.1s ease-out;
-  }
-  @keyframes reveal-sign {
-    0%,
-    18% {
-      clip-path: var(--start);
-    }
-    100% {
-      clip-path: inset(0);
+  @keyframes landWhole {
+    from {
+      transform: translateY(-8px);
+      opacity: 0.4;
     }
   }
 }
@@ -636,4 +611,179 @@ details[open] > summary:before {
 }
 .wordgrid .mark .shape {
   letter-spacing: -0.02em;
+}
+.soon {
+  filter: grayscale(1);
+  background: #e6ecea;
+  color: #435753;
+  border-color: #bccdc4;
+}
+.gardenCard {
+  width: 94%;
+}
+.gardenCard small {
+  font-size: 1rem;
+}
+.muthu {
+  display: inline-block;
+  position: relative;
+  font-size: 42px;
+  line-height: 1.15;
+}
+.muthu i {
+  position: absolute;
+  font-style: normal;
+  font-size: 28px;
+  left: 10px;
+  top: -15px;
+}
+.coach {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+#prompt {
+  background: #d9f3dc;
+  border-radius: 50%;
+  padding: 6px;
+}
+.lineTile .shape,
+.lesson .lineTile .shape,
+.lesson button.lineTile,
+.lesson .example {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 1.08rem;
+}
+.lineTile {
+  width: 100%;
+  margin: 5px auto;
+}
+.sentence button,
+[data-piece] {
+  font: 600 clamp(18px, 5vw, 25px)/1.65 "Noto Sans Tamil";
+  padding: 5px;
+}
+.scenePic {
+  display: block;
+  font-size: 2.4rem;
+}
+.sentence .sing,
+#strip .sing {
+  background: #ffe28a;
+  border-bottom: 4px solid #bc5310;
+}
+#strip span {
+  display: inline-block;
+  margin: 4px;
+  padding: 5px;
+}
+#ink {
+  touch-action: none;
+  background: #eef6e8;
+  border-radius: 24px;
+  max-width: 100%;
+}
+.meadow {
+  background: linear-gradient(#d8f3ff, #fcf4c1 35%, #aed89c 36%, #61a975);
+  padding: 24px 0;
+  border-radius: 25px;
+}
+.pond {
+  background: linear-gradient(#96dfdf, #58b5c5);
+  border: 6px solid #91c57c;
+  border-radius: 40px;
+  margin-top: 10px;
+  padding: 12px 0;
+}
+.pond button {
+  font-size: 30px;
+  padding: 4px;
+  margin: 2px;
+  border-radius: 50%;
+  background: #f2fff759;
+}
+.dance {
+  position: relative;
+  font-size: 40px;
+}
+.dance > i {
+  position: absolute;
+  top: 0;
+  font-size: 18px;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dance > i {
+    animation: petal 1.8s ease-out;
+  }
+  .dance > i:nth-child(odd) {
+    animation-delay: 0.3s;
+  }
+  .dance .muthu,
+  .coach .muthu {
+    animation: dance 0.55s ease-in-out 2;
+  }
+  @keyframes dance {
+    50% {
+      transform: translateY(-7px) rotate(14deg);
+    }
+  }
+  @keyframes petal {
+    10% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(210px) rotate(200deg);
+    }
+  }
+}
+.memory {
+  display: inline-grid;
+  place-items: center;
+  min-width: 68px;
+  height: 70px;
+  border: 2px dashed teal;
+  border-radius: 14px;
+  margin: 4px;
+  font-size: 1.4rem;
+}
+#game .lesson .choices {
+  flex-wrap: wrap;
+}
+#game .lesson .choices button {
+  min-width: 70px;
+}
+#game .lesson .choices:has(button:nth-child(4)) button {
+  flex-basis: 42%;
+}
+#game :is(.lesson, .parents) .lineTile .shape {
+  font-size: 1rem;
+  white-space: normal;
+}
+#game .lesson .example[lang],
+#game .lesson .example span[lang] {
+  overflow-wrap: anywhere;
+}
+#game .lesson .big .shape {
+  font-feature-settings: normal;
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+#game .hero ~ button:not(.level) {
+  width: 46%;
+  font-size: 0.94rem;
+  padding: 6px;
+  margin: 5px 1%;
+}
+.visitor {
+  font-size: 2rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visitor {
+    animation: dance 0.6s 3;
+  }
 }

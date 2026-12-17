@@ -1,5 +1,5 @@
 // A single output element owns all playback. Each interrupt invalidates its queue.
-const manifest = await fetch("./audio/manifest.json?v=5").then((r) => r.json());
+const manifest = await fetch("./audio/manifest.json?v=6").then((r) => r.json());
 const output = new Audio();
 const source = (id) => manifest[id].file + "?v=" + manifest[id].version;
 let generation = 0,
@@ -20,6 +20,8 @@ export function preload(ids = []) {
 export function stop() {
   generation++;
   clearTimeout(timer);
+  document.querySelectorAll(".sing").forEach((b) => b.classList.remove("sing"));
+  output.ontimeupdate = null;
   output.onended = output.onerror = null;
   if (output.hasAttribute("src")) {
     output.pause();
@@ -32,6 +34,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) stop();
 });
 export function mute(value) {
+  if (muted === value) return;
   stop();
   muted = value;
   output.muted = value;
@@ -42,7 +45,13 @@ export function play(...ids) {
 export function playRecording(url) {
   if (url?.startsWith("blob:")) sequence([url]);
 }
-export function sequence(ids, step = (index) => {}, end = () => {}, gap = 0) {
+export function sequence(
+  ids,
+  step = (index) => {},
+  end = () => {},
+  gap = 0,
+  progress = (fraction) => {},
+) {
   stop();
   if (muted || document.hidden) return;
   const token = generation;
@@ -56,6 +65,10 @@ export function sequence(ids, step = (index) => {}, end = () => {}, gap = 0) {
     const id = ids[pos];
     step(pos++);
     if (token !== generation) return;
+    output.ontimeupdate = () => {
+      if (token === generation && output.duration)
+        progress(output.currentTime / output.duration);
+    };
     output.src = id.startsWith("blob:") ? id : source(id);
     let finished = false;
     function finish() {

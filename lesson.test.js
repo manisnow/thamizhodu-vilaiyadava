@@ -20,11 +20,7 @@ for (const ok of [true, false])
           if (["See", "Listen", "Mix"].includes(t.mode)) {
             assert(t.options.every((i) => met.has(i)));
             assert(t.options.includes(t.i));
-            if (t.mode === "Mix" && [4, 6].includes(index))
-              assert.deepEqual(
-                t.options.slice().sort((a, b) => a - b),
-                index === 4 ? [6, 7, 8] : [9, 10, 11],
-              );
+            assert(t.options.length <= 4);
           }
           record(s, ok);
           s = JSON.parse(JSON.stringify(s));
@@ -33,9 +29,15 @@ for (const ok of [true, false])
             record(s, true);
             assert.equal(JSON.stringify(s), before);
             advance(s);
+            if (!ok) {
+              assert.equal(s.active.pos, j);
+              assert(!s.flowers.includes(index));
+              record(s, true);
+              advance(s);
+            }
           }
         }
-        assert(s.active.tasks.length >= 8 && s.active.tasks.length <= 12);
+        assert(s.active.tasks.length >= 8 && s.active.tasks.length <= 22);
         for (const i of s.active.missed)
           assert(s.active.tasks.some((t) => t.guided && t.i === i));
         assert(s.flowers.includes(index));
@@ -80,6 +82,10 @@ test("Only first attempts count toward 18/20, unseen targets and distractors are
       assert(t.i >= 110);
       assert.equal(t.options.filter((x) => targets.includes(x)).length, 1);
       record(s, a.pos < score);
+      if (!a.feedback) {
+        advance(s);
+        record(s, true);
+      }
       advance(s);
     }
     while (a.pos < a.tasks.length) {
@@ -127,5 +133,28 @@ test("Chant exposure and old zero-correct records stay Seen until retrieval", ()
     if (restored.active.feedback !== null) advance(restored);
   }
   assert.equal(restored.itemState["uyirmei/kaa"].status, "learning");
-  assert.equal(restored.itemState["uyirmei/kau"].status, "seen");
+  assert.equal(restored.itemState["uyirmei/kau"].status, "learning");
+});
+test("All garden targets retrieved, sign gardens rotate all rows, and both stories can reach mastery", () => {
+  const s = fresh();
+  for (let repeat = 0; repeat < 3; repeat++) {
+    for (const g of gardens) {
+      if (repeat && g.kind !== "Story" && g.kind !== "Combine") continue;
+      assert(s.unlocked.includes(g.level));
+      begin(s, g.index);
+      const a = s.active;
+      while (a.pos < a.tasks.length) {
+        assert(a.pos < 50);
+        record(s, true);
+        if (a.feedback !== null) advance(s);
+      }
+      assert((a.focus ?? g.group).every((n) => a.wins.includes(n)));
+      assert(s.flowers.includes(g.index));
+      s.active = null;
+    }
+  }
+  for (const g of gardens.filter((g) => g.kind === "Story"))
+    assert(g.group.every((n) => mastered(s.itemState[items[n].audio])));
+  for (let row = 0; row < 18; row++)
+    assert(s.itemState[items[31 + row * 12].audio].correct >= 1);
 });

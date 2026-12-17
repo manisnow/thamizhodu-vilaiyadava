@@ -36,10 +36,11 @@ function word(id, text, tiles, picture, pictureName) {
     pictureName,
   };
 }
+const fruit = word("pazham", "பழம்", "ப ழ ம்", "🍇🍊🍌", "fruit");
 const examples = [
   word("akka", "அக்கா", "அ க் கா", "👧", "older sister"),
   null,
-  word("pachai", "பச்சை", "ப ச் சை", "🟢", "green"),
+  word("pachai", "பச்சை", "ப ச் சை", "🟩", "green"),
   null,
   word("pattu", "பட்டு", "ப ட் டு", "🧣", "silk"),
   word("kan", "கண்", "க ண்", "👁️", "eye"),
@@ -51,7 +52,7 @@ const examples = [
   word("kaar", "கார்", "கா ர்", "🚗", "car"),
   word("paal", "பால்", "பா ல்", "🥛", "milk"),
   word("avvai", "அவ்வை", "அ வ் வை", "👵", "Avvai"),
-  word("yaazh", "யாழ்", "யா ழ்", "🎵", "Tamil harp"),
+  fruit,
   word("thaal", "தாள்", "தா ள்", "📄", "paper"),
   word("kaatru", "காற்று", "கா ற் று", "💨", "wind"),
   word("meen", "மீன்", "மீ ன்", "🐟", "fish"),
@@ -59,12 +60,19 @@ const examples = [
 export const consonants = mei.map((glyph, n) => ({
   glyph,
   audio: "mei/" + roots[n],
-  latin: roots[n],
+  latin: n === 17 ? "ṉ" : roots[n],
   example: examples[n],
 }));
 export const joined = combinations.map((glyph, n) => {
-  const latin = roots[Math.floor(n / 12)] + vowels[n % 12].latin;
-  return { glyph, latin, audio: "uyirmei/" + latin, example: null };
+  const latin = roots[Math.floor(n / 12)] + vowels[n % 12].audio.slice(5);
+  return {
+    glyph,
+    latin:
+      (Math.floor(n / 12) === 17 ? "ṉ" : roots[Math.floor(n / 12)]) +
+      (n % 12 === 7 ? "ē" : n % 12 === 10 ? "ō" : vowels[n % 12].latin),
+    audio: "uyirmei/" + latin,
+    example: null,
+  };
 });
 export const pairs = [
   [5, 7, 17],
@@ -130,7 +138,7 @@ export const vocabulary = [
   examples[8],
   examples[0],
   examples[12],
-  word("pazham", "பழம்", "ப ழ ம்", "🍎", "fruit"),
+  fruit,
   word("muttai", "முட்டை", "மு ட் டை", "🥚", "egg"),
   vowels[1].example,
   examples[17],
@@ -143,7 +151,7 @@ export const vocabulary = [
   word("kathavu", "கதவு", "க த வு", "🚪", "door"),
   word("sivappu", "சிவப்பு", "சி வ ப் பு", "🔴", "red"),
   examples[2],
-  word("neelam", "நீலம்", "நீ ல ம்", "🔵", "blue"),
+  word("neelam", "நீலம்", "நீ ல ம்", "🔷", "blue"),
 ];
 export const distractors = [
   "ஆ",
