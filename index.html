@@ -5,9 +5,43 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Letter Garden · Tamil World</title>
     <link rel="stylesheet" href="./garden.css?v=5" />
-    <script type="module" src="./garden.js?v=5"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "./activities.js": "./activities.js?v=6",
+        "./content.js": "./content.js?v=6",
+        "./course.js": "./course.js?v=6",
+        "./fun.js": "./fun.js?v=6",
+        "./garden.js": "./garden.js?v=6",
+        "./lesson.js": "./lesson.js?v=6",
+        "./parents.js": "./parents.js?v=6",
+        "./path.js": "./path.js?v=6",
+        "./plans.js": "./plans.js?v=6",
+        "./prompts.js": "./prompts.js?v=6",
+        "./reader.js": "./reader.js?v=6",
+        "./reading.js": "./reading.js?v=6",
+        "./sound.js": "./sound.js?v=6",
+        "./word-play.js": "./word-play.js?v=6"
+      }
+    }
+    </script>
   </head>
   <body>
-    <main id="game"></main>
+    <main id="game">
+      <section id="loading" role="status">
+        <h1>🐸 Letter Garden</h1>
+        <p>Loading your garden…</p>
+        <button class="primary" onclick="location.reload()">Try again</button>
+      </section>
+    </main>
+    <script type="module">
+      const loading = document.getElementById("loading");
+      import("./garden.js?v=6").catch((error) => {
+        console.error(error);
+        loading.querySelector("p").textContent =
+          "The garden couldn’t load. Check your connection and try again.";
+        document.getElementById("game").replaceChildren(loading);
+      });
+    </script>
   </body>
 </html>
