@@ -195,7 +195,7 @@ function map() {
     );
   const days = s.days.filter((d) => new Date(d) >= week).length;
   const current = gardens[nextGarden(s)];
-  screen(`<section class="hero"><div><small>LEVEL ${current.level} · ${current.title}</small><h1>Letter Garden</h1><p>${days} ${days === 1 ? "day" : "days"} this week · 🌼 ${s.flowers.length}</p></div><button class="frog" data-sound="instructions/hello" aria-label="Meet Muthu">${frog(s)}</button><small>I’m Muthu! Help me grow the lost flowers in my pond.</small>
+  screen(`<section class="hero"><div><small>LEVEL ${current.level} · ${current.title}</small><h1>Letter Garden</h1><p>${days} ${days === 1 ? "day" : "days"} this week · 🌼 ${s.flowers.length}</p></div><button class="frog" data-sound="instructions/hello" aria-label="Meet Muthu">${frog(s)}</button><small lang="ta">நான் முத்து! என் குளத்தில் மீண்டும் பூக்கள் மலர உதவுவாயா?</small>
  <button class="primary" id="continue">Continue →</button></section>
  <button id="daily">🌞 Daily review</button><button id="pond">🪷 My garden ${s.flowers
    .slice(-3)
@@ -333,7 +333,7 @@ function draw() {
     unlock(s);
     const following = gardens[a.index + 1];
     const more = following && s.unlocked.includes(following.level);
-    screen(`<section><progress value="1" max="1" aria-label="Garden complete"></progress><div class="dance">${frog(s)} ${passed ? bloom(s, a.index) : ""}${Array.from({ length: 12 }, (_, n) => `<i style="left:${8 * n}%">🌸</i>`).join("")}</div><h1>${passed ? gardens[a.index].title + " complete!" : "Nice practice!"}${check ? "<small>" + Number(a.score ?? 0) + " / 20 · Goal 18</small>" : ""}</h1>
+    screen(`<section><progress value="1" max="1" aria-label="Garden complete"></progress><div class="dance">${frog(s)} ${passed ? bloom(s, a.index) : ""}${Array.from({ length: 12 }, (_, n) => `<i style="left:${8 * n}%">🌸</i>`).join("")}</div><h1>${passed ? gardens[a.index].title + " complete!" : "நன்றாகப் பழகினாய்!"}${check ? "<small>" + Number(a.score ?? 0) + " / 20 · Goal 18</small>" : ""}</h1>
  <h2>You practiced</h2>${group.map((i) => glyph(i) + (i < firstWord ? picture(vowels[i].example, vowels[i].glyph) : "")).join("")}
  <p>⭐ Sticker stop ${passed ? ["🦋", "🐌", "🐝", "🐞", "🐣", "🐢"][gardens[a.index].level - 1] : ""}</p><button id="done">Done</button>${check && !passed ? '<button id="retry">Try a new set</button>' : ""}${more ? '<button class="primary" id="another">Next garden →</button>' : ""}</section>`);
     s.active = null;
@@ -410,7 +410,7 @@ function draw() {
       : null;
   const panel = (title, html) => {
     screen(
-      `<section class="lesson"><small>${mode === "Page" ? "Story" : mode === "Line" ? "Meet" : mode === "Arrange" || mode === "Swap" ? "Build" : stage}</small><div class="progress-track"><progress aria-label="Garden progress" value="${a.pos}" max="${a.tasks.length}"></progress></div><div class="coach${a.feedback && mode === "Feed" ? " meal" : ""}"><button id="prompt" aria-label="Muthu · Replay instructions" data-sound="${promptId(a.feedback === null ? prompt : a.feedback ? "Happy" : "Together")}">${frog(s)}</button><h1>${title}</h1>${a.pos === Math.floor(a.tasks.length / 2) ? '<span class="visitor">' + ["🐈", "🐐", "🐟"][a.index % 3] + "</span>" : ""}</div>${html}</section>`,
+      `<section class="lesson"><small>${mode === "Page" ? "Story" : mode === "Line" ? "Meet" : mode === "Arrange" || mode === "Swap" ? "Build" : stage}</small><div class="progress-track"><progress aria-label="Garden progress" value="${a.pos}" max="${a.tasks.length}"></progress></div><div class="coach${a.feedback && mode === "Feed" ? " meal" : ""}"><button id="prompt" aria-label="Muthu · Replay instructions" data-sound="${promptId(a.feedback === null ? prompt : a.feedback ? "Happy" : "Together")}">${frog(s)}</button><h1${a.feedback !== null ? ' lang="ta"' : ""}>${title}</h1>${a.pos === Math.floor(a.tasks.length / 2) ? '<span class="visitor">' + ["🐈", "🐐", "🐟"][a.index % 3] + "</span>" : ""}</div>${html}</section>`,
     );
   };
   const next = (title) =>
@@ -425,13 +425,13 @@ function draw() {
     panel(
       a.feedback
         ? mode === "Feed"
-          ? "🐸 😋 Yum!"
+          ? "🐸 😋 என்ன சுவை!"
           : i >= firstWord
-            ? "Well done!"
-            : "You caught it!"
-        : "Let’s try it together",
+            ? "நன்று!"
+            : "கண்டுபிடித்துவிட்டாயே!"
+        : "சேர்ந்து முயல்வோம்",
       `<div role="status" class="${a.feedback ? "" : "wobble"}">${glyph(expected, "big " + animation(expected))}${i >= firstWord || a.feedback ? picture(v.example, vowels[expected].glyph) : ""}${mode === "Sort" ? badge(i) : mode === "Pond" ? (vowels[i]["kind"] === "kuril" ? "💧 குறில் •" : "🌊 நெடில் ••") : ""}
- ${a.feedback ? `<button lang="ta" data-sound="${cheer.audio}">${cheer.text}</button>` : fix ? fix.html : mode === "Sort" ? "<p>Listen to this family</p>" : "<p>Listen for this one</p><div>Compare with " + glyph(a.pick) + "</div>" + contrast(i, a.pick, glyph)}</div>${next(!a.feedback ? "Try together" : a.pos + 1 === a.tasks.length ? "Finish" : "Next")}`,
+ ${a.feedback ? `<button lang="ta" data-sound="${cheer.audio}">${cheer.text}</button>` : fix ? fix.html : mode === "Sort" ? "<p lang='ta'>இந்த இனத்தின் பெயரைக் கேள்</p>" : "<p lang='ta'>இதைக் கேள்</p><div lang='ta'>ஒப்பிட்டுப் பார் " + glyph(a.pick) + "</div>" + contrast(i, a.pick, glyph)}</div>${next(!a.feedback ? "மீண்டும் முயல்வோம்" : a.pos + 1 === a.tasks.length ? "Finish" : "Next")}`,
     );
     document.getElementById("next").onclick = onward;
     if (!a.feedback) outline(expected, a.pick);

@@ -347,7 +347,7 @@ export function extras(s, screen, save, map, glyph) {
       function round(hint = false) {
         if (j === total) {
           screen(
-            '<section><h1>🐸 🌼 Well done!</h1><button id="back">Done</button></section>',
+            '<section><h1 lang="ta">🐸 🌼 அருமை!</h1><button id="back">Done</button></section>',
           );
           el("back").onclick = map;
           return;

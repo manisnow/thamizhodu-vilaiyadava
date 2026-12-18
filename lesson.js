@@ -51,6 +51,10 @@ export function migrate(data) {
     r.status = status(r);
   }
   for (const a of [s.active, ...s.parked].filter(Boolean)) {
+    for (const task of a.tasks) {
+      if (task.word === "words/kaar") task.word = "words/kaal";
+      if (task.word === "words/panthu") task.word = "words/thanthai";
+    }
     a.wins ??= [
       ...new Set(
         a.tasks

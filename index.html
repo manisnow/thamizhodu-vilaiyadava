@@ -4,24 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Letter Garden · Tamil World</title>
-    <link rel="stylesheet" href="./garden.css?v=7" />
+    <link rel="stylesheet" href="./garden.css?v=8" />
     <script type="importmap">
       {
         "imports": {
-          "./activities.js": "./activities.js?v=7",
-          "./content.js": "./content.js?v=7",
-          "./course.js": "./course.js?v=7",
-          "./fun.js": "./fun.js?v=7",
-          "./garden.js": "./garden.js?v=7",
-          "./lesson.js": "./lesson.js?v=7",
-          "./parents.js": "./parents.js?v=7",
-          "./path.js": "./path.js?v=7",
-          "./plans.js": "./plans.js?v=7",
-          "./prompts.js": "./prompts.js?v=7",
-          "./reader.js": "./reader.js?v=7",
-          "./reading.js": "./reading.js?v=7",
-          "./sound.js": "./sound.js?v=7",
-          "./word-play.js": "./word-play.js?v=7"
+          "./activities.js": "./activities.js?v=8",
+          "./content.js": "./content.js?v=8",
+          "./course.js": "./course.js?v=8",
+          "./fun.js": "./fun.js?v=8",
+          "./garden.js": "./garden.js?v=8",
+          "./lesson.js": "./lesson.js?v=8",
+          "./parents.js": "./parents.js?v=8",
+          "./path.js": "./path.js?v=8",
+          "./plans.js": "./plans.js?v=8",
+          "./prompts.js": "./prompts.js?v=8",
+          "./reader.js": "./reader.js?v=8",
+          "./reading.js": "./reading.js?v=8",
+          "./sound.js": "./sound.js?v=8",
+          "./word-play.js": "./word-play.js?v=8"
         }
       }
     </script>
@@ -33,7 +33,7 @@
         <p>Loading your garden…</p>
         <button
           class="primary"
-          onclick="location.replace('?v=7&amp;retry=' + Date.now())"
+          onclick="location.replace('?v=8&amp;retry=' + Date.now())"
         >
           Try again
         </button>
@@ -41,7 +41,7 @@
     </main>
     <script type="module">
       const loading = document.getElementById("loading");
-      import("./garden.js?v=7").catch((error) => {
+      import("./garden.js?v=8").catch((error) => {
         console.error(error);
         loading.querySelector("p").textContent =
           "The garden couldn’t load. Check your connection and try again.";

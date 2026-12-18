@@ -1,7 +1,7 @@
 // A single output element owns all playback. Each interrupt invalidates its queue.
 // The garden can open even if the audio index is slow or unavailable.
 let manifest = {};
-fetch("./audio/manifest.json?v=7")
+fetch("./audio/manifest.json?v=8")
   .then((r) => r.json())
   .then((data) => {
     if (data) manifest = data;
@@ -10,7 +10,7 @@ fetch("./audio/manifest.json?v=7")
 let output = new Audio();
 const source = (id) => {
   const clip = manifest[id];
-  return clip ? clip.file + "?v=" + clip.version : "audio/" + id + ".mp3?v=7";
+  return clip ? clip.file + "?v=" + clip.version : "audio/" + id + ".mp3?v=8";
 };
 let generation = 0,
   muted = false,

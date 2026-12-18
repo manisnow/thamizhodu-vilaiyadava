@@ -45,11 +45,11 @@ const examples = [
   word("pattu", "பட்டு", "ப ட் டு", "🧣", "silk"),
   word("kan", "கண்", "க ண்", "👁️", "eye"),
   word("paththu", "பத்து", "ப த் து", "🔟", "ten"),
-  word("panthu", "பந்து", "ப ந் து", "⚽", "ball"),
+  word("thanthai", "தந்தை", "த ந் தை", "👨", "father"),
   word("appa", "அப்பா", "அ ப் பா", "👨", "father"),
   word("maram", "மரம்", "ம ர ம்", "🌳", "tree"),
   word("naai", "நாய்", "நா ய்", "🐕", "dog"),
-  word("kaar", "கார்", "கா ர்", "🚗", "car"),
+  word("malar", "மலர்", "ம ல ர்", "🌸", "flower"),
   word("paal", "பால்", "பா ல்", "🥛", "milk"),
   word("avvai", "அவ்வை", "அ வ் வை", "👵", "Avvai"),
   fruit,
@@ -175,7 +175,7 @@ export const distractors = [
 ];
 export const extraReading = [
   null,
-  examples[11],
+  vocabulary[11],
   examples[17],
   word("poo", "பூ", "பூ", "🌸", "flower"),
   vocabulary[5],
