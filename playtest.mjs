@@ -290,4 +290,76 @@ export async function playtest(page) {
   console.log(
     "PASS பால் piece remediation, reload, swapping, shelf, pond and trace at 360px",
   );
+  for (const index of [5, 33]) {
+    const state = fresh();
+    state.overrides = [5];
+    begin(state, index);
+    await load(state);
+    await page.evaluate(() => {
+      const original = HTMLMediaElement.prototype.play;
+      window.late = [];
+      window.live = new Set();
+      window.clips = [];
+      HTMLMediaElement.prototype.play = function () {
+        const section = document.querySelector("section");
+        window.live.add(this);
+        this.addEventListener(
+          "playing",
+          () => {
+            if (this.paused) return;
+            if (
+              !section.isConnected ||
+              [...window.live].some((p) => p !== this && !p.paused)
+            )
+              window.late.push(this.src);
+            window.clips.push(this.src);
+          },
+          { once: true },
+        );
+        return original.call(this);
+      };
+      document.querySelector("#continue").click();
+      for (let j = 0; j < 3; j++) document.querySelector("#next").click();
+    });
+    await page.waitForTimeout(3000);
+    const audit = await page.evaluate(() => ({
+      late: window.late,
+      clips: window.clips,
+    }));
+    assert.deepEqual(audit.late, []);
+    assert(
+      audit.clips[0].includes(index === 5 ? "see.mp3" : "hearscene.mp3"),
+      JSON.stringify(audit),
+    );
+    await click("#sound");
+    await click("#home");
+    await page.waitForTimeout(700);
+    assert(await page.evaluate(() => [...window.live].every((p) => p.paused)));
+  }
+  const early = fresh();
+  early.overrides = [6];
+  await load(early);
+  await click("#shelf");
+  assert.equal(await page.locator("[id^=book]").count(), 2);
+  await click("#home");
+  for (const id of ["rush", "daily"]) {
+    const heard = page.waitForResponse((r) =>
+      r.url().includes(id === "rush" ? "needpractice.mp3" : "needletters.mp3"),
+    );
+    await click("#" + id);
+    await heard;
+    await click("#home");
+  }
+  await click("#listen");
+  await click("#run");
+  await page.waitForFunction(
+    () => document.querySelector("#strip .sing")?.textContent === "ஊ",
+    null,
+    { timeout: 15000 },
+  );
+  assert.equal(await page.locator("#strip .shape").last().textContent(), "ஔ");
+  await page.screenshot({ path: ".tools/strip5.png" });
+  console.log(
+    "PASS L1G6 and L5 rapid advance audio, shelf override, spoken review prompts and Uyir strip",
+  );
 }

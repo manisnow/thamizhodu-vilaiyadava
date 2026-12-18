@@ -17,7 +17,7 @@ import { play, sequence, stop } from "./sound.js";
 import { promptId } from "./prompts.js";
 export function picture(w, target = "") {
   return w
-    ? `<button class="example" data-sound="${w.audio}"><span role="img" aria-label="${w.pictureName}">${w.picture}</span> <span lang="ta">${w.tiles.map((x) => (x === target ? `<mark>${x}</mark>` : x)).join("")}</span></button>`
+    ? `<button class="example" data-sound="${w.audio}"><span role="img" aria-label="${w.pictureName}">${w.picture}</span> <span lang="ta">${w.text.includes(" ") ? w.text : w.tiles.map((x) => (x === target ? `<mark>${x}</mark>` : x)).join("")}</span></button>`
     : "";
 }
 export function badge(i) {
@@ -273,7 +273,7 @@ export function playlists(screen, glyph, muted) {
         : list.ids
             .map(
               (n, k) =>
-                '<span class="' +
+                '<span class="shape ' +
                 (pos === k ? "sing" : "") +
                 '">' +
                 items[n].glyph +

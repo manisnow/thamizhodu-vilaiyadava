@@ -52,7 +52,7 @@
   "uyir/uu": {
     "file": "audio/uyir/uu.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 3
+    "version": 4
   },
   "words/oosi": {
     "file": "audio/words/oosi.mp3",
@@ -72,7 +72,7 @@
   "uyir/ee": {
     "file": "audio/uyir/ee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 3
+    "version": 4
   },
   "words/aeni": {
     "file": "audio/words/aeni.mp3",
@@ -102,7 +102,7 @@
   "uyir/oo": {
     "file": "audio/uyir/oo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 3
+    "version": 4
   },
   "words/odam": {
     "file": "audio/words/odam.mp3",
@@ -352,7 +352,7 @@
   "uyirmei/kii": {
     "file": "audio/uyirmei/kii.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 3
+    "version": 4
   },
   "uyirmei/ku": {
     "file": "audio/uyirmei/ku.mp3",
@@ -372,7 +372,7 @@
   "uyirmei/kee": {
     "file": "audio/uyirmei/kee.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 3
+    "version": 4
   },
   "uyirmei/kai": {
     "file": "audio/uyirmei/kai.mp3",
@@ -387,7 +387,7 @@
   "uyirmei/koo": {
     "file": "audio/uyirmei/koo.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
-    "version": 3
+    "version": 4
   },
   "uyirmei/kau": {
     "file": "audio/uyirmei/kau.mp3",
@@ -2011,6 +2011,41 @@
   },
   "instructions/missing": {
     "file": "audio/instructions/missing.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/daily": {
+    "file": "audio/instructions/daily.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/rush": {
+    "file": "audio/instructions/rush.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/needletters": {
+    "file": "audio/instructions/needletters.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/needpractice": {
+    "file": "audio/instructions/needpractice.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/hungry": {
+    "file": "audio/instructions/hungry.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/yum": {
+    "file": "audio/instructions/yum.mp3",
+    "voice": "Google Translate Tamil (female, synthetic)",
+    "version": 1
+  },
+  "instructions/round": {
+    "file": "audio/instructions/round.mp3",
     "voice": "Google Translate Tamil (female, synthetic)",
     "version": 1
   }

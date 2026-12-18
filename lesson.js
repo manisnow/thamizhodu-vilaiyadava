@@ -293,6 +293,28 @@ export function advance(s) {
   }
 }
 function vary(tasks, index, s) {
+  const rounds = {
+    5: [9, 10, 8],
+    7: [12, 20, 21],
+    19: [30, 31, 32],
+    27: [246, 247, 248],
+    33: [258, 259, 260],
+    36: [252, 253, 254],
+  };
+  const choices = rounds[index];
+  if (choices) {
+    const trace = index === 5 ? 9 : 12;
+    tasks.splice(
+      -1,
+      0,
+      { mode: "Trace", i: trace, options: [trace] },
+      {
+        mode: "Feed",
+        i: choices[s.attempt % 3],
+        options: choices.slice().sort(() => Math.random() - 0.5),
+      },
+    );
+  }
   if (index === checkIndex || gardens[index].level > 3) return tasks;
   for (const t of tasks.filter((t) => ["Listen", "Mix"].includes(t.mode))) {
     const missed = Object.entries(s.confusions)
@@ -330,6 +352,11 @@ function vary(tasks, index, s) {
     if (mode === "Pond")
       tasks.splice(-1, 0, { ...target, mode, i: target.i + 1 });
   }
-  if (index === 7) tasks.splice(1, 0, { mode: "Trace", i: 12, options: [12] });
+  for (const t of tasks.filter((t) => t.mode === "Feed"))
+    t.options = [
+      ...new Set([t.i, ...t.options, ...gardens[index].group, 12, 20, 21]),
+    ]
+      .slice(0, 3)
+      .sort(() => Math.random() - 0.5);
   return tasks;
 }

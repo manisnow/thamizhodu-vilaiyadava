@@ -22,7 +22,7 @@ export function parents(s, screen, save, map, glyph) {
       .sort((a, b) => Number(b[1]) - Number(a[1]))
       .slice(0, 6);
     screen(`<section class="parents"><h1>Parents</h1>
- <p>All activities use a synthetic female Tamil voice. Until native recordings arrive, long vowels are stretched to about twice the short duration for practice. The audio is stored with the game and balanced for consistent volume.</p>
+ <p>All activities use a synthetic female Tamil voice. Until native recordings arrive, long vowels are stretched to about 2 to 2.5 times the short duration for practice. The audio is stored with the game and balanced for consistent volume.</p>
  <label><input type="checkbox" id="audioOn" ${s.settings.muted ? "" : "checked"}> Sound</label>
  <label><input type="checkbox" id="latin" ${s.settings.latin ? "checked" : ""}> Transliteration</label>
  <label><input type="checkbox" id="music" ${s.settings.music ? "checked" : ""}> Soft music</label><p>Seen means introduced. Learning means at least one correct answer. Mastered means correct answers in two types of activity across two visits. A flower means every garden target was answered correctly at least once, including guided retries.</p>

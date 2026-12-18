@@ -1,14 +1,16 @@
 // A single output element owns all playback. Each interrupt invalidates its queue.
 // The garden can open even if the audio index is slow or unavailable.
 let manifest = {};
-fetch("./audio/manifest.json?v=6")
+fetch("./audio/manifest.json?v=7")
   .then((r) => r.json())
-  .then((data) => { if (data) manifest = data; })
+  .then((data) => {
+    if (data) manifest = data;
+  })
   .catch(() => console.warn("Using default audio paths"));
-const output = new Audio();
+let output = new Audio();
 const source = (id) => {
   const clip = manifest[id];
-  return clip ? clip.file + "?v=" + clip.version : "audio/" + id + ".mp3?v=6";
+  return clip ? clip.file + "?v=" + clip.version : "audio/" + id + ".mp3?v=7";
 };
 let generation = 0,
   muted = false,
@@ -32,6 +34,7 @@ export function stop() {
   output.ontimeupdate = null;
   output.onended = output.onerror = null;
   if (output.hasAttribute("src")) {
+    output.muted = true;
     output.pause();
     output.removeAttribute("src");
     output.load();
@@ -62,36 +65,45 @@ export function sequence(
 ) {
   stop();
   if (muted || document.hidden) return;
+  // Give each request its own event source. Late media events from an
+  // interrupted request cannot finish or advance the replacement.
+  const player = (output = new Audio());
+  const owner = document.querySelector("#game section");
+  const current = () =>
+    generation === token &&
+    !muted &&
+    !document.hidden &&
+    (!owner || owner.isConnected);
   const token = generation;
   let pos = 0;
   function next() {
-    if (token !== generation) return;
+    if (!current()) return;
     if (pos === ids.length) {
       end();
       return;
     }
     const id = ids[pos];
     step(pos++);
-    if (token !== generation) return;
-    output.ontimeupdate = () => {
-      if (token === generation && output.duration)
-        progress(output.currentTime / output.duration);
+    if (!current()) return;
+    player.ontimeupdate = () => {
+      if (current() && player.duration)
+        progress(player.currentTime / player.duration);
     };
-    output.src = id.startsWith("blob:") ? id : source(id);
+    player.src = id.startsWith("blob:") ? id : source(id);
     let finished = false;
     function finish() {
-      if (token !== generation || finished) return;
+      if (!current() || finished) return;
       finished = true;
-      output.onended = output.onerror = null;
+      player.onended = player.onerror = null;
       timer = setTimeout(next, gap);
     }
-    output.onended = () => {
-      if (output.ended) finish();
+    player.onended = () => {
+      if (player.ended) finish();
     };
-    output.onerror = () => {
-      if (output.error) finish();
+    player.onerror = () => {
+      if (player.error) finish();
     };
-    output.play().catch((error) => {
+    player.play().catch((error) => {
       if (token !== generation || error.name === "AbortError") return;
       finish();
     });

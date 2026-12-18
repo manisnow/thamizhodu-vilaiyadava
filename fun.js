@@ -76,8 +76,8 @@ export function games(t, panel, next, practice, answer, muted) {
     cue = promptId(mode);
   if (mode === "Trace") {
     panel(
-      "Trace க, then add the dot",
-      `<p lang="ta">க → க்</p><canvas id="ink" width="264" height="224" aria-label="Trace ka first, then dot above"></canvas><div><button id="clear" aria-label="Clear tracing">↺</button></div>` +
+      i === 9 ? "Trace ஒ" : "Trace க, then add the dot",
+      `<p lang="ta">${i === 9 ? "ஒ" : "க → க்"}</p><canvas id="ink" width="264" height="224" aria-label="Trace ${v.glyph}"></canvas><div><button id="clear" aria-label="Clear tracing">↺</button></div>` +
         next("Next"),
     );
     const c = /** @type {HTMLCanvasElement} */ (el("ink")),
@@ -87,6 +87,26 @@ export function games(t, panel, next, practice, answer, muted) {
       p.fillStyle = "#bdcfc7";
       p.font = '600 164px "Noto Sans Tamil"';
       p.textAlign = "center";
+      if (i === 9) {
+        p.font = '600 132px "Noto Sans Tamil"';
+        p.fillText("ஒ", 132, 158);
+        p.strokeStyle = "#157352";
+        p.lineWidth = 2;
+        p.setLineDash([3, 5]);
+        p.stroke(
+          new Path2D(
+            "M75 120 C89 104 112 111 111 128 C111 150 74 150 74 123 C74 75 190 75 189 124 C189 151 146 154 156 115 C124 126 126 168 166 168 H185 M155 167 C136 210 83 200 104 159",
+          ),
+        );
+        p.setLineDash([]);
+        p.lineWidth = 10;
+        p.lineCap = "round";
+        p.fillStyle = "#10483c";
+        p.font = "bold 17px sans-serif";
+        p.fillText("① →", 51, 118);
+        p.fillText("② ↓", 170, 193);
+        return;
+      }
       p.fillText("க்", 132, 196);
       p.strokeStyle = "#157352";
       p.lineWidth = 10;
@@ -108,6 +128,13 @@ export function games(t, panel, next, practice, answer, muted) {
       p.lineWidth = 10;
     };
     document.fonts.load('600 164px "Noto Sans Tamil"', "க்").then(reset);
+    let praised = false;
+    c.onpointerup = () => {
+      if (praised || !c.isConnected) return;
+      praised = true;
+      el("next").textContent = "🐸 ⭐ Next →";
+      play(promptId("Happy"));
+    };
     c.onpointerdown = (e) => {
       c.setPointerCapture(e.pointerId);
       p.beginPath();
@@ -123,7 +150,7 @@ export function games(t, panel, next, practice, answer, muted) {
     };
     el("clear").onclick = reset;
     el("next").onclick = practice;
-    play(promptId("Dot"), v.audio);
+    play(promptId(i === 9 ? "Round" : "Dot"), v.audio);
     return true;
   }
   const titles = {
@@ -180,9 +207,11 @@ export function games(t, panel, next, practice, answer, muted) {
     };
   } else show();
   play(
-    ...(i >= firstWord
-      ? [v.audio]
-      : [cue, ...(mode === "Odd" ? [] : [v.audio])]),
+    ...(mode === "Feed"
+      ? [promptId(i >= firstWord ? "Hungry" : "Feed"), v.audio]
+      : i >= firstWord
+        ? [v.audio]
+        : [cue, ...(mode === "Odd" ? [] : [v.audio])]),
   );
   return true;
 }
@@ -242,7 +271,9 @@ export function extras(s, screen, save, map, glyph) {
   el("pond").onclick = () => pond();
   el("shelf").onclick = () => {
     const list = byLevel(6).filter(
-      (g) => g.kind === "Story" && s.flowers.includes(g.index),
+      (g) =>
+        g.kind === "Story" &&
+        (s.unlocked.includes(6) || s.flowers.includes(g.index)),
     );
     screen(
       "<section><h1>Story shelf</h1>" +
@@ -289,12 +320,16 @@ export function extras(s, screen, save, map, glyph) {
         .sort((a, b) => priority(s, a) - priority(s, b));
       if (!list.length) {
         screen(
-          "<section><h1>" +
+          '<section><div class="art">🐸 ' +
+            (rush ? "🦋" : "🌱") +
+            "</div><h1>" +
             (rush
               ? "Master a letter to catch butterflies"
               : "Meet a letter to start review") +
-            "</h1></section>",
+            '</h1><button id="learn">🌱 Map</button></section>',
         );
+        el("learn").onclick = map;
+        play(promptId(rush ? "Needpractice" : "Needletters"));
         return;
       }
       let j = 0;
@@ -323,9 +358,12 @@ export function extras(s, screen, save, map, glyph) {
           .slice(0, 3)
           .sort(() => Math.random() - 0.5);
         screen(
-          `<section><h1>${rush ? "Butterfly rush" : "Daily review"} · ${j + 1}/${total}</h1>${hint || s.settings.muted ? glyph(i, "big") : ""}<button data-sound="${v.audio}">♫</button><div>${options.map((n) => `<button data-mini="${n}" class="tile" lang="ta">🦋 ${items[n].glyph}</button>`).join("")}</div></section>`,
+          `<section><h1>🐸 ${rush ? "Butterfly rush" : "Daily review"} · ${j + 1}/${total}</h1>${hint || s.settings.muted ? glyph(i, "big") : ""}<button data-sound="${v.audio}">♫</button><div>${options.map((n) => `<button data-mini="${n}" class="tile" lang="ta">🦋 ${items[n].glyph}</button>`).join("")}</div></section>`,
         );
-        play(v.audio);
+        play(
+          ...(j === 0 && !hint ? [promptId(rush ? "Rush" : "Daily")] : []),
+          v.audio,
+        );
         document.querySelectorAll("[data-mini]").forEach(
           (/** @type {HTMLButtonElement} */ b) =>
             (b.onclick = () => {

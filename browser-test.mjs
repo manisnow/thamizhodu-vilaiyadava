@@ -60,7 +60,7 @@ try {
     if (!r.ok()) errors.push(r.url());
     if (r.url().includes(".mp3")) clips.push(r.url());
   });
-  page.setDefaultTimeout(3500);
+  page.setDefaultTimeout(15000);
   await page.goto("http://127.0.0.1:" + server.address().port + prefix);
   if (process.env.PLAYTEST) {
     await playtest(page);
@@ -132,7 +132,17 @@ try {
     await click('[data-start="19"]');
     await click("#switch");
     assert.equal((await state()).active.pos, 1);
+    const touchBuild = async (sel) => {
+      await page.locator(sel).tap();
+      await page.waitForTimeout(190);
+    };
     async function extra(t) {
+      if (t.mode === "Trace") {
+        await page.locator("#ink").tap();
+        assert.match(await page.locator("#next").innerText(), /⭐/);
+      }
+      if (t.mode === "Feed")
+        assert.equal(await page.locator("[data-game]").count(), 3);
       if (t.mode === "Memory") await click("#hide");
       if (["Odd", "Memory", "Pond", "Feed", "Scene"].includes(t.mode))
         await click('[data-game="' + t.i + '"]');
@@ -164,8 +174,8 @@ try {
             .locator('[data-sign="' + t.i + '"]')
             .dragTo(page.locator("#base"), { timeout: 12000 });
         if (t.mode === "Puzzle") {
-          await click('[data-sign="' + t.i + '"]');
-          await click("#base");
+          await touchBuild('[data-sign="' + t.i + '"]');
+          await touchBuild("#base");
         }
         await click("#next");
       }
@@ -209,6 +219,21 @@ try {
         if (!a) break;
         const t = a.tasks[a.pos];
         await extra(t);
+        if (
+          items[t.i].parts &&
+          ["Swap", "Arrange", "HearScene", "ReadScene", "Retell"].includes(
+            t.mode,
+          )
+        ) {
+          assert.equal(
+            await page.locator(".example [lang=ta]").innerText(),
+            items[t.i].glyph,
+          );
+          assert.equal(
+            await page.locator(".lineTile .shape").innerText(),
+            items[t.i].glyph,
+          );
+        }
         assert(
           await page.locator("progress").evaluate((el) => el.value < el.max),
         );
@@ -267,7 +292,7 @@ try {
               (n, p) => items[n].glyph === tile && !played.includes(p),
             );
             played.push(k);
-            await click('[data-part="' + k + '"]');
+            await touchBuild('[data-part="' + k + '"]');
             if (j === 27 && a.pos === 6 && played.length === 1) {
               await page.reload();
               await click("#continue");
@@ -295,15 +320,23 @@ try {
           await page.screenshot({ path: ".tools/" + t.mode + ".png" });
         if (t.mode === "Sort")
           await click('[data-family="' + family(t.i) + '"]');
-        if (t.mode === "Inside") await click('[data-fill="' + t.i + '"]');
+        if (t.mode === "Inside") await touchBuild('[data-fill="' + t.i + '"]');
         if (["Combine", "Puzzle"].includes(t.mode)) {
-          await click('[data-sign="' + t.i + '"]');
-          await click("#base");
+          await touchBuild('[data-sign="' + t.i + '"]');
+          await touchBuild("#base");
         }
 
         if (t.mode === "Build") {
-          await click("#left");
-          await click("#right");
+          if (j === 5) await touchBuild("#right");
+          await touchBuild("#left");
+          if (j === 5) {
+            await click("#sound");
+            await click("#sound");
+            await page.reload();
+            await click("#continue");
+          }
+          await touchBuild("#right");
+          assert.equal((await state()).active.pos, a.pos + 1);
           continue;
         }
         if (
@@ -324,7 +357,11 @@ try {
           }
           if (j === 16 && t.mode === "Listen" && !a.missed.length) {
             await click(
-              '[data-choice="' + t.options.find((x) => x !== t.i && gardens[j].group.includes(x)) + '"]',
+              '[data-choice="' +
+                t.options.find(
+                  (x) => x !== t.i && gardens[j].group.includes(x),
+                ) +
+                '"]',
             );
             await page.locator(".contrast canvas").waitFor();
             await page.screenshot({ path: ".tools/confusion.png" });

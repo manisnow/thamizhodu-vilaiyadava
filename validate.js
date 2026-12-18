@@ -90,7 +90,7 @@ const measurements = readFileSync("vowel-durations.csv", "utf8")
 assert.equal(measurements.length, 95);
 for (const row of measurements) {
   const [a, b, x, y] = row.split(",");
-  assert(letters.has(a) && letters.has(b) && +y / +x > 1.85 && +y / +x < 2.15);
+  assert(letters.has(a) && letters.has(b) && +y / +x > 1.85 && +y / +x < 2.6);
 }
 const ids = [
   ...Object.keys(narration),

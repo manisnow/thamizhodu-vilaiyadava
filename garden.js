@@ -247,7 +247,7 @@ function listGardens(l) {
               g,
               s,
             )
-              .map((i) => vowels[i].glyph)
+              .map((i) => '<span class="shape">' + vowels[i].glyph + "</span>")
               .join(
                 " · ",
               )}</small><small class="lock-note" role="status"></small></button>`,
@@ -371,28 +371,34 @@ function draw() {
                     ? "Build"
                     : "Choose";
   const specialPraise =
-    i === 7
-      ? "Ladder"
-      : ["Swap", "Arrange"].includes(mode)
-        ? "Found"
-        : mode === "Spell"
-          ? "Wordwin"
-          : i >= firstWord || a.pos % 3 === 0
-            ? a.pos % 2
-              ? "Bravo"
-              : "Happy"
-            : null;
+    mode === "Feed"
+      ? "Yum"
+      : i === 7
+        ? "Ladder"
+        : ["Swap", "Arrange"].includes(mode)
+          ? "Found"
+          : mode === "Spell"
+            ? "Wordwin"
+            : i >= firstWord || a.pos % 3 === 0
+              ? a.pos % 2
+                ? "Bravo"
+                : "Happy"
+              : null;
   const cheer = specialPraise
     ? { audio: promptId(specialPraise), text: instructions[specialPraise] }
     : cheers[(a.pos + a.index) % cheers.length];
   const prompt =
     mode === "Trace"
-      ? "Dot"
-      : mode === "Retell" && !t.order
-        ? "First"
-        : (mode === "Mix" || mode === "Listen") && t.guided
-          ? "See"
-          : mode;
+      ? i === 9
+        ? "Round"
+        : "Dot"
+      : mode === "Feed" && i >= firstWord
+        ? "Hungry"
+        : mode === "Retell" && !t.order
+          ? "First"
+          : (mode === "Mix" || mode === "Listen") && t.guided
+            ? "See"
+            : mode;
   const expected =
     mode === "Spell" && a.feedback === false
       ? (t.expected ??
@@ -404,7 +410,7 @@ function draw() {
       : null;
   const panel = (title, html) => {
     screen(
-      `<section class="lesson"><small>${mode === "Page" ? "Story" : mode === "Line" ? "Meet" : mode === "Arrange" || mode === "Swap" ? "Build" : stage}</small><div class="progress-track"><progress aria-label="Garden progress" value="${a.pos}" max="${a.tasks.length}"></progress></div><div class="coach"><button id="prompt" aria-label="Muthu · Replay instructions" data-sound="${promptId(a.feedback === null ? prompt : a.feedback ? "Happy" : "Together")}">${frog(s)}</button><h1>${title}</h1>${a.pos === Math.floor(a.tasks.length / 2) ? '<span class="visitor">' + ["🐈", "🐐", "🐟"][a.index % 3] + "</span>" : ""}</div>${html}</section>`,
+      `<section class="lesson"><small>${mode === "Page" ? "Story" : mode === "Line" ? "Meet" : mode === "Arrange" || mode === "Swap" ? "Build" : stage}</small><div class="progress-track"><progress aria-label="Garden progress" value="${a.pos}" max="${a.tasks.length}"></progress></div><div class="coach${a.feedback && mode === "Feed" ? " meal" : ""}"><button id="prompt" aria-label="Muthu · Replay instructions" data-sound="${promptId(a.feedback === null ? prompt : a.feedback ? "Happy" : "Together")}">${frog(s)}</button><h1>${title}</h1>${a.pos === Math.floor(a.tasks.length / 2) ? '<span class="visitor">' + ["🐈", "🐐", "🐟"][a.index % 3] + "</span>" : ""}</div>${html}</section>`,
     );
   };
   const next = (title) =>
@@ -418,9 +424,11 @@ function draw() {
   if (a.feedback !== null) {
     panel(
       a.feedback
-        ? i >= firstWord
-          ? "Well done!"
-          : "You caught it!"
+        ? mode === "Feed"
+          ? "🐸 😋 Yum!"
+          : i >= firstWord
+            ? "Well done!"
+            : "You caught it!"
         : "Let’s try it together",
       `<div role="status" class="${a.feedback ? "" : "wobble"}">${glyph(expected, "big " + animation(expected))}${i >= firstWord || a.feedback ? picture(v.example, vowels[expected].glyph) : ""}${mode === "Sort" ? badge(i) : mode === "Pond" ? (vowels[i]["kind"] === "kuril" ? "💧 குறில் •" : "🌊 நெடில் ••") : ""}
  ${a.feedback ? `<button lang="ta" data-sound="${cheer.audio}">${cheer.text}</button>` : fix ? fix.html : mode === "Sort" ? "<p>Listen to this family</p>" : "<p>Listen for this one</p><div>Compare with " + glyph(a.pick) + "</div>" + contrast(i, a.pick, glyph)}</div>${next(!a.feedback ? "Try together" : a.pos + 1 === a.tasks.length ? "Finish" : "Next")}`,
@@ -505,19 +513,30 @@ function draw() {
         '<p>Tap ① then ②</p><button id="left" class="seed" aria-label="First seed">①</button><button id="right" class="seed" aria-label="Second seed">②</button>',
     );
     const el = root.querySelector(".grow");
+    function showFirst() {
+      const first = document.getElementById("left");
+      el.classList.add("left");
+      first.textContent = "🌱";
+      first.setAttribute("disabled", "");
+    }
+    if (t.firstSeed) showFirst();
     for (const id of ["left", "right"]) {
       const b = document.getElementById(id);
       b.onclick = () => {
-        if (id === "right" && !el.classList.contains("left")) {
+        if (!b.isConnected) return;
+        if (id === "right" && !t.firstSeed) {
           play(promptId("Seed"));
           b.classList.add("wobble");
           return;
         }
-        el.classList.add(id);
-        b.textContent = "🌱";
-        b.setAttribute("disabled", "");
+        if (id === "right") {
+          delete t.firstSeed;
+          return practice();
+        }
+        t.firstSeed = true;
+        showFirst();
+        save();
         play(v.audio);
-        if (el.matches(".left.right")) practice();
       };
     }
     play(promptId(mode), v.audio);

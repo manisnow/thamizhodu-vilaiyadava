@@ -114,7 +114,7 @@ export function reader(t, panel, next, practice, answer, save, muted) {
       );
     };
     render();
-    play(sound, ...(swap ? [items[t.from].audio] : []), v.audio);
+    play(sound, v.audio);
     return true;
   }
   const silent = mode === "ReadScene",
