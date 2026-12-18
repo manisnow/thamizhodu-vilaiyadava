@@ -31,6 +31,9 @@ play|விளையாடுகிறார்கள்|வி ளை யா �
     return { text, tiles: parts.split(" "), spoken, audio: "lex/" + id };
   });
 lexicon.push(...extra);
+function cat(action) {
+  return `<img class="catPose" src="./cat-${action}.svg" width="170" height="128" alt="">`;
+}
 /** @type {Array<[string,...Array<[string,string[]]>]>} */
 export const books = [
   [
@@ -41,9 +44,9 @@ export const books = [
   ],
   [
     "Animals",
-    ["🐈💨", ["பூனை", "ஓடுகிறது"]],
-    ["🐈⬆️", ["பூனை", "குதிக்கிறது"]],
-    ["🐈💤", ["பூனை", "தூங்குகிறது"]],
+    [cat("run"), ["பூனை", "ஓடுகிறது"]],
+    [cat("jump"), ["பூனை", "குதிக்கிறது"]],
+    [cat("sleep"), ["பூனை", "தூங்குகிறது"]],
   ],
   [
     "At home",
@@ -54,7 +57,7 @@ export const books = [
   [
     "In the garden",
     ["🐐🌳💨", ["ஆடு", "தோட்டத்தில்", "ஓடுகிறது"]],
-    ["🐈🏠💤", ["பூனை", "வீட்டில்", "தூங்குகிறது"]],
+    ["🏠" + cat("sleep"), ["பூனை", "வீட்டில்", "தூங்குகிறது"]],
     ["🐟💧", ["மீன்", "குளத்தில்", "நீந்துகிறது"]],
   ],
   [
@@ -85,7 +88,7 @@ export const lines = books.flatMap(([title, ...entries], g) =>
       example: {
         text: glyph,
         picture,
-        pictureName: title + " " + (n + 1),
+        pictureName: picture.includes("catPose") ? glyph : title + " " + (n + 1),
         audio,
         tiles: parts.flatMap((w) => w.tiles),
       },

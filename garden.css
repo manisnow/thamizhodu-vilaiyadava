@@ -805,3 +805,21 @@ details[open] > summary:before {
     }
   }
 }
+
+.catPose {
+  width: min(42vw, 170px);
+  height: auto;
+  vertical-align: middle;
+}
+button[data-match]:has(.catPose) {
+  padding: 4px;
+  margin: 3px;
+}
+[data-match] .catPose {
+  width: clamp(80px, 22vw, 132px);
+  display: block;
+  margin: auto;
+}
+.example .catPose, .wordPic .catPose, [data-list] .catPose {
+  width: 90px;
+}

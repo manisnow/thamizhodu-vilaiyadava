@@ -31,6 +31,7 @@ const server = createServer(async (req, res) => {
         ".json": "application/json",
         ".woff2": "font/woff2",
         ".mp3": "audio/mpeg",
+          ".svg": "image/svg+xml",
       }[extname(file)],
     );
     res.end(data);
