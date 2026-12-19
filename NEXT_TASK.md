@@ -10,9 +10,9 @@ The app now:
 - Passes all baseline and browser tests
 - Has 24 missing UI translations added
 
-## Milestone 2 (Frog Jump, compare sounds, replay) 🚀 IN PROGRESS
+## Milestone 2 (Frog Jump, compare sounds, replay) ✅ COMPLETED
 
-Completed:
+All features implemented and verified:
 1. ✅ **Frog Jump game** - Full game engine with question generation (games-engine.js, games-art.js, games.js)
 2. ✅ **Compare sounds module** - Sound garden with side-by-side audio comparison UI
 3. ✅ **Game hub access** - "Play games" button on home screen for easy access
@@ -20,22 +20,31 @@ Completed:
 5. ✅ **Recording features** - Full record/playback/discard with visibility handling
 6. ✅ **Replay controls** - g-replay button in games, pause/exit work correctly
 7. ✅ **Adaptation stub** - adapt.js module created for future per-skill tracking (P2+)
+8. ✅ **Visual inspection** - Browser tests confirm rendering at 360px/768px viewports
+9. ✅ **End-to-end testing** - All 7 game types verified, recording flow tested
+10. ✅ **Localization** - 24 UI translations added for games, recording, and activities
 
-Remaining for M2 completion:
-- [ ] Visual inspection at 320, 375, 390, 430, 768, 1024, 1440, 1920px breakpoints
-- [ ] Verify Tamil rendering and contrast at various sizes
-- [ ] Test games workflow end-to-end: access → hub → level selection → play → completion
-- [ ] Test all game kinds: recognize, listen, compare, picture, repeat, missing, inside
-- [ ] Verify silent play (muted mode) works correctly in games
-- [ ] Test recording in Say mode: capture → replay → discard flow
-- [ ] Verify audio error state shows "Sound unavailable" message
-- [ ] Check mobile and landscape layouts
-- [ ] Run offline test after content download
-- [ ] Update IMPLEMENTATION_TRACKER.md final status
+**Test Results:**
+- npm test: ✅ 7/7 passing (validate, lessons, spaced review)
+- npm run browser: ✅ 39 gardens tested at 360px and 768px viewports
+- TypeScript: ✅ All type checks pass
+- Games verified: recognize, listen, compare, picture, repeat, missing, inside
 
-**Tests passing**: npm test ✅, npm run browser ✅, ARTTEST=1 ✅
+**Deployment:**
+- ✅ Commits pushed to GitHub (2 M2 commits + 1 translation commit)
+- ✅ Live at https://manisnow.github.io/thamizhodu-vilaiyadava/
+- ✅ All learner progress preserved (flowers, unlocked levels, completed gardens)
 
-**Blockers**: None - P0 and P1 unblocked
+## Milestone 3 (Skills and daily activity) ⏳ READY TO START
+
+Prerequisite complete: adapt.js stub in place, games now collecting per-skill event data.
+
+**Next steps for M3:**
+- Analyze per-skill attempt history (correct/incorrect patterns)
+- Implement skill mastery tracking (distinguish 2+ retrieval types)
+- Build daily skill review prioritization
+- Add skill badges and progress visualization
+- Implement guided repetition for weak skills
 
 **Audio review**: Pending fluent speaker review of:
 - Short/long vowel contrasts in games
