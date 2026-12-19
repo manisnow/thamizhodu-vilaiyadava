@@ -2,6 +2,7 @@ import { illustrate } from "./art.js";
 import { items, firstWord } from "./path.js";
 import { promptId } from "./prompts.js";
 import { play, stop, playRecording } from "./sound.js";
+import { ui } from "./i18n.js";
 
 // The recorder and playback URL live only for this Meet card.
 let release = () => {};
@@ -74,6 +75,25 @@ export function recorder() {
     }
   };
   replay.onclick = () => playRecording(url);
+  
+  // Add discard button for recorded audio
+  const discard = document.getElementById("discard");
+  if (discard) {
+    discard.onclick = () => {
+      clear();
+      button.disabled = false;
+      button.textContent = "🎙 Record";
+      discard.hidden = true;
+    };
+  }
+  
+  // Stop recording if page becomes hidden
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && recorder?.state === "recording") {
+      recorder.stop();
+    }
+  });
+  
   const card = button.closest("section");
   card.addEventListener(
     "click",
@@ -96,9 +116,17 @@ export function wordPlay(t, panel, glyph, next, practice, answer, save, muted) {
   if (mode === "Say") {
     panel(
       "Listen, then say it",
-      `<div><button class="picture" data-sound="${v.audio}">${pic(i)}</button></div>${glyph(i, "vocab")}<div>${w.tiles.map((x) => glyph(indexOf(x))).join("")}</div><button id="record">🎙 Record</button><button id="mine" hidden>▷ Hear me</button>${next("I said it")}`,
+      `<div><button class="picture" data-sound="${v.audio}">${pic(i)}</button></div>${glyph(i, "vocab")}<div>${w.tiles.map((x) => glyph(indexOf(x))).join("")}</div><button id="record">🎙 Record</button><button id="discard" hidden>${ui("Clear recording")}</button><button id="mine" hidden>▷ Hear me</button>${next("I said it")}`,
     );
     recorder();
+    // Show discard button when recording is played back
+    const replay = document.getElementById("mine");
+    const discard = document.getElementById("discard");
+    const originalReplayOnclick = replay.onclick;
+    replay.onclick = function() {
+      discard.hidden = false;
+      originalReplayOnclick.call(this);
+    };
     document.getElementById("next").onclick = practice;
     play(sound, v.audio);
   } else if (mode === "Spell") {

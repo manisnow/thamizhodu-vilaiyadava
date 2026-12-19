@@ -101,7 +101,13 @@ export function sequence(
       if (player.ended) finish();
     };
     player.onerror = () => {
-      if (player.error) finish();
+      if (player.error) {
+        // Dispatch audio error event so UI can show warning
+        document.dispatchEvent(new CustomEvent("gardenaudioerror", {
+          detail: { id, error: player.error.message }
+        }));
+        finish();
+      }
     };
     player.play().catch((error) => {
       if (token !== generation || error.name === "AbortError") return;
