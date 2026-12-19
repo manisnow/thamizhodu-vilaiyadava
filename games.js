@@ -2,7 +2,7 @@ import './games-content.js'
 import {ui,t} from './i18n.js'
 import {items} from './path.js'
 import {illustrate} from './art.js'
-import {frog, tone} from './fun.js'
+import {frog, tone, hats} from './fun.js'
 import {observe} from './adapt.js'
 import {play, stop} from './sound.js'
 import {promptId} from './prompts.js'
@@ -10,7 +10,7 @@ import {recorder} from './word-play.js'
 import {gameTitles,gamesLevels,groups,soundExample,beginGame,attempt,nextQuestion,gameProgress} from './games-engine.js'
 import {gameIcon,frogPond,lily,lotus} from './games-art.js'
 
-const glyph = i=>`<span class="arcade-glyph" lang="ta">${items[i].glyph}</span>`
+const glyph = i=>`<span class="arcade-glyph${/[ெேைொோௌ]|ஔ/.test(items[i].glyph)?' wide':''}" lang="ta">${items[i].glyph}</span>`
 const el = id=>document.getElementById(id)
 const prompt = mode=>promptId(mode)
 const itemSound = i=>items[i].audio
@@ -82,13 +82,14 @@ document.addEventListener('gardenaudioerror',()=>{
 
 export function openGames({s,screen,save,map},optionalId){
  let game
- // Use fixed viewport for games
- const page=(body)=>{
-   const wrapper=document.createElement('div')
-   wrapper.className='game-page'
-   wrapper.setAttribute('data-no-i18n','')
-   wrapper.innerHTML=body
-   screen(`<div class="game-page-wrapper">${body}</div>`)
+ // Keep a single live wrapper. Reuse the existing mute control and handler.
+ const page=(body,active=false)=>{
+   screen(`<div class="game-page-wrapper${active?' game-page':''}"${active?' data-no-i18n':''}>${body}</div>`)
+   if(active){
+     el('g-pause').before(el('sound'))
+     el('home').closest('header').hidden=true
+     window.scrollTo(0,0)
+   }
  }
  function hub(){
    page(`<h1>${ui('Playground')}</h1><div class="arcade-hub">${Object.entries(gameTitles).map(([id,title])=>`<button data-open-game="${id}">${gameIcon(id)}<span>${ui(title)}</span></button>`).join('')}</div>`)
@@ -130,21 +131,21 @@ export function openGames({s,screen,save,map},optionalId){
      <div class="arcade-meter"><progress aria-label="${t('Practice progress')}" value="${game.pos+Number(!!won)}" max="${total}"></progress><span>${game.pos+1}/${total}</span></div>`
    const toggle=()=>{game.paused=!game.paused;round()}
    if(game.paused){
-     page(opening+`<div class="arcade-cover" style="flex:1;display:flex;align-items:center;justify-content:center;">${frog(s)}</div><div style="padding:10px;text-align:center;flex-shrink:0;">${textButton('g-resume','Resume','primary')}${textButton('g-hub','Back to games')}</div>`)
+     page(opening+`<div class="arcade-cover">${frog(s)}</div><div class="arcade-resume">${textButton('g-resume','Resume','primary')}${textButton('g-hub','Back to games')}</div>`,!lab)
      el('g-hub').onclick=hub
      el('g-resume').onclick=toggle
    }else{
      const instruction=`<div class="arcade-task">
        <button id="g-replay" aria-label="${t('Listen again')}"><svg aria-hidden="true" viewBox="0 0 52 52"><path fill="#146455" d="M5 20H14L25 9V43L14 32H5Z"/><path stroke="#146455" fill="none" stroke-width="4" stroke-linecap="round" d="M32 18Q40 26 32 34M39 11Q54 26 39 41"/></svg></button>
-       <div>${ui(promptText)}<div id="g-visual" ${visible?'':'hidden'}>${visual(q)}</div></div></div>
+       <div class="arcade-label">${ui(promptText)}</div><div id="g-visual" ${visible?'':'hidden'}>${visual(q)}</div></div>
        <div role="status" id="g-no-audio" hidden>${ui('Sound unavailable. Use the picture or text.')}</div>`
      const feedback=!fb?'':`<div role="status" class="arcade-feedback">
        <b>${ui(won?'You did it!':'Let’s try together')}</b>
        ${won?'':`<div class="arcade-fix">${listenButton(fb.choice,ui('You chose'))}${listenButton(q.i,ui('Listen for'))}</div>`}
        ${textButton('g-next',won?'Next':'Try again','primary')}
      </div>`
-     const stage=lab?labStage(q,fb):frogPond(q.options.map(n=>choice(n,lily+glyph(n),!fb,'arcade-pad',(q.guided||!!fb)&&n===q.i)),won?q.options.indexOf(q.i):-1,frog(s))
-     page(`<div id="g-live">${opening}${instruction}${stage}${feedback}</div>`)
+     const stage=lab?labStage(q,fb):frogPond(q.options.map(n=>choice(n,lily+glyph(n),!fb,'arcade-pad',(q.guided||!!fb)&&n===q.i)),won?q.options.indexOf(q.i):-1,hats[s.hat])
+     page(`<div id="g-live">${opening}${instruction}${stage}${feedback}</div>`,!lab)
      refreshGame=round
      const start=Date.now()
      function present(){

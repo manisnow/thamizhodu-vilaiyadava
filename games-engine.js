@@ -83,6 +83,26 @@ export function beginGame(s,id,level,rng=Math.random){
  return {id,level,session:++s.attempt,questions:buildRounds(s,id,level,rng),pos:0,placed:[],feedback:null,first:0,paused:false}
 }
 
+// Preserve each round's skill, pad count and shuffled answer position.
+function retarget(card,i){
+ const options=card.options.map(n=>n===card.i?i:n===i?card.i:n)
+ return {...card,i,options}
+}
+function scheduleReview({id,pos,questions},q){
+ if(id!=='frog'){
+   questions.splice(Math.min(pos+4,questions.length),0,{...q,review:true})
+   return
+ }
+ // Frog Jump promises a fixed number of rounds. Give an immediate guided
+ // retry, then revisit within that budget if another card can separate them.
+ const due=Math.min(pos+4,questions.length-1)
+ if(due<=pos+1||questions[due].review)return
+ // Reuse a planned repeat where possible to preserve the other targets.
+ const repeat=questions.findIndex((other,j)=>j>pos&&other.i===q.i)
+ if(repeat>=0)questions[repeat]=retarget(questions[repeat],questions[due].i)
+ questions[due]={...retarget(questions[due],q.i),review:true}
+}
+
 export function attempt(game,choice){
  if(game.paused||game.feedback!==null)return null
  const q=game.questions[game.pos]
@@ -90,12 +110,13 @@ export function attempt(game,choice){
  const correct=choice===q.i
  const guided=!!q.guided
  if(!correct){
-   if(!q.review&&!q.guided){
-    // An immediate supported retry, then one fresh revisit after other cards.
-    game.questions.splice(Math.min(game.pos+4,game.questions.length),0,{...q,review:true})
-   }
+   if(!q.review&&!q.guided)scheduleReview(game,q)
    q.guided=true
- } else if(!guided&&!q.review)game.first++
+ } else if(!guided&&(game.id==='frog'||!q.review)){
+   // A frog review occupies one of the original rounds and can earn its
+   // own independent first try. Extra Sound garden reviews cannot.
+   game.first++
+ }
  game.feedback={correct,choice}
  return {correct,guided}
 }

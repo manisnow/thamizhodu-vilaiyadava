@@ -4,7 +4,8 @@
   "scripts": {
     "validate": "node validate.js",
     "test": "npm run validate && tsc --allowJs --checkJs --noEmit --target es2022 --module esnext --skipLibCheck content.js lesson.js garden.js && node --test lesson.test.js",
-    "browser": "node browser-test.mjs"
+    "browser": "node browser-test.mjs",
+    "test:frog": "node frog-jump-verify.js"
   },
   "devDependencies": {
     "playwright-core": "1.66.0",

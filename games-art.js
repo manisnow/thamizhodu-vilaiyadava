@@ -1,9 +1,10 @@
 // Game environments and characters with animations
 // Redesigned for viewport-fitted, immersive gameplay
 import {illustrate} from './art.js'
+import {meadowFriend} from './story-art.js'
 
 export function sceneSvg(content,view='0 0 360 260',style='arcade-scene'){
- return `<svg aria-hidden="true" focusable="false" class="${style}" viewBox="${view}" preserveAspectRatio="xMidYMid slice" stroke-linecap="round" stroke-linejoin="round">${content}</svg>`
+ return `<svg aria-hidden="true" focusable="false" class="${style}" viewBox="${view}" preserveAspectRatio="${style==='arcade-scene'?'none':'xMidYMid meet'}" stroke-linecap="round" stroke-linejoin="round">${content}</svg>`
 }
 
 // Animated water ripples
@@ -18,9 +19,8 @@ const waterRipples=`<defs><style>
 
 // Animated butterfly with wing flutter
 function butterfly() {
- return `<svg aria-hidden="true" class="arcade-butterfly" viewBox="0 0 100 60" style="width:clamp(30px,8vw,60px);height:auto;position:absolute;animation:butterfly 6s ease-in-out infinite;pointer-events:none;">
+ return `<svg aria-hidden="true" class="arcade-butterfly" viewBox="0 0 100 60">
   <defs><style>
-   @keyframes butterfly { 0%,100% { transform: translateX(-10vw) translateY(-5vh) rotate(-5deg); opacity: 0.3; } 20% { opacity: 0.8; } 50% { transform: translateX(50vw) translateY(20vh) rotate(10deg); opacity: 0.9; } 80% { opacity: 0.5; } }
    @keyframes wingFlutter { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(0.6); } }
    .wing { animation: wingFlutter 0.4s ease-in-out infinite; transform-origin: 20px 15px; }
   </style></defs>
@@ -36,9 +36,8 @@ function butterfly() {
 
 // Animated dragonfly
 function dragonfly() {
- return `<svg aria-hidden="true" class="arcade-dragonfly" viewBox="0 0 80 40" style="width:clamp(25px,7vw,45px);height:auto;position:absolute;animation:dragonfly 8s ease-in-out infinite;animation-delay:1s;pointer-events:none;">
+ return `<svg aria-hidden="true" class="arcade-dragonfly" viewBox="0 0 80 40">
   <defs><style>
-   @keyframes dragonfly { 0%,100% { transform: translateX(20vw) translateY(2vh) rotate(0deg); opacity: 0.4; } 50% { transform: translateX(70vw) translateY(-8vh) rotate(15deg); opacity: 0.9; } }
    @keyframes wingShimmer { 0%,100% { opacity: 0.5; } 50% { opacity: 0.9; } }
    .dw { animation: wingShimmer 0.3s ease-in-out infinite; }
   </style></defs>
@@ -54,7 +53,7 @@ function dragonfly() {
 
 // Animated lotus flowers that bloom
 function bloomingLotus() {
- return `<svg aria-hidden="true" class="arcade-lotus-animated" viewBox="0 0 64 50" style="width:clamp(40px,10vw,70px);height:auto;position:absolute;animation:lotus-sway 3s ease-in-out infinite;pointer-events:none;">
+ return `<svg aria-hidden="true" class="arcade-lotus-animated" viewBox="0 0 64 50">
   <defs><style>
    @keyframes lotus-sway { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-3px) rotate(1deg); } }
    @keyframes petal-bloom { 0% { transform: scale(0.6) rotate(0deg); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
@@ -84,8 +83,8 @@ const pondBackground=`<defs><style>
  .wl2 { animation: wave2 5.5s ease-in-out infinite; }
  .wl3 { animation: wave3 6.5s ease-in-out infinite; }
 </style></defs>
-<path d="M0 0H360V90H0Z" fill="#c8eff7"/>
-<circle cx="281" cy="35" r="23" fill="#fff8bc"/>
+<path d="M0 0H360V125H0Z" fill="#c8eff7"/>
+
 <path d="M0 70Q45 50 84 90Q143 40 214 85Q304 60 360 95V260H0Z" fill="#85c99a"/>
 <path d="M0 90Q55 70 97 100Q120 75 160 115Q200 65 240 110Q279 65 360 95V260H0Z" fill="#61af74"/>
 <path class="wl1" d="M0 110 Q90 100 180 110 T360 110 V260 H0 Z" fill="#53c9ca"/>
@@ -105,8 +104,8 @@ export const lily=sceneSvg(`<defs><style>
 </style></defs>
 <g class="arcade-lily">
  <ellipse cx="50" cy="50" rx="48" ry="32" fill="#146469"/>
- <path d="M66 55L93 57C76 89 1 83 2 43S82 1 96 35Z" fill="#72bc4a" stroke="#265c3f" stroke-width="3"/>
- <path d="M58 47L96 53C77 82 3 79 3 40S80 1 96 32Z" fill="#dafa8b" stroke="#265c3f" stroke-width="3"/>
+ <path d="M81 55L93 57C76 89 1 83 2 43S82 1 96 35Z" fill="#72bc4a" stroke="#265c3f" stroke-width="3"/>
+ <path d="M78 47L96 53C77 82 3 79 3 40S80 1 96 32Z" fill="#dafa8b" stroke="#265c3f" stroke-width="3"/>
  <path d="M15 31Q20 19 40 17" fill="none" stroke="#fffbb4" stroke-width="5" stroke-linecap="round"/>
 </g>`,'0 0 100 84','arcade-leaf')
 
@@ -126,72 +125,22 @@ export const lotus = sceneSvg(`<defs><style>
  <ellipse cx="32" cy="38" rx="9" ry="5" fill="#ffc759"/>
 </g>`,'0 0 64 50','arcade-flower')
 
-// New animated frog (Muthu) - full-body character
-export function frog(s) {
- const hat = s.hat || 'none'
- return `<svg aria-hidden="true" class="arcade-frog" viewBox="0 0 120 140" style="display:inline-block;width:clamp(60px,15vw,100px);height:auto;line-height:1;">
-  <defs><style>
-   @keyframes frog-sit { 0%,100% { transform: translateY(0) scaleY(1); } 20% { transform: translateY(1px) scaleY(0.98); } }
-   @keyframes frog-blink { 0%,100% { r: 5; } 50% { r: 2; } }
-   @keyframes frog-breath { 0%,100% { ry: 8; } 50% { ry: 7; } }
-   .frog-body { animation: frog-sit 1.5s ease-in-out infinite; }
-   .frog-eye { animation: frog-blink 3s ease-in-out infinite; }
-   .frog-belly { animation: frog-breath 2s ease-in-out infinite; }
-  </style></defs>
-  <g class="frog-body">
-   <!-- Body -->
-   <ellipse cx="60" cy="70" rx="38" ry="40" fill="#2d8f2d" stroke="#1a5c1a" stroke-width="2"/>
-   <!-- Head -->
-   <circle cx="60" cy="40" r="30" fill="#3ba03b" stroke="#1a5c1a" stroke-width="2"/>
-   <!-- Belly -->
-   <ellipse class="frog-belly" cx="60" cy="75" rx="20" ry="8" fill="#7bc97b" opacity="0.6"/>
-   <!-- Eyes -->
-   <circle cx="45" cy="30" r="8" fill="#f0f0f0" stroke="#1a5c1a" stroke-width="1.5"/>
-   <circle class="frog-eye" cx="45" cy="30" r="5" fill="#000"/>
-   <circle cx="45" cy="27" r="2" fill="#fff"/>
-   <circle cx="75" cy="30" r="8" fill="#f0f0f0" stroke="#1a5c1a" stroke-width="1.5"/>
-   <circle class="frog-eye" cx="75" cy="30" r="5" fill="#000"/>
-   <circle cx="75" cy="27" r="2" fill="#fff"/>
-   <!-- Mouth -->
-   <path d="M60 45 Q60 55 50 60" fill="none" stroke="#1a5c1a" stroke-width="2" stroke-linecap="round"/>
-   <path d="M60 45 Q60 55 70 60" fill="none" stroke="#1a5c1a" stroke-width="2" stroke-linecap="round"/>
-   <!-- Front legs -->
-   <ellipse cx="35" cy="95" rx="12" ry="20" fill="#2d8f2d" stroke="#1a5c1a" stroke-width="1.5"/>
-   <ellipse cx="85" cy="95" rx="12" ry="20" fill="#2d8f2d" stroke="#1a5c1a" stroke-width="1.5"/>
-   <!-- Back legs -->
-   <ellipse cx="20" cy="90" rx="15" ry="18" fill="#2d8f2d" stroke="#1a5c1a" stroke-width="1.5" transform="rotate(-20 20 90)"/>
-   <ellipse cx="100" cy="90" rx="15" ry="18" fill="#2d8f2d" stroke="#1a5c1a" stroke-width="1.5" transform="rotate(20 100 90)"/>
-   <!-- Feet -->
-   <ellipse cx="20" cy="105" rx="10" ry="8" fill="#1a5c1a"/>
-   <ellipse cx="100" cy="105" rx="10" ry="8" fill="#1a5c1a"/>
-   <ellipse cx="30" cy="115" rx="8" ry="6" fill="#1a5c1a"/>
-   <ellipse cx="90" cy="115" rx="8" ry="6" fill="#1a5c1a"/>
-  </g>
-  ${hat !== 'none' ? `<circle cx="60" cy="8" r="18" fill="#f4a460" stroke="#d4791a" stroke-width="2"/><path d="M42 20 L48 10 L52 15" fill="none" stroke="#d4791a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
- </svg>`
-}
-
-// Create the full pond scene with integrated interactive lily pads
-export function frogPond(choices,landed,muthu){
+// The track and the grid share a width. A landing is the center of its
+// grid column in both the two-choice and three-choice rounds.
+export function frogPond(choices,landed,hat){
  const count=choices.length
- // Position calculation for lily pads based on count
- const positions = count === 1 ? [50] : count === 2 ? [33, 67] : count === 3 ? [25, 50, 75] : [20, 40, 60, 80]
- const target=landed<0 ? 50 : positions[landed] || 50
- 
- // Create animated environment elements
- const env = `${butterfly()}${dragonfly()}${bloomingLotus()}`
- 
- return `<div class="arcade-pond" style="--landing:${target}%">
+ const target=landed<0?50:(landed+.5)*100/count
+ return `<div class="arcade-pond" style="--landing:${target}%;--count:${count}">
  ${sceneSvg(pondBackground)}
- ${env}
- <div class="arcade-pads">${choices.map((c, i) => {
-   // Position each lily pad
-   const leftPos = positions[i] || (20 + i * 15)
-   return `<div style="position:absolute;left:${leftPos}%;bottom:clamp(8px,5vh,24px);width:clamp(50px,12vw,100px);">${c}</div>`
- }).join('')}</div>
- <span class="arcade-dock">${muthu}</span>
- ${landed >= 0 ? `<span class="arcade-jumper landed" style="--landing:${target}%"><span>${muthu}</span></span>` : `<span class="arcade-jumper" style="--landing:${target}%"><span>${muthu}</span></span>`}
- <span class="arcade-bank">${bloomingLotus()}</span>
+ <div class="arcade-sun" aria-hidden="true"></div>
+ ${butterfly()}${dragonfly()}${bloomingLotus()}
+ <div class="arcade-track">
+   <span class="arcade-jumper arcade-dock${landed<0?'':' landed'}" aria-hidden="true">
+     <span class="muthu arcade-frog">${meadowFriend()}${hat?`<i>${hat}</i>`:''}</span>
+   </span>
+   <div class="arcade-pads">${choices.join('')}</div>
+ </div>
+ <div class="arcade-bank" aria-hidden="true">${bloomingLotus()}</div>
  </div>`
 }
 
