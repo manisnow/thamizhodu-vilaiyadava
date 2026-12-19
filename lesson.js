@@ -10,7 +10,12 @@ export function fresh() {
     profiles: [{ name: "Player" }],
     itemState: {},
     unlocked: [1],
-    settings: { paused: false, muted: false, latin: false },
+    settings: {
+      paused: false, muted: false, latin: false, music: false,
+      language: "bi", avatar: "frog", ability: 0, onboarded: false,
+      speechVolume: 1, musicVolume: 0.4, reducedMotion: false, minutes: 5,
+    },
+    games: {},
     days: [],
     flowers: [],
     attempt: 0,
@@ -41,13 +46,16 @@ export function migrate(data) {
     ...fresh(),
     ...data,
     version: 2,
-    settings: { ...fresh().settings, ...data.settings, paused: false },
+    settings: { ...fresh().settings, onboarded: data.attempt > 0 || data.flowers.length > 0, ...data.settings, paused: false },
   };
   for (const r of Object.values(s.itemState)) {
     if (!Array.isArray(r.sessions) || !Array.isArray(r.types))
       throw Error("Invalid letter history");
     r.correct ??= r.sessions.length;
     r.misses ??= 0;
+    r.box ??= 0;
+    r.lastSeen ??= 0;
+    r.due ??= 0;
     r.status = status(r);
   }
   for (const a of [s.active, ...s.parked].filter(Boolean)) {
@@ -65,20 +73,20 @@ export function migrate(data) {
       ),
     ];
     if (a.feedback === true) {
-      a.feedback = null;
-      a.pos++;
+      // Resume through the normal completion gate, even if the last
+      // successful card was parked. The answer was already counted.
+      const current = s.active;
+      s.active = a;
+      advance(s);
+      s.active = current;
     }
     if (a.feedback === false) {
       a.tasks[a.pos].guided = true;
       a.feedback = null;
     }
-    if (a.pos >= a.tasks.length) {
-      a.pos = 0;
-      a.wins = [];
-      a.score = 0;
-      for (const t of a.tasks) if (t.placed) t.placed = [];
-    }
   }
+  if (s.active && s.active.pos >= s.active.tasks.length) s.active = null;
+  s.parked = s.parked.filter(a => a.pos < a.tasks.length);
   unlock(s);
   return s;
 }

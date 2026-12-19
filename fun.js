@@ -1,3 +1,4 @@
+import {expression} from "./story-art.js";
 import { butterfly, illustrate } from "./art.js";
 import { items, gardens, firstWord, byLevel } from "./path.js";
 import { play, stop } from "./sound.js";
@@ -6,8 +7,8 @@ import { readPage, scene } from "./reader.js";
 import { priority, record } from "./lesson.js";
 const el = (id) => document.getElementById(id);
 export const hats = ["", "👑", "🎩", "🌺", "🧢"];
-export const frog = (s) =>
-  `<span class="muthu"><i>${hats[Number(s.hat)] ?? ""}</i>${illustrate("frog")}</span>`;
+export const frog = (s,mood="happy") =>
+  `<span class="muthu"><i>${hats[Number(s.hat)] ?? ""}</i>${expression(mood)}</span>`;
 const flowers = ["🌼", "🌸", "🌷", "🌻", "🌺", "🪷"];
 export const bloom = (s, j) =>
   flowers[Number(s.pond[j]?.color)] ?? flowers[gardens[j].level - 1];

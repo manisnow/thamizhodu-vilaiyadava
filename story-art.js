@@ -11,7 +11,7 @@ function arm(d, width = 10, fill = leaf) {
   </g>`;
 }
 
-function head(lookX = 0, lookY = 0) {
+function head(lookX = 0, lookY = 0, mood = "happy") {
   return `<g>
     <path fill="${shade}" d="M-43 -10C-54 -46 -20 -54 -9 -28Q0 -30 9 -28C20 -54 54 -46 43 -10C66 42 -66 42 -43 -10Z"/>
     <g stroke="none">
@@ -36,8 +36,8 @@ function head(lookX = 0, lookY = 0) {
     </g>`,
       )
       .join("")}
-    <path d="M-17 5Q0 11 17 5Q0 32 -17 5Z" fill="#733341" stroke-width="2.7"/>
-    <path d="M-8 13Q0 9 8 13Q0 20 -8 13" fill="#ff887f" stroke="none"/>
+    ${mood==="thinking"||mood==="curious"?'<ellipse cy="13" rx="6" ry="5" fill="#733341"/>':mood==="encouraging"||mood==="listening"?'<path d="M-14 8Q0 20 14 8" stroke-width="3.6"/>':`<path d="M-17 5Q0 11 17 5Q0 32 -17 5Z" fill="#733341" stroke-width="2.7"/>
+    <path d="M-8 13Q0 9 8 13Q0 20 -8 13" fill="#ff887f" stroke="none"/>`}
   </g>`;
 }
 
@@ -269,6 +269,18 @@ const playBall =
   </g>
   <path fill="none" stroke="#effffb" d="M113 122Q145 142 184 129M117 137L132 141"/>`;
 
+export function meadowFriend(){
+ return `<svg viewBox="0 0 200 190" class="friend-body" aria-hidden="true">
+ <g stroke="${ink}" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+ <ellipse fill="#34895a" stroke="none" cx="99" cy="161" rx="93" ry="22"/>
+ <path fill="#8bd951" stroke="#428950" d="M93 154L30 169C-17 150 46 130 117 133C199 136 224 176 96 177Q53 176 40 173Z"/>
+ ${seated(97,74,1.13,`<g class="hello-wave">${arm("M20 32Q47 44 55 12")}<path fill="${leaf}" d="M50 18Q29 2 50 8Q41 -9 55 4Q71 -13 62 9Q82 7 61 20"/></g>`,[-2,0],-5)}
+ </g></svg>`
+}
+export function expression(mood){
+ const [x,y,angle,symbol]=({listening:[-4,0,-8,"♫"],curious:[3,-3,7,"?"],thinking:[-3,-3,-6,"…"],encouraging:[0,1,5,"♥"],helping:[5,2,7,"➜"],celebrating:[0,-2,0,"★"]})[mood]||[0,0,0,""]
+ return `<svg class="illustration" data-art="frog" aria-hidden="true" viewBox="0 0 200 160"><g stroke="${ink}" stroke-width="3.2" fill="none" stroke-linecap="round" transform="translate(94 92) rotate(${angle}) scale(1.63)">${head(x,y,mood)}</g><text x="171" y="58" fill="#8b4300" font-size="36" text-anchor="middle">${symbol}</text></svg>`
+}
 const scenes = {
   plant,
   water,

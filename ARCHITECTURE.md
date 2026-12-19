@@ -1,3 +1,22 @@
+# தமிழோடு விளையாடவா • Running architecture
+
+The deployed application uses a static HTML document, native ES modules, local font, SVG and MP3 assets. GitHub Pages serves the repository root under its project path. Node, TypeScript checkJs and Playwright are development tools. Preserve relative URLs. No runtime account service, analytics vendor or server build.
+
+## Boundaries and decisions
+
+- index.html pins module versions. garden.js owns the screen lifetime, releasing the recorder and speech on navigation. activities.js, word-play.js, reader.js and fun.js render existing games. art.js selects trusted authored drawings.
+- content.js, course.js and reading.js hold authored grapheme boundaries, vocabulary, prompts and stories. path.js assigns stable indices. plans.js and lesson.js schedule and record. Never insert an item before the old words or move a garden. Use stable IDs for additional activities.
+- sound.js plays only one cancellable sequence. MP3 paths and replacements live in audio/manifest.json. No remote speech inference. Temporary microphone data stays in memory.
+- Storage started with tamil-world.uyir.v1, schema 2. Preserve both v1 and v2 readers, keep learner records separate and bound writes. Use small synchronous snapshots for progress, Cache Storage for immutable assets. Prefer IndexedDB if history becomes unbounded or structured assets need querying. Do not persist recordings.
+- Keep new localization, adaptation, game rendering, reports and offline services separate. Treat import data as untrusted. Never insert learner-provided HTML. Store fixed identifiers and local settings. Don't require installation or the service worker for online play.
+- Release by running TEST_PLAN.md, checking the served subpath and obtaining specific approval for this release. The earlier deployment remains live until authorized.
+
+## Historical proposal
+
+The original planning document is preserved below for reference. Its proposed frameworks, external providers and backend do not describe the running software.
+
+<details><summary>Earlier planning material</summary>
+
 # Tamil World Game - Architecture Overview
 
 ## System Architecture Diagram
@@ -366,3 +385,6 @@ This architecture ensures:
 ✅ Offline capability via PWA
 ✅ COPPA compliance with minimal data collection
 ✅ Easy content management via admin CMS
+
+
+</details>

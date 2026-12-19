@@ -205,7 +205,7 @@ export function plan(g, s) {
     const across = group.map((i) => syllable(base(i), g.cols[0]));
     const down = cols.map((c) => syllable(base(group[0]), c));
     add("Patterns", group[0], group, {
-      samples: [...new Set([...down, ...across, ...group])],
+      samples: [...new Set([...down, ...across, ...group, ...group.map((i)=>syllable(base(i),0))])],
     });
     for (const i of group.slice(0, 3)) add("Meet", i);
     const link = (w) =>

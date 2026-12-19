@@ -1,8 +1,28 @@
-import { gardens, items, byLevel, levels, unlock } from "./path.js";
-import { instructions } from "./prompts.js";
-import { words, reading, extraReading } from "./course.js";
-import { fresh, migrate } from "./lesson.js";
+import { items, byLevel, levels, unlock } from "./path.js";
+import { reading, extraReading } from "./course.js";
+import { fresh } from "./lesson.js";
+import { repositoryFor, maxBackupBytes, decodeBackup } from "./progress.js";
+import { setLanguage, ui, t, registerTranslations } from "./i18n.js";
+
+registerTranslations({
+  "Instruction language":"வழிகாட்டும் மொழி",
+  "Save a copy often. Clearing this browser’s data removes local progress.":"அடிக்கடி நகல் எடுத்து வையுங்கள். இந்த உலாவியின் தரவை அழித்தால் இங்கே சேமித்த முன்னேற்றமும் அழியும்.",
+  "Download unreadable save":"படிக்க முடியாத சேமிப்பைப் பதிவிறக்குக",
+  "Save recovered progress":"மீட்ட முன்னேற்றத்தைச் சேமிக்கவும்",
+  "These changes could not be saved. Export a copy before leaving.":"மாற்றங்களைச் சேமிக்க முடியவில்லை. வெளியேறும் முன் நகலைப் பதிவிறக்குங்கள்.",
+  "Please try again":"மீண்டும் முயலுங்கள்",
+  "This backup could not be read.":"இந்த நகலைப் படிக்க முடியவில்லை.",
+});
+
+function download(name, raw, type="application/json") {
+  const a=document.createElement("a");
+  a.download=name;
+  a.href=URL.createObjectURL(new Blob([raw],{type}));
+  a.click();
+  setTimeout(()=> URL.revokeObjectURL(a.href),30000);
+}
 export function parents(s, screen, save, map, glyph) {
+  const repo=repositoryFor(s);
   const q = 13 + Math.floor(Math.random() * 20);
   screen(
     `<section><h1>Parents</h1><form><label>What is ${q} + 18? <input inputmode="numeric" required></label><button>Enter</button><p role="alert"></p></form></section>`,
@@ -11,7 +31,7 @@ export function parents(s, screen, save, map, glyph) {
     e.preventDefault();
     if (+document.querySelector("input").value === q + 18) show();
     else
-      document.querySelector("[role=alert]").textContent = "Please try again";
+      document.querySelector("[role=alert]").textContent = t("Please try again");
   };
   function show() {
     const vocabulary = byLevel(4).flatMap((g) => g.group);
@@ -22,6 +42,11 @@ export function parents(s, screen, save, map, glyph) {
       .sort((a, b) => Number(b[1]) - Number(a[1]))
       .slice(0, 6);
     screen(`<section class="parents"><h1>Parents</h1>
+ <label>${ui("Instruction language")} <select id="language">
+ <option value="bi" lang="ta">தமிழ் + English</option>
+ <option value="ta" lang="ta">தமிழ்</option>
+ <option value="en" lang="en">English</option>
+ </select></label>
  <p>All activities use a synthetic female Tamil voice. Until native recordings arrive, long vowels are stretched to about 2 to 2.5 times the short duration for practice. The audio is stored with the game and balanced for consistent volume.</p>
  <label><input type="checkbox" id="audioOn" ${s.settings.muted ? "" : "checked"}> Sound</label>
  <label><input type="checkbox" id="latin" ${s.settings.latin ? "checked" : ""}> Transliteration</label>
@@ -76,7 +101,16 @@ export function parents(s, screen, save, map, glyph) {
      .join("") || "None yet"
  }
  <p>Older saves use one known success per successful session as a minimum count.</p>
+ <p>${ui("Save a copy often. Clearing this browser’s data removes local progress.")}</p>
+ ${repo.issue()==="corrupt"?`<button id="raw">${ui("Download unreadable save")}</button>
+ <button id="recover">${ui("Save recovered progress")}</button>`:""}
  <button id="export">Export JSON</button><label>Import JSON<input id="import" type="file" accept=".json"></label><button id="reset">Reset progress</button><p role="alert"></p></section>`);
+    const language=/** @type {HTMLSelectElement} */ (document.getElementById("language"));
+    language.value=s.settings.language;
+    language.onchange=()=>{
+      s.settings.language=language.value;
+      setLanguage(s.settings.language);save(); show();
+    }
     document.querySelectorAll(".parents input[type=checkbox]").forEach(
       (/** @type {HTMLInputElement} */ b) =>
         (b.onchange = () => {
@@ -95,103 +129,33 @@ export function parents(s, screen, save, map, glyph) {
             : "🔊";
         }),
     );
-    document.getElementById("export").onclick = () => {
-      const a = document.createElement("a");
-      a.download = "letter-garden.json";
-      a.href =
-        "data:application/json;charset=utf-8," +
-        encodeURIComponent(JSON.stringify(s));
-      a.click();
-    };
+    const error = document.querySelector(".parents [role=alert]");
+    const warn=()=>error.textContent=t("These changes could not be saved. Export a copy before leaving.");
+    if(repo.issue())warn();
+    document.getElementById("export").onclick = ()=>download("letter-garden.json",JSON.stringify(s));
     function replace(data) {
-      if (confirm("Replace all saved progress on this device?")) {
-        for (const k of Object.keys(fresh())) s[k] = data[k];
-        unlock(s);
-        save();
-        map();
-      }
+      if(!confirm(t("Replace all saved progress on this device?")))return;
+      if(!repo.replace(data)){warn();return}
+      setLanguage(s.settings.language);
+      save();
+      map();
+    }
+    if(repo.issue()==="corrupt"){
+      document.getElementById("raw").onclick=()=>download("original-save.json",repo.original());
+      document.getElementById("recover").onclick=()=>replace(decodeBackup(JSON.stringify(s)));
     }
     document.getElementById("reset").onclick = () => replace(fresh());
-    const file = /** @type {HTMLInputElement} */ (
-      document.getElementById("import")
-    );
+    const file = /** @type {HTMLInputElement} */ (document.getElementById("import"));
     file.onchange = async () => {
+      const input=file.files[0];
+      if(!input)return;
+      file.value="";
       try {
-        const data = migrate(JSON.parse(await file.files[0].text()));
-        if (
-          !Number.isInteger(data.hat) ||
-          data.hat < 0 ||
-          data.hat > 4 ||
-          !Object.values(data.pond).every(
-            (/** @type {any} */ p) =>
-              Number.isInteger(p.position) &&
-              p.position >= 0 &&
-              p.position <= gardens.length + 1,
-          ) ||
-          !data.flowers.every((i) => Number.isInteger(i) && gardens[i]) ||
-          !data.overrides.every((l) => [2, 3, 4, 5, 6].includes(l)) ||
-          !Object.values(data.itemState).every((r) =>
-            Number.isInteger(r.correct),
-          ) ||
-          !Object.entries(data.confusions).every(
-            ([k, v]) =>
-              /^\d+,\d+$/.test(k) &&
-              k.split(",").every((i) => items[+i]) &&
-              Number.isInteger(v),
-          )
-        )
-          throw Error();
-        if (!Array.isArray(data.parked) || !Number.isInteger(data.bestCheck))
-          throw Error();
-        const valid = (i) => Number.isInteger(i) && !!items[i];
-        if (
-          !data.days.every((d) => typeof d === "string") ||
-          !Array.isArray(data.profiles) ||
-          !Array.isArray(data.overrides) ||
-          !data.flowers.every((i) => gardens[i])
-        )
-          throw Error();
-        for (const a of [data.active, ...data.parked].filter(Boolean)) {
-          if (
-            !Number.isInteger(a.index) ||
-            !gardens[a.index] ||
-            !Number.isInteger(a.pos) ||
-            a.pos < 0 ||
-            a.pos > a.tasks.length ||
-            !Array.isArray(a.missed) ||
-            !Number.isInteger(a.id) ||
-            ![true, false, null].includes(a.feedback) ||
-            (a.feedback === false && !valid(a.pick))
-          )
-            throw Error();
-          for (const t of a.tasks) {
-            if (
-              !valid(t.i) ||
-              !Object.hasOwn(instructions, t.mode) ||
-              !t.options.every(valid) ||
-              !(t.samples ?? []).every(valid)
-            )
-              throw Error();
-            if (
-              ["Read", "Inside"].includes(t.mode) &&
-              !words.some((w) => w.audio === t.word)
-            )
-              throw Error();
-            if (t.mode === "Word" && !items[t.i].example) throw Error();
-            if (
-              t.mode === "Spell" &&
-              (!t.tiles.every(valid) ||
-                !t.placed.every(
-                  (k) => Number.isInteger(k) && valid(t.tiles[k]),
-                ))
-            )
-              throw Error();
-          }
-        }
-        replace(data);
+        if(input.size>maxBackupBytes)throw Error();
+        const data=decodeBackup(await input.text());
+        if(file.isConnected)replace(data);
       } catch {
-        document.querySelector("[role=alert]").textContent =
-          "This backup could not be read.";
+        error.textContent=t("This backup could not be read.");
       }
     };
   }

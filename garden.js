@@ -30,31 +30,29 @@ import {
   blocker,
   nextGarden,
 } from "./path.js";
-import { migrate } from "./lesson.js";
+import {openProgress} from "./progress.js"
+import {installLocalization,setLanguage,t,ui} from "./i18n.js"
+import {setup,specialLetter} from "./welcome.js"
+import {home,action} from "./home.js"
 import { cheers } from "./content.js";
-import { fresh, begin, record, advance, key } from "./lesson.js";
+import { begin, record, advance } from "./lesson.js";
 
 const root = document.querySelector("#game");
 installIllustrations(root);
-const s = load();
+const store=openProgress()
+const s=store.state
+const issue=store.issue()
+installLocalization(root,s.settings.language??"bi");
 const music = effects(s);
 unlock(s);
-save();
-function load() {
-  try {
-    const data = JSON.parse(localStorage.getItem(key));
-    return migrate(data);
-  } catch {}
-  return fresh();
-}
-function save() {
-  mute(s.settings.muted);
-  music();
-  try {
-    localStorage.setItem(key, JSON.stringify(s));
-  } catch {
-    console.warn("Progress storage unavailable");
-  }
+// Don't save on initial load if there's a recovery issue
+// Let the user see the recovery UI first and decide what to do
+if(!issue)save();
+function save(){
+ mute(s.settings.muted)
+ document.documentElement.classList.toggle("reduce",!!s.settings.reducedMotion)
+ music()
+ return store.save()
 }
 function start(index = nextGarden(s), confirmed = false) {
   stop();
@@ -85,7 +83,7 @@ function start(index = nextGarden(s), confirmed = false) {
   if (s.active.feedback !== null) advance(s);
   save();
   preload(
-    s.active.tasks.flatMap((t) => [
+    s.active.tasks.slice(s.active.pos,s.active.pos+3).flatMap((t) => [
       ...t.options.map((i) => vowels[i].audio),
       vowels[t.i].example?.audio,
       t.word,
@@ -100,7 +98,7 @@ function screen(text) {
   stop();
   leaveCard();
   root.innerHTML =
-    '<header><button class="brand" id="home">🌱 Tamil World</button><button id="sound"></button><button id="side"></button></header>' +
+    '<header><button class="brand" lang="ta" id="home" data-no-i18n>தமிழோடு விளையாடவா</button><button id="sound"></button><button id="side"></button></header>' +
     text;
   document.getElementById("home").onclick = map;
   const sound = document.getElementById("sound");
@@ -116,6 +114,7 @@ function screen(text) {
     s.settings.muted = !s.settings.muted;
     save();
     label();
+    document.dispatchEvent(new CustomEvent("gardenmute"))
     if (s.active && root.querySelector(".lesson")) draw();
   };
   const side = document.getElementById("side");
@@ -189,30 +188,10 @@ function map() {
   stop();
   preload();
   s.settings.paused = false;
-  const now = new Date(),
-    week = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate() - ((now.getDay() + 6) % 7),
-    );
-  const days = s.days.filter((d) => new Date(d) >= week).length;
-  const current = gardens[nextGarden(s)];
-  screen(`<section class="hero"><div><small>LEVEL ${current.level} · ${current.title}</small><h1>Letter Garden</h1><p>${days} ${days === 1 ? "day" : "days"} this week · 🌼 ${s.flowers.length}</p></div><button class="frog" data-sound="instructions/hello" aria-label="Meet Muthu">${frog(s)}</button><small lang="ta">நான் முத்து! என் குளத்தில் மீண்டும் பூக்கள் மலர உதவுவாயா?</small>
- <button class="primary" id="continue">Continue →</button></section>
- <button id="daily">🌞 Daily review</button><button id="pond">🪷 My garden ${s.flowers
-   .slice(-3)
-   .map((j) => bloom(s, j))
-   .join(
-     "",
-   )}</button><button id="rush">🦋 Butterfly rush</button><button id="shelf">📚 Story shelf</button><button id="listen">♫ Listen only</button><button id="parents">⚙ Parents</button><h2>Your path</h2>
- <div class="path">${levels
-   .map((name, j) => {
-     const open = s.unlocked.includes(j + 1),
-       list = byLevel(j + 1);
-     return `<button class="level ${open ? "active" : "soon"}" data-level="${j + 1}"><span>${open ? "" : "🔒"}${["🌱", "🌿", "🌷", "🍎", "🦋", "📖"][j]}</span><b>${j + 1}. ${name}<small>${list.filter((x) => s.flowers.includes(x.index)).length} of ${list.length} gardens complete</small><small class="lock-note" role="status">${open ? "" : j === 3 ? "Finish 4 combining gardens" : "Finish Level " + j}</small></b></button>`;
-   })
-   .join("")}</div>`);
+  setLanguage(s.settings.language??"bi")
+  screen(home(s,gardens[nextGarden(s)],store.issue()))
   extras(s, screen, save, map, glyph);
+  document.getElementById("setup").onclick=()=>setup({s,screen,map,save,beginner:()=>start(),practice:practiceLevel})
   document.getElementById("side").textContent = "Explore";
   document.getElementById("side").onclick = explore;
   document.getElementById("continue").onclick = () => start();
@@ -236,6 +215,13 @@ function map() {
         listGardens(l);
       }),
   );
+}
+function practiceLevel(level){
+ const i=level===1?246:267
+ const v=vowels[i]
+ screen(`<section class="placement"><h1>${ui("Try this next")}</h1><button data-sound="${v.audio}">${illustrate(v.example.picture)}</button><div lang="ta" class="ask">${v.glyph}</div><button id="practice-next" class="primary">${ui("Next")} →</button></section>`)
+ document.getElementById("practice-next").onclick=()=>s.unlocked.includes(level+3)?listGardens(level+3):explore()
+ play(v.audio)
 }
 function listGardens(l) {
   screen(
@@ -280,7 +266,7 @@ function explore() {
     '<section><h1>Explore</h1><div class="jump"><button data-jump="uyir">Uyir</button><button data-jump="mei">Mei</button><button data-jump="joined">Uyirmei</button><button data-jump="vocabulary">Words</button></div><h2 id="uyir">Uyir</h2>' +
       grid(0, 12) +
       '<h2 id="mei">Mei</h2>' +
-      grid(12, 18) +
+      grid(12, 18) + `<button id="aytham" class="aytham-entry"><strong lang="ta">ஃ</strong> ${ui("Aytham")}</button>` +
       '<h2 id="joined">Uyirmei</h2>' +
       Array.from(
         { length: 18 },
@@ -306,6 +292,7 @@ function explore() {
         .join("") +
       "</section>",
   );
+  document.getElementById("aytham").onclick=()=>specialLetter(screen)
   root
     .querySelectorAll("[data-jump]")
     .forEach(
@@ -335,7 +322,7 @@ function draw() {
     unlock(s);
     const following = gardens[a.index + 1];
     const more = following && s.unlocked.includes(following.level);
-    screen(`<section><progress value="1" max="1" aria-label="Garden complete"></progress><div class="dance">${frog(s)} ${passed ? bloom(s, a.index) : ""}${Array.from({ length: 12 }, (_, n) => `<i style="left:${8 * n}%">🌸</i>`).join("")}</div><h1>${passed ? gardens[a.index].title + " complete!" : "நன்றாகப் பழகினாய்!"}${check ? "<small>" + Number(a.score ?? 0) + " / 20 · Goal 18</small>" : ""}</h1>
+    screen(`<section><progress value="1" max="1" aria-label="Garden complete"></progress><div class="dance">${frog(s,"celebrating")} ${passed ? bloom(s, a.index) : ""}${Array.from({ length: 12 }, (_, n) => `<i style="left:${8 * n}%">🌸</i>`).join("")}</div><h1>${passed ? gardens[a.index].title + " complete!" : "நன்றாகப் பழகினாய்!"}${check ? "<small>" + Number(a.score ?? 0) + " / 20 · Goal 18</small>" : ""}</h1>
  <h2>You practiced</h2>${group.map((i) => (i >= firstWord ? picture(vowels[i].example) : glyph(i) + picture(vowels[i].example, vowels[i].glyph))).join("")}
  <p>⭐ Sticker stop ${passed ? ["🦋", "🐌", "🐝", "🐞", "🐣", "🐢"][gardens[a.index].level - 1] : ""}</p><button id="done">Done</button>${check && !passed ? '<button id="retry">Try a new set</button>' : ""}${more ? '<button class="primary" id="another">Next garden →</button>' : ""}</section>`);
     s.active = null;
@@ -418,7 +405,7 @@ function draw() {
         : null;
   const panel = (title, html) => {
     screen(
-      `<section class="lesson"><small>${mode === "Page" ? "Story" : mode === "Line" ? "Meet" : mode === "Arrange" || mode === "Swap" ? "Build" : stage}</small><div class="progress-track"><progress aria-label="Garden progress" value="${a.pos}" max="${a.tasks.length}"></progress></div><div class="coach${a.feedback && mode === "Feed" ? " meal" : ""}"><button id="prompt" aria-label="Muthu · Replay instructions" data-sound="${promptId(a.feedback === null ? prompt : a.feedback ? "Happy" : "Together")}">${frog(s)}</button><h1${a.feedback !== null ? ' lang="ta"' : ""}>${title}</h1>${a.pos === Math.floor(a.tasks.length / 2) ? '<span class="visitor">' + illustrate(["cat", "goat", "fish"][a.index % 3]) + "</span>" : ""}</div>${html}</section>`,
+      `<section class="lesson"><small>${mode === "Page" ? "Story" : mode === "Line" ? "Meet" : mode === "Arrange" || mode === "Swap" ? "Build" : stage}</small><div class="progress-track"><progress aria-label="Garden progress" value="${a.pos}" max="${a.tasks.length}"></progress></div><div class="coach${a.feedback && mode === "Feed" ? " meal" : ""}"><button id="prompt" aria-label="Muthu · Replay instructions" data-sound="${promptId(a.feedback === null ? prompt : a.feedback ? "Happy" : "Together")}">${frog(s,a.feedback===true?"celebrating":a.feedback===false?"encouraging":t.guided?"helping":meet?"listening":mode==="Puzzle"?"thinking":"curious")}</button><h1${a.feedback !== null ? ' lang="ta"' : ""}>${title}</h1>${a.pos === Math.floor(a.tasks.length / 2) ? '<span class="visitor">' + illustrate(["cat", "goat", "fish"][a.index % 3]) + "</span>" : ""}</div>${html}</section>`,
     );
   };
   const next = (title) =>
@@ -583,4 +570,27 @@ function draw() {
       };
     });
 }
-map();
+// Show recovery UI if needed before showing the main map
+if(issue){
+  const confirmRecover=()=>{
+    save()
+    map()
+  }
+  const confirmStartFresh=()=>{
+    store.replace(s)
+    save()
+    map()
+  }
+  screen(`<section><h1>${issue==="corrupt"?"Corrupted save":"Save unavailable"}</h1>
+<p>${issue==="corrupt"?"We recovered your last safe checkpoint. You can continue from there or start fresh.":issue==="changed"?"Another device modified your progress. You can recover the last version or start fresh.":"This browser cannot save your progress. Keep this page open and export a copy in Parents."}</p>
+${issue!=="unavailable"?`<button class="primary" id="recover">Recover last checkpoint</button><button id="fresh">Start fresh</button>`:``}
+</section>`)
+if(issue!=="unavailable"){
+  document.getElementById("recover").onclick=confirmRecover
+  document.getElementById("fresh").onclick=confirmStartFresh
+}else{
+  map()
+}
+}else{
+  map()
+}

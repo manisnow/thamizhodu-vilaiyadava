@@ -1,0 +1,52 @@
+/* Let Tamil vowel signs and pulli marks use their full line height. */
+.l10n {
+  pointer-events: none;
+  letter-spacing: normal;
+  word-break: normal;
+  white-space: normal;
+  text-transform: none;
+  text-indent: 0;
+  max-width: 100%;
+  min-width: 0;
+}
+.l10n[lang="ta"] {
+  font-family: "Noto Sans Tamil", "Trebuchet MS", Arial, sans-serif;
+  font-synthesis: none;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.l10n .l10n-en {
+  display: block;
+  font: 600 max(.8rem, .82em)/1.36 "Trebuchet MS", Arial, sans-serif;
+  color: inherit;
+  letter-spacing: normal;
+  margin-top: 2px;
+}
+:is(h1, h2, h3) .l10n-en {
+  font-size: max(.85rem,.65em);
+}
+:is(label, summary) .l10n {
+  display: inline-block;
+  vertical-align: middle;
+}
+[data-language="bi"] .mark .state {
+  white-space: normal;
+  padding-inline: 2px;
+  line-height: 1.45;
+}
+.mark .state .l10n {
+  display: block;
+  max-width:100%;
+  font-size: .73rem;
+}
+.mark .state .l10n-en { font-size: .71rem }
+:is(header,.coach,.level) :is(h1,b) { min-width: 0 }
+@media (max-width: 425px) {
+  header button:has(.l10n) { padding-inline: 3px; }
+  .lesson .coach h1:has(.l10n) { font-size: .98rem }
+  .level:has(.l10n) { padding-inline: 10px; gap: 10px; }
+  .level b:has(.l10n) { font-size: 1rem }
+  .lesson button:has(.l10n) { padding-inline: 9px; }
+  .lesson .primary:has(.l10n) { margin-top: 10px; }
+  .lesson .l10n-en { font-size: .78rem; }
+}

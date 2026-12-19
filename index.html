@@ -1,33 +1,39 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="ta">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Letter Garden · Tamil World</title>
-    <link rel="stylesheet" href="./garden.css?v=10" />
+    <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover" />
+    <title>தமிழோடு விளையாடவா · Tamil World</title>
+    <meta name="theme-color" content="#106655">
+    <link rel="stylesheet" href="./garden.css?v=11" />
+    <link rel="stylesheet" href="./i18n.css?v=11" />
     <script type="importmap">
       {
         "imports": {
-          "./art.js": "./art.js?v=10",
-          "./family-art.js": "./family-art.js?v=10",
-          "./first-art.js": "./first-art.js?v=10",
-          "./story-art.js": "./story-art.js?v=10",
-          "./animal-art.js": "./animal-art.js?v=10",
-          "./word-art.js": "./word-art.js?v=10",
-          "./activities.js": "./activities.js?v=10",
-          "./content.js": "./content.js?v=10",
-          "./course.js": "./course.js?v=10",
-          "./fun.js": "./fun.js?v=10",
-          "./garden.js": "./garden.js?v=10",
-          "./lesson.js": "./lesson.js?v=10",
-          "./parents.js": "./parents.js?v=10",
-          "./path.js": "./path.js?v=10",
-          "./plans.js": "./plans.js?v=10",
-          "./prompts.js": "./prompts.js?v=10",
-          "./reader.js": "./reader.js?v=10",
-          "./reading.js": "./reading.js?v=10",
-          "./sound.js": "./sound.js?v=10",
-          "./word-play.js": "./word-play.js?v=10"
+          "./progress.js": "./progress.js?v=11",
+          "./home.js": "./home.js?v=11",
+          "./i18n.js": "./i18n.js?v=11",
+          "./welcome.js": "./welcome.js?v=11",
+          "./art.js": "./art.js?v=11",
+          "./family-art.js": "./family-art.js?v=11",
+          "./first-art.js": "./first-art.js?v=11",
+          "./story-art.js": "./story-art.js?v=11",
+          "./animal-art.js": "./animal-art.js?v=11",
+          "./word-art.js": "./word-art.js?v=11",
+          "./activities.js": "./activities.js?v=11",
+          "./content.js": "./content.js?v=11",
+          "./course.js": "./course.js?v=11",
+          "./fun.js": "./fun.js?v=11",
+          "./garden.js": "./garden.js?v=11",
+          "./lesson.js": "./lesson.js?v=11",
+          "./parents.js": "./parents.js?v=11",
+          "./path.js": "./path.js?v=11",
+          "./plans.js": "./plans.js?v=11",
+          "./prompts.js": "./prompts.js?v=11",
+          "./reader.js": "./reader.js?v=11",
+          "./reading.js": "./reading.js?v=11",
+          "./sound.js": "./sound.js?v=11",
+          "./word-play.js": "./word-play.js?v=11"
         }
       }
     </script>
@@ -35,22 +41,22 @@
   <body>
     <main id="game">
       <section id="loading" role="status">
-        <h1>🐸 Letter Garden</h1>
-        <p>Loading your garden…</p>
+        <h1>தமிழோடு விளையாடவா</h1>
+        <p>தோட்டம் திறக்கிறது…</p>
         <button
           class="primary"
-          onclick="location.replace('?v=10&amp;retry=' + Date.now())"
+          onclick="location.replace('?v=11&amp;retry=' + Date.now())"
         >
-          Try again
+          மீண்டும் முயல்வோம்
         </button>
       </section>
     </main>
     <script type="module">
       const loading = document.getElementById("loading");
-      import("./garden.js?v=10").catch((error) => {
+      import("./garden.js?v=11").catch((error) => {
         console.error(error);
         loading.querySelector("p").textContent =
-          "The garden couldn’t load. Check your connection and try again.";
+          "தோட்டம் திறக்கவில்லை. இணைய இணைப்பைப் பார்த்து மீண்டும் முயல்வோம்.";
         document.getElementById("game").replaceChildren(loading);
       });
     </script>
