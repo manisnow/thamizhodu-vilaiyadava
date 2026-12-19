@@ -82,9 +82,16 @@ document.addEventListener('gardenaudioerror',()=>{
 
 export function openGames({s,screen,save,map},optionalId){
  let game
- const page=(body)=>screen(`<section data-no-i18n class="game-page">${body}</section>`)
+ // Use fixed viewport for games
+ const page=(body)=>{
+   const wrapper=document.createElement('div')
+   wrapper.className='game-page'
+   wrapper.setAttribute('data-no-i18n','')
+   wrapper.innerHTML=body
+   screen(`<div class="game-page-wrapper">${body}</div>`)
+ }
  function hub(){
-   page(`<h1>${ui('Playground')}</h1><div class="arcade-hub">${Object.entries(gameTitles).map(([id,title])=>`<button data-open-game="${id}">${gameIcon(id)}${ui(title)}</button>`).join('')}</div>`)
+   page(`<h1>${ui('Playground')}</h1><div class="arcade-hub">${Object.entries(gameTitles).map(([id,title])=>`<button data-open-game="${id}">${gameIcon(id)}<span>${ui(title)}</span></button>`).join('')}</div>`)
    document.querySelectorAll('[data-open-game]').forEach((/** @type {HTMLButtonElement} */ b)=>b.onclick=()=>setup(b.dataset.openGame))
  }
  function setup(id){
@@ -123,7 +130,7 @@ export function openGames({s,screen,save,map},optionalId){
      <div class="arcade-meter"><progress aria-label="${t('Practice progress')}" value="${game.pos+Number(!!won)}" max="${total}"></progress><span>${game.pos+1}/${total}</span></div>`
    const toggle=()=>{game.paused=!game.paused;round()}
    if(game.paused){
-     page(opening+`<div class="arcade-cover">${frog(s)}</div>${textButton('g-resume','Resume','primary')}${textButton('g-hub','Back to games')}`)
+     page(opening+`<div class="arcade-cover" style="flex:1;display:flex;align-items:center;justify-content:center;">${frog(s)}</div><div style="padding:10px;text-align:center;flex-shrink:0;">${textButton('g-resume','Resume','primary')}${textButton('g-hub','Back to games')}</div>`)
      el('g-hub').onclick=hub
      el('g-resume').onclick=toggle
    }else{
