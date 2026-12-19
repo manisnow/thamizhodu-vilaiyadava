@@ -1,5 +1,6 @@
+import { butterfly, illustrate, installIllustrations } from "./art.js";
 import { extras, frog, celebrate, bloom, games, tone, effects } from "./fun.js";
-import { reader, correction, mic } from "./reader.js";
+import { reader, correction, mic, questionChoice } from "./reader.js";
 import { instructions } from "./prompts.js";
 import { firstLine } from "./path.js";
 import { focusFor } from "./plans.js";
@@ -34,6 +35,7 @@ import { cheers } from "./content.js";
 import { fresh, begin, record, advance, key } from "./lesson.js";
 
 const root = document.querySelector("#game");
+installIllustrations(root);
 const s = load();
 const music = effects(s);
 unlock(s);
@@ -69,7 +71,7 @@ function start(index = nextGarden(s), confirmed = false) {
         s.active.tasks[0]?.placed?.length)
     ) {
       screen(
-        `<section><span class="art">🐸🌱</span><h1>Start here?</h1><h2>${gardens[index].title}</h2><p>We’ll save your place in ${gardens[s.active.index].title}.</p><button class="primary" id="switch">Start here →</button><button id="stay">Keep playing</button></section>`,
+        `<section><span class="art">${frog(s)}🌱</span><h1>Start here?</h1><h2>${gardens[index].title}</h2><p>We’ll save your place in ${gardens[s.active.index].title}.</p><button class="primary" id="switch">Start here →</button><button id="stay">Keep playing</button></section>`,
       );
       play(promptId("Start"));
       document.getElementById("switch").onclick = () => start(index, true);
@@ -148,7 +150,7 @@ function glyph(i, style = "tile") {
     v.audio +
     '">' +
     (i >= firstWord && style.includes("mark")
-      ? '<span class="wordPic">' + v.example.picture + "</span>"
+      ? '<span class="wordPic">' + illustrate(v.example.picture) + "</span>"
       : "") +
     '<span class="shape">' +
     v.glyph +
@@ -334,7 +336,7 @@ function draw() {
     const following = gardens[a.index + 1];
     const more = following && s.unlocked.includes(following.level);
     screen(`<section><progress value="1" max="1" aria-label="Garden complete"></progress><div class="dance">${frog(s)} ${passed ? bloom(s, a.index) : ""}${Array.from({ length: 12 }, (_, n) => `<i style="left:${8 * n}%">🌸</i>`).join("")}</div><h1>${passed ? gardens[a.index].title + " complete!" : "நன்றாகப் பழகினாய்!"}${check ? "<small>" + Number(a.score ?? 0) + " / 20 · Goal 18</small>" : ""}</h1>
- <h2>You practiced</h2>${group.map((i) => glyph(i) + (i < firstWord ? picture(vowels[i].example, vowels[i].glyph) : "")).join("")}
+ <h2>You practiced</h2>${group.map((i) => (i >= firstWord ? picture(vowels[i].example) : glyph(i) + picture(vowels[i].example, vowels[i].glyph))).join("")}
  <p>⭐ Sticker stop ${passed ? ["🦋", "🐌", "🐝", "🐞", "🐣", "🐢"][gardens[a.index].level - 1] : ""}</p><button id="done">Done</button>${check && !passed ? '<button id="retry">Try a new set</button>' : ""}${more ? '<button class="primary" id="another">Next garden →</button>' : ""}</section>`);
     s.active = null;
     save();
@@ -404,13 +406,19 @@ function draw() {
       ? (t.expected ??
         vowels.findIndex((x) => x.glyph === word.tiles[t.placed.length]))
       : i;
+  const question = mode === "Fish" || mode === "Water";
   const fix =
-    a.feedback === false && ["Arrange", "Swap"].includes(mode)
-      ? correction(t)
-      : null;
+    question && a.feedback === false
+      ? {
+          html: questionChoice(t, i).html,
+          audio: [questionChoice(t, i).audio],
+        }
+      : a.feedback === false && ["Arrange", "Swap"].includes(mode)
+        ? correction(t)
+        : null;
   const panel = (title, html) => {
     screen(
-      `<section class="lesson"><small>${mode === "Page" ? "Story" : mode === "Line" ? "Meet" : mode === "Arrange" || mode === "Swap" ? "Build" : stage}</small><div class="progress-track"><progress aria-label="Garden progress" value="${a.pos}" max="${a.tasks.length}"></progress></div><div class="coach${a.feedback && mode === "Feed" ? " meal" : ""}"><button id="prompt" aria-label="Muthu · Replay instructions" data-sound="${promptId(a.feedback === null ? prompt : a.feedback ? "Happy" : "Together")}">${frog(s)}</button><h1${a.feedback !== null ? ' lang="ta"' : ""}>${title}</h1>${a.pos === Math.floor(a.tasks.length / 2) ? '<span class="visitor">' + ["🐈", "🐐", "🐟"][a.index % 3] + "</span>" : ""}</div>${html}</section>`,
+      `<section class="lesson"><small>${mode === "Page" ? "Story" : mode === "Line" ? "Meet" : mode === "Arrange" || mode === "Swap" ? "Build" : stage}</small><div class="progress-track"><progress aria-label="Garden progress" value="${a.pos}" max="${a.tasks.length}"></progress></div><div class="coach${a.feedback && mode === "Feed" ? " meal" : ""}"><button id="prompt" aria-label="Muthu · Replay instructions" data-sound="${promptId(a.feedback === null ? prompt : a.feedback ? "Happy" : "Together")}">${frog(s)}</button><h1${a.feedback !== null ? ' lang="ta"' : ""}>${title}</h1>${a.pos === Math.floor(a.tasks.length / 2) ? '<span class="visitor">' + illustrate(["cat", "goat", "fish"][a.index % 3]) + "</span>" : ""}</div>${html}</section>`,
     );
   };
   const next = (title) =>
@@ -425,12 +433,12 @@ function draw() {
     panel(
       a.feedback
         ? mode === "Feed"
-          ? "🐸 😋 என்ன சுவை!"
+          ? "என்ன சுவை!"
           : i >= firstWord
             ? "நன்று!"
             : "கண்டுபிடித்துவிட்டாயே!"
         : "சேர்ந்து முயல்வோம்",
-      `<div role="status" class="${a.feedback ? "" : "wobble"}">${glyph(expected, "big " + animation(expected))}${i >= firstWord || a.feedback ? picture(v.example, vowels[expected].glyph) : ""}${mode === "Sort" ? badge(i) : mode === "Pond" ? (vowels[i]["kind"] === "kuril" ? "💧 குறில் •" : "🌊 நெடில் ••") : ""}
+      `<div role="status" class="${a.feedback ? "" : "wobble"}">${expected >= firstWord ? picture(v.example) : glyph(expected, "big " + animation(expected)) + (i >= firstWord || a.feedback ? picture(v.example, vowels[expected].glyph) : "")}${mode === "Sort" ? badge(i) : mode === "Pond" ? (vowels[i]["kind"] === "kuril" ? "💧 குறில் •" : "🌊 நெடில் ••") : ""}
  ${a.feedback ? `<button lang="ta" data-sound="${cheer.audio}">${cheer.text}</button>` : fix ? fix.html : mode === "Sort" ? "<p lang='ta'>இந்த இனத்தின் பெயரைக் கேள்</p>" : "<p lang='ta'>இதைக் கேள்</p><div lang='ta'>ஒப்பிட்டுப் பார் " + glyph(a.pick) + "</div>" + contrast(i, a.pick, glyph)}</div>${next(!a.feedback ? "மீண்டும் முயல்வோம்" : a.pos + 1 === a.tasks.length ? "Finish" : "Next")}`,
     );
     document.getElementById("next").onclick = onward;
@@ -547,7 +555,7 @@ function draw() {
   panel(
     visible ? "See & catch" : "Listen & catch",
     `${mode === "Decode" && s.settings.muted && !t.guided ? glyph(12 + Math.floor((i - 30) / 12)) + " + " + glyph((i - 30) % 12) : visible ? glyph(i, "big") : ""}<button data-sound="${v.audio}">♫ Listen</button><div class="pause-control"><button id="pause"></button></div>
- <div class="choices">${(t.guided ? t.options.filter((j) => j === i || j === t.options.find((x) => x !== i)) : t.options).map((j) => `<button lang="ta" aria-label="Catch ${vowels[j].glyph}" data-choice="${j}"><span aria-hidden="true">🦋</span><span class="shape ${j < 12 ? "vowel-" + j : ""}">${vowels[j].glyph}</span></button>`).join("")}</div>`,
+ <div class="choices">${(t.guided ? t.options.filter((j) => j === i || j === t.options.find((x) => x !== i)) : t.options).map((j) => `<button lang="ta" aria-label="Catch ${vowels[j].glyph}" data-choice="${j}">${butterfly}<span class="shape ${j < 12 ? "vowel-" + j : ""}">${vowels[j].glyph}</span></button>`).join("")}</div>`,
   );
   const pause = document.getElementById("pause");
   function flight() {

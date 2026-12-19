@@ -236,28 +236,21 @@ progress {
       transform: rotate(-2deg);
     }
   }
-  .choices button {
-    animation: flight 4s ease-in-out infinite alternate;
+  .butterfly .wings {
+    transform-origin: 30px 24px;
+    animation: flutter 0.67s ease-in-out 5;
   }
-  .choices button:nth-child(2) {
-    animation-delay: -3s;
-  }
-  .choices button:nth-child(3) {
-    animation-delay: -1.5s;
-  }
-  @keyframes flight {
-    from {
-      transform: translateY(-12px);
-    }
-    to {
-      transform: translateY(12px);
+  @keyframes flutter {
+    50% {
+      transform: scaleX(0.55);
     }
   }
-  .paused .choices button,
-  .choices button:focus-visible,
-  .choices button:hover {
-    animation-play-state: paused;
-  }
+}
+.butterfly {
+  display: block;
+  width: 42px;
+  margin: 0 auto;
+  pointer-events: none;
 }
 @media (max-width: 370px) {
   .brand {
@@ -806,20 +799,215 @@ details[open] > summary:before {
   }
 }
 
-.catPose {
-  width: min(42vw, 170px);
+/* The same illustrations serve both the storybook and its answer cards.
+   Keep every target still, with motion confined to the picture itself. */
+.illustration {
+  display: block;
+  width: min(170px, 52vw);
+  max-width: 100%;
   height: auto;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: 14px;
+  margin: auto;
+  pointer-events: none;
+}
+.muthu {
+  width: 60px;
   vertical-align: middle;
 }
-button[data-match]:has(.catPose) {
+.muthu i {
+  z-index: 1;
+  left: 50%;
+  top: -0.7em;
+  font-size: 0.68em;
+  transform: translateX(-50%);
+}
+.frog .muthu,
+.dance .muthu,
+.meadow .muthu {
+  width: 84px;
+  font-size: 56px;
+}
+#prompt {
+  padding: 0;
+  flex-shrink: 0;
+}
+.visitor .illustration,
+[data-hat] .illustration,
+.pondAnimal .illustration {
+  width: 58px;
+}
+.pondAnimal {
   padding: 4px;
-  margin: 3px;
 }
-[data-match] .catPose {
-  width: clamp(80px, 22vw, 132px);
+.wordgrid .illustration,
+.mark .illustration,
+[data-list] .illustration {
+  width: 96px;
+}
+.wordgrid .wordPic,
+.scenePic,
+.wordPic {
+  line-height: 0;
+}
+[data-list] .scenePic {
+  line-height: 1.45;
+}
+[data-list] .illustration {
+  margin-bottom: 5px;
+}
+.dim #now .illustration {
+  width: min(220px, 48vw);
+  margin-bottom: 8px;
+}
+.example {
+  padding: 8px 12px;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+.example .illustration {
+  width: 110px;
+}
+.lesson .example {
+  font-size: 1.25rem;
+}
+.lesson .example .illustration {
+  width: 136px;
+}
+.lesson .example.lineTile,
+.lesson .example.wordAnswer {
   display: block;
-  margin: auto;
+  margin: 8px auto;
 }
-.example .catPose, .wordPic .catPose, [data-list] .catPose {
-  width: 90px;
+.lesson .example.lineTile .illustration,
+.lesson .example.wordAnswer .illustration {
+  width: min(212px, 52vw);
+  margin-bottom: 8px;
+}
+.lesson .example.lineTile .shape {
+  letter-spacing: normal;
+  word-spacing: 0.12em;
+  font-size: 1.22rem;
+}
+.storyPage {
+  display: block;
+  margin: 10px auto 14px;
+  padding: 0;
+  border: none;
+  border-radius: 22px;
+  background: transparent;
+  box-shadow: none;
+}
+.storyPage .illustration {
+  width: clamp(200px, min(69vw, 36vh), 345px);
+  border-radius: 22px;
+}
+.changeScene {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin: 10px 0;
+  font-size: 1.25rem;
+}
+.changeScene button {
+  min-width: 0;
+  padding: 6px;
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.7;
+}
+.changeScene button:only-child .illustration {
+  width: min(210px, 50vw);
+}
+.changeScene .illustration {
+  width: min(34vw, 180px);
+  margin-bottom: 6px;
+}
+.pictureChoices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 14px);
+  width: 100%;
+  margin: 17px auto 8px;
+}
+.pictureChoices button {
+  width: 100%;
+  position: relative;
+  padding: 4px;
+  margin: 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 5px #c4d8cd;
+}
+.pictureChoices .illustration {
+  width: 100%;
+}
+.pictureChoices button:active {
+  box-shadow: 0 2px #7fa88b;
+}
+.pictureChoices button:has(.lookHere) {
+  border-color: #be6215;
+  background: #ffedb4;
+  box-shadow: 0 4px #be6215;
+}
+.lookHere {
+  position: absolute;
+  bottom: -8px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  border: 2px solid #be6215;
+  border-radius: 50%;
+  background: #fffced;
+  width: 38px;
+  height: 38px;
+}
+@media (max-width: 510px) {
+  .pictureChoices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 355px;
+    gap: 13px 10px;
+  }
+  .pictureChoices button {
+    grid-column: span 2;
+  }
+  .pictureChoices button:last-child:nth-child(3) {
+    grid-column: 2 / span 2;
+  }
+  .lesson:has(.pictureChoices) {
+    padding-top: 10px;
+  }
+  .lesson:has(.pictureChoices) .coach {
+    margin-bottom: 4px;
+  }
+  .lesson:has(.pictureChoices) .sentence button {
+    margin: 4px 3px;
+  }
+}
+@media (max-height: 620px) and (max-width: 510px) {
+  .pictureChoices {
+    max-width: 265px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lookHere {
+    animation: kinHint 0.8s ease-in-out 4;
+  }
+  @keyframes kinHint {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+}
+/* Keep large inventories quiet. A tap to hear a single word replays its art. */
+:is(.parents, .wordgrid, [data-list], .gardenCard)
+  .illustration:not(.art-playing)
+  * {
+  animation: none !important;
+}
+.art-reset * {
+  animation: none !important;
 }

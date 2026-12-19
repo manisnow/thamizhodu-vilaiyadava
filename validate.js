@@ -1,3 +1,4 @@
+import { illustrate } from "./art.js";
 import { readFileSync, statSync } from "node:fs";
 import { lockPrompts, instructions, promptId } from "./prompts.js";
 import {
@@ -92,6 +93,31 @@ for (const row of measurements) {
   const [a, b, x, y] = row.split(",");
   assert(letters.has(a) && letters.has(b) && +y / +x > 1.85 && +y / +x < 2.6);
 }
+for (const w of [
+  ...words,
+  ...vowels.map((v) => v.example),
+  ...lines.map((l) => l.example),
+]) {
+  const svg = illustrate(w.picture);
+  assert(
+    !svg.includes("undefined") && svg.includes('viewBox="0 0 200 160"'),
+    w.text,
+  );
+}
+for (const g of gardens.filter((g) => g.level >= 4)) {
+  assert.equal(
+    new Set(
+      g.group.map((i) =>
+        illustrate(items[i].example.picture).replace(/ data-art="[^"]+"/, ""),
+      ),
+    ).size,
+    g.group.length,
+    g.title,
+  );
+}
+console.log(
+  "PASS every example has art and each picture set has distinct choices",
+);
 const ids = [
   ...Object.keys(narration),
   ...Object.keys(lockPrompts).map(promptId),

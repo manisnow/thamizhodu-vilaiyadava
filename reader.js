@@ -1,3 +1,4 @@
+import { illustrate } from "./art.js";
 import { items, firstLine } from "./path.js";
 import { promptId } from "./prompts.js";
 import { sequence, play } from "./sound.js";
@@ -6,7 +7,7 @@ const el = (id) => document.getElementById(id);
 export const mic =
   '<button id="record">🎙 Record</button><button id="mine" hidden>🐸 Hear me</button>';
 export const scene = (i) =>
-  `<span class="scenePic" role="img" aria-label="${items[i].glyph}">${items[i].example.picture}</span>`;
+  `<span class="scenePic" role="img" lang="ta" aria-label="${items[i].glyph}">${illustrate(items[i].example.picture)}</span>`;
 const tile = (w) =>
   `<button lang="ta" data-sound="${w.audio}">${w.text}</button>`;
 export function highlight(v, f) {
@@ -23,7 +24,7 @@ export function readPage(i, panel, next, practice, mode) {
   const v = items[i];
   panel(
     mode === "Page" ? "Read with Muthu" : "Say it with Muthu",
-    scene(i) +
+    `<button class="storyPage" aria-label="${v.glyph}" lang="ta">${scene(i)}</button>` +
       sentence(v) +
       '<button id="whole">♫ Listen</button>' +
       mic +
@@ -40,6 +41,7 @@ export function readPage(i, panel, next, practice, mode) {
       (f) => highlight(v, f),
     );
   el("whole").onclick = read;
+  document.querySelector(".storyPage").addEventListener("click", read);
   read();
 }
 export function piece(t) {
@@ -59,6 +61,28 @@ export function correction(t) {
   return {
     html: tile(get(t.bad)) + " → " + tile(want),
     audio: [get(t.bad).audio, want.audio],
+  };
+}
+// The story questions ask about an object or a friend, not a whole page.
+// Keep each option tied to the same picture and sound on a retry.
+const questions = {
+  Water: [
+    ["waterDrop", "தண்ணீர்", "lex/water"],
+    ["malar", "மலர்", "words/malar"],
+    ["pazham", "பழம்", "words/pazham"],
+  ],
+  Fish: [
+    ["fish", "மீன்", "words/meen"],
+    ["goat", "ஆடு", "words/aadu"],
+    ["cat", "பூனை", "words/poonai"],
+  ],
+};
+export function questionChoice(t, n) {
+  const k = n === t.i ? 0 : 1 + t.options.filter((x) => x !== t.i).indexOf(n);
+  const [key, label, audio] = questions[t.mode][k];
+  return {
+    audio,
+    html: `<span class="scenePic" role="img" lang="ta" aria-label="${label}">${illustrate(key)}</span>`,
   };
 }
 export function reader(t, panel, next, practice, answer, save, muted) {
@@ -84,10 +108,11 @@ export function reader(t, panel, next, practice, answer, save, muted) {
         .join(" ");
       panel(
         swap ? "Change one word" : "Build it",
-        (swap
-          ? `<button data-sound="${items[t.from].audio}" lang="ta">${scene(t.from)}${items[t.from].glyph}</button> → `
-          : "") +
-          `<button data-sound="${v.audio}">${scene(i)}♫</button><div>${slots}</div>` +
+        '<div class="changeScene">' +
+          (swap
+            ? `<button data-sound="${items[t.from].audio}" lang="ta">${scene(t.from)}${items[t.from].glyph}</button> → `
+            : "") +
+          `<button data-sound="${v.audio}">${scene(i)}♫</button></div><div>${slots}</div>` +
           (muted || t.guided ? sentence(v) : "") +
           tray
             .map(
@@ -135,13 +160,18 @@ export function reader(t, panel, next, practice, answer, save, muted) {
       : hear
         ? '<button data-sound="' + v.audio + '">♫ Listen</button>'
         : "") +
-      (t.guided ? scene(i) : "") +
-      "<div>" +
+      '<div class="pictureChoices">' +
       options
-        .map(
-          (n, k) =>
-            `<button data-match="${n}">${mode === "Fish" || mode === "Water" ? '<span class="scenePic">' + (n === i ? (mode === "Fish" ? "🐟" : "💦") : ["🐐", "🐈", "🐦"][k]) + "</span>" : scene(n)}</button>`,
-        )
+        .map((n) => {
+          const picture = questions[mode]
+            ? questionChoice(t, n).html
+            : scene(n);
+          const hint =
+            t.guided && n === i
+              ? '<span class="lookHere" aria-hidden="true">☝</span>'
+              : "";
+          return `<button data-match="${n}">${picture}${hint}</button>`;
+        })
         .join("") +
       "</div>",
   );

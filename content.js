@@ -2,35 +2,31 @@
 /** @typedef {{glyph:string,latin:string,kind:'kuril'|'nedil',pair:string|null,audio:string,example:Word}} Letter */
 /** @type {Letter[]} */
 export const vowels = [];
-/** @param {string} glyph @param {string} latin @param {Letter['kind']} kind @param {string|null} pair @param {string} name @param {string} text @param {string[]} tiles @param {string} picture @param {string} pictureName */
-function add(
-  glyph,
-  latin,
-  kind,
-  pair,
-  name,
-  text,
-  tiles,
-  picture,
-  pictureName,
-) {
+/** @param {string} glyph @param {string} latin @param {Letter['kind']} kind @param {string|null} pair @param {string} name @param {string} text @param {string[]} tiles @param {string} pictureName */
+function add(glyph, latin, kind, pair, name, text, tiles, pictureName) {
   vowels.push({
     glyph,
     latin: latin === "ee" ? "ē" : latin === "oo" ? "ō" : latin,
     kind,
     pair,
     audio: "uyir/" + latin,
-    example: { text, tiles, picture, pictureName, audio: "words/" + name },
+    example: {
+      text,
+      tiles,
+      picture: name,
+      pictureName,
+      audio: "words/" + name,
+    },
   });
 }
-add("அ", "a", "kuril", "ஆ", "amma", "அம்மா", ["அ", "ம்", "மா"], "👩", "mother");
-add("ஆ", "aa", "nedil", "அ", "aadu", "ஆடு", ["ஆ", "டு"], "🐐", "goat");
-add("இ", "i", "kuril", "ஈ", "ilai", "இலை", ["இ", "லை"], "🍃", "leaf");
-add("ஈ", "ii", "nedil", "இ", "ee", "ஈ", ["ஈ"], "🪰", "fly");
-add("உ", "u", "kuril", "ஊ", "uppu", "உப்பு", ["உ", "ப்", "பு"], "🧂", "salt");
-add("ஊ", "uu", "nedil", "உ", "oosi", "ஊசி", ["ஊ", "சி"], "🪡", "needle");
-add("எ", "e", "kuril", "ஏ", "eli", "எலி", ["எ", "லி"], "🐭", "mouse");
-add("ஏ", "ee", "nedil", "எ", "aeni", "ஏணி", ["ஏ", "ணி"], "🪜", "ladder");
+add("அ", "a", "kuril", "ஆ", "amma", "அம்மா", ["அ", "ம்", "மா"], "mother");
+add("ஆ", "aa", "nedil", "அ", "aadu", "ஆடு", ["ஆ", "டு"], "goat");
+add("இ", "i", "kuril", "ஈ", "ilai", "இலை", ["இ", "லை"], "leaf");
+add("ஈ", "ii", "nedil", "இ", "ee", "ஈ", ["ஈ"], "fly");
+add("உ", "u", "kuril", "ஊ", "uppu", "உப்பு", ["உ", "ப்", "பு"], "salt");
+add("ஊ", "uu", "nedil", "உ", "oosi", "ஊசி", ["ஊ", "சி"], "needle");
+add("எ", "e", "kuril", "ஏ", "eli", "எலி", ["எ", "லி"], "mouse");
+add("ஏ", "ee", "nedil", "எ", "aeni", "ஏணி", ["ஏ", "ணி"], "ladder");
 add(
   "ஐ",
   "ai",
@@ -39,8 +35,8 @@ add(
   "ainthu",
   "ஐந்து",
   ["ஐ", "ந்", "து"],
-  "✋",
-  "five fingers",
+
+  "five dots",
 );
 add(
   "ஒ",
@@ -50,10 +46,10 @@ add(
   "ondru",
   "ஒன்று",
   ["ஒ", "ன்", "று"],
-  "1️⃣",
+
   "one",
 );
-add("ஓ", "oo", "nedil", "ஒ", "odam", "ஓடம்", ["ஓ", "ட", "ம்"], "🛶", "boat");
+add("ஓ", "oo", "nedil", "ஒ", "odam", "ஓடம்", ["ஓ", "ட", "ம்"], "boat");
 add(
   "ஔ",
   "au",
@@ -62,7 +58,7 @@ add(
   "auvai",
   "ஔவை",
   ["ஔ", "வை"],
-  "👵",
+
   "Avvai, the poet",
 );
 export const lessons = [[0, 1], [2, 3], [4, 5], [6, 7], [8], [9, 10], [11]];

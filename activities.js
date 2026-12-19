@@ -1,6 +1,7 @@
+import { illustrate } from "./art.js";
 import { tone } from "./fun.js";
 import { sentence, highlight } from "./reader.js";
-import { items, gardens } from "./path.js";
+import { items, gardens, firstWord } from "./path.js";
 import {
   words,
   column,
@@ -17,7 +18,7 @@ import { play, sequence, stop } from "./sound.js";
 import { promptId } from "./prompts.js";
 export function picture(w, target = "") {
   return w
-    ? `<button class="example" data-sound="${w.audio}"><span role="img" aria-label="${w.pictureName}">${w.picture}</span> <span lang="ta">${w.text.includes(" ") ? w.text : w.tiles.map((x) => (x === target ? `<mark>${x}</mark>` : x)).join("")}</span></button>`
+    ? `<button class="example${w.text.includes(" ") ? " lineTile" : !target ? " wordAnswer" : ""}" data-sound="${w.audio}">${illustrate(w.picture)} <span class="shape" lang="ta">${w.text.includes(" ") ? w.text : w.tiles.map((x) => (x === target ? `<mark>${x}</mark>` : x)).join("")}</span></button>`
     : "";
 }
 export function badge(i) {
@@ -261,13 +262,17 @@ export function playlists(screen, glyph, muted) {
   function render() {
     const list = lists[j];
     screen(`<section class="dim"><h1>Listen only</h1><h2>${list.name}</h2>
- <div id="now"></div><button id="run">▶ Play</button><div id="strip" lang="ta"></div><p>Listen, then say it back.</p>${lists.map((x, k) => `<button data-list="${k}"><span class="scenePic">${items[x.ids[0]].example?.picture ?? "🎶"}</span>${x.name}</button>`).join("")}</section>`);
+ <div id="now"></div><button id="run">▶ Play</button><div id="strip" lang="ta"></div><p>Listen, then say it back.</p>${lists.map((x, k) => `<button data-list="${k}"><span class="scenePic" lang="ta">${x.ids[0] >= firstWord ? illustrate(items[x.ids[0]].example.picture) : items[x.ids[0]].glyph}</span>${x.name}</button>`).join("")}</section>`);
     const run = document.getElementById("run");
     function display() {
       const now = document.getElementById("now");
       now.innerHTML =
         pos === list.ids.length ? "All done!" : glyph(list.ids[pos], "big");
       const v = items[list.ids[pos]];
+      if (v?.example && list.ids[pos] >= firstWord)
+        now
+          .querySelector("button")
+          .insertAdjacentHTML("afterbegin", illustrate(v.example.picture));
       document.getElementById("strip").innerHTML = v?.parts
         ? sentence(v)
         : list.ids

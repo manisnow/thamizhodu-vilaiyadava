@@ -1,3 +1,4 @@
+import { butterfly, illustrate } from "./art.js";
 import { items, gardens, firstWord, byLevel } from "./path.js";
 import { play, stop } from "./sound.js";
 import { promptId } from "./prompts.js";
@@ -6,7 +7,7 @@ import { priority, record } from "./lesson.js";
 const el = (id) => document.getElementById(id);
 export const hats = ["", "👑", "🎩", "🌺", "🧢"];
 export const frog = (s) =>
-  `<span class="muthu"><i>${hats[Number(s.hat)] ?? ""}</i>🐸</span>`;
+  `<span class="muthu"><i>${hats[Number(s.hat)] ?? ""}</i>${illustrate("frog")}</span>`;
 const flowers = ["🌼", "🌸", "🌷", "🌻", "🌺", "🪷"];
 export const bloom = (s, j) =>
   flowers[Number(s.pond[j]?.color)] ?? flowers[gardens[j].level - 1];
@@ -132,7 +133,7 @@ export function games(t, panel, next, practice, answer, muted) {
     c.onpointerup = () => {
       if (praised || !c.isConnected) return;
       praised = true;
-      el("next").textContent = "🐸 ⭐ Next →";
+      el("next").textContent = "⭐ Next →";
       play(promptId("Happy"));
     };
     c.onpointerdown = (e) => {
@@ -229,7 +230,7 @@ export function extras(s, screen, save, map, glyph) {
     save();
     const visitors = byLevel(4)[2];
     screen(
-      `<section><h1>Muthu’s pond</h1><div class="meadow">${frog(s)}${s.flowers.includes(visitors.index) ? visitors.group.map((n) => `<button data-sound="${items[n].audio}">${items[n].example.picture}</button>`).join("") : ""}<div class="pond">${Array.from(
+      `<section><h1>Muthu’s pond</h1><div class="meadow">${frog(s)}${s.flowers.includes(visitors.index) ? visitors.group.map((n) => `<button class="pondAnimal" aria-label="${items[n].glyph}" data-sound="${items[n].audio}">${illustrate(items[n].example.picture)}</button>`).join("") : ""}<div class="pond">${Array.from(
         {
           length: Math.max(
             8,
@@ -243,7 +244,7 @@ export function extras(s, screen, save, map, glyph) {
         },
       ).join(
         "",
-      )}</div></div><p>${selected < 0 ? "Pick a flower to move or recolour. Finish a garden to grow one." : "Choose a spot or a flower."}</p>${selected < 0 ? "" : flowers.map((x, k) => `<button data-color="${k}">${x}</button>`).join("")}<h2>Stickers</h2><div>${s.flowers.map((n) => '<button data-sound="' + (items[gardens[n].group[0]]?.audio ?? "instructions/bravo") + '" aria-label="' + gardens[n].title + '">' + ["🦋", "🐌", "🐝", "🐞", "🐣", "🐢"][gardens[n].level - 1] + "</button>").join("")}</div><h2>Dress Muthu</h2>${hats.map((h, k) => `<button data-hat="${k}">${h || "🐸"}</button>`).join("")}</section>`,
+      )}</div></div><p>${selected < 0 ? "Pick a flower to move or recolour. Finish a garden to grow one." : "Choose a spot or a flower."}</p>${selected < 0 ? "" : flowers.map((x, k) => `<button data-color="${k}">${x}</button>`).join("")}<h2>Stickers</h2><div>${s.flowers.map((n) => '<button data-sound="' + (items[gardens[n].group[0]]?.audio ?? "instructions/bravo") + '" aria-label="' + gardens[n].title + '">' + ["🦋", "🐌", "🐝", "🐞", "🐣", "🐢"][gardens[n].level - 1] + "</button>").join("")}</div><h2>Dress Muthu</h2>${hats.map((h, k) => `<button data-hat="${k}"${h ? "" : ' aria-label="No hat"'}>${h || illustrate("frog")}</button>`).join("")}</section>`,
     );
     function set(n, x) {
       s.pond[n] = { ...s.pond[n], ...x };
@@ -320,8 +321,9 @@ export function extras(s, screen, save, map, glyph) {
         .sort((a, b) => priority(s, a) - priority(s, b));
       if (!list.length) {
         screen(
-          '<section><div class="art">🐸 ' +
-            (rush ? "🦋" : "🌱") +
+          '<section><div class="art">' +
+            frog(s) +
+            (rush ? butterfly : "🌱") +
             "</div><h1>" +
             (rush
               ? "Master a letter to catch butterflies"
@@ -347,7 +349,7 @@ export function extras(s, screen, save, map, glyph) {
       function round(hint = false) {
         if (j === total) {
           screen(
-            '<section><h1 lang="ta">🐸 🌼 அருமை!</h1><button id="back">Done</button></section>',
+            `<section><h1 lang="ta">${frog(s)} 🌼 அருமை!</h1><button id="back">Done</button></section>`,
           );
           el("back").onclick = map;
           return;
@@ -358,7 +360,7 @@ export function extras(s, screen, save, map, glyph) {
           .slice(0, 3)
           .sort(() => Math.random() - 0.5);
         screen(
-          `<section><h1>🐸 ${rush ? "Butterfly rush" : "Daily review"} · ${j + 1}/${total}</h1>${hint || s.settings.muted ? glyph(i, "big") : ""}<button data-sound="${v.audio}">♫</button><div>${options.map((n) => `<button data-mini="${n}" class="tile" lang="ta">🦋 ${items[n].glyph}</button>`).join("")}</div></section>`,
+          `<section><h1>${frog(s)} ${rush ? "Butterfly rush" : "Daily review"} · ${j + 1}/${total}</h1>${hint || s.settings.muted ? glyph(i, "big") : ""}<button data-sound="${v.audio}">♫</button><div>${options.map((n) => `<button data-mini="${n}" class="tile" lang="ta">${butterfly}${items[n].glyph}</button>`).join("")}</div></section>`,
         );
         play(
           ...(j === 0 && !hint ? [promptId(rush ? "Rush" : "Daily")] : []),

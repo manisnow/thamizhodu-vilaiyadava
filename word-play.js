@@ -1,3 +1,4 @@
+import { illustrate } from "./art.js";
 import { items, firstWord } from "./path.js";
 import { promptId } from "./prompts.js";
 import { play, stop, playRecording } from "./sound.js";
@@ -91,7 +92,7 @@ export function wordPlay(t, panel, glyph, next, practice, answer, save, muted) {
     w = v.example;
   const sound = promptId(mode);
   const pic = (n) =>
-    `<span role="img" aria-label="${items[n].example.pictureName}" class="wordPic">${items[n].example.picture}</span>`;
+    `<span role="img" lang="ta" aria-label="${items[n].glyph}" class="wordPic">${illustrate(items[n].example.picture)}</span>`;
   if (mode === "Say") {
     panel(
       "Listen, then say it",
@@ -164,11 +165,11 @@ export function wordPlay(t, panel, glyph, next, practice, answer, save, muted) {
           : "Which picture?",
       cue +
         (t.guided || (muted && !silent && !pickWord) ? glyph(i, "vocab") : "") +
-        "<div>" +
+        (pickWord ? "<div>" : '<div class="pictureChoices">') +
         options
           .map(
             (n) =>
-              `<button data-match="${n}" class="${pickWord ? "vocab" : "picture"}" aria-label="${pickWord ? items[n].glyph : items[n].example.pictureName}" ${pickWord ? 'lang="ta"' : ""}>${pickWord ? items[n].glyph : pic(n)}</button>`,
+              `<button data-match="${n}" class="${pickWord ? "vocab" : "picture"}" aria-label="${items[n].glyph}" lang="ta">${pickWord ? items[n].glyph : pic(n)}${!pickWord && t.guided && n === i ? '<span class="lookHere" aria-hidden="true">☝</span>' : ""}</button>`,
           )
           .join("") +
         "</div>",

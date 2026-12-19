@@ -4,24 +4,30 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Letter Garden · Tamil World</title>
-    <link rel="stylesheet" href="./garden.css?v=9" />
+    <link rel="stylesheet" href="./garden.css?v=10" />
     <script type="importmap">
       {
         "imports": {
-          "./activities.js": "./activities.js?v=9",
-          "./content.js": "./content.js?v=9",
-          "./course.js": "./course.js?v=9",
-          "./fun.js": "./fun.js?v=9",
-          "./garden.js": "./garden.js?v=9",
-          "./lesson.js": "./lesson.js?v=9",
-          "./parents.js": "./parents.js?v=9",
-          "./path.js": "./path.js?v=9",
-          "./plans.js": "./plans.js?v=9",
-          "./prompts.js": "./prompts.js?v=9",
-          "./reader.js": "./reader.js?v=9",
-          "./reading.js": "./reading.js?v=9",
-          "./sound.js": "./sound.js?v=9",
-          "./word-play.js": "./word-play.js?v=9"
+          "./art.js": "./art.js?v=10",
+          "./family-art.js": "./family-art.js?v=10",
+          "./first-art.js": "./first-art.js?v=10",
+          "./story-art.js": "./story-art.js?v=10",
+          "./animal-art.js": "./animal-art.js?v=10",
+          "./word-art.js": "./word-art.js?v=10",
+          "./activities.js": "./activities.js?v=10",
+          "./content.js": "./content.js?v=10",
+          "./course.js": "./course.js?v=10",
+          "./fun.js": "./fun.js?v=10",
+          "./garden.js": "./garden.js?v=10",
+          "./lesson.js": "./lesson.js?v=10",
+          "./parents.js": "./parents.js?v=10",
+          "./path.js": "./path.js?v=10",
+          "./plans.js": "./plans.js?v=10",
+          "./prompts.js": "./prompts.js?v=10",
+          "./reader.js": "./reader.js?v=10",
+          "./reading.js": "./reading.js?v=10",
+          "./sound.js": "./sound.js?v=10",
+          "./word-play.js": "./word-play.js?v=10"
         }
       }
     </script>
@@ -33,7 +39,7 @@
         <p>Loading your garden…</p>
         <button
           class="primary"
-          onclick="location.replace('?v=9&amp;retry=' + Date.now())"
+          onclick="location.replace('?v=10&amp;retry=' + Date.now())"
         >
           Try again
         </button>
@@ -41,7 +47,7 @@
     </main>
     <script type="module">
       const loading = document.getElementById("loading");
-      import("./garden.js?v=9").catch((error) => {
+      import("./garden.js?v=10").catch((error) => {
         console.error(error);
         loading.querySelector("p").textContent =
           "The garden couldn’t load. Check your connection and try again.";

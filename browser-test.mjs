@@ -31,7 +31,7 @@ const server = createServer(async (req, res) => {
         ".json": "application/json",
         ".woff2": "font/woff2",
         ".mp3": "audio/mpeg",
-          ".svg": "image/svg+xml",
+        ".svg": "image/svg+xml",
       }[extname(file)],
     );
     res.end(data);
@@ -63,7 +63,11 @@ try {
   });
   page.setDefaultTimeout(15000);
   await page.goto("http://127.0.0.1:" + server.address().port + prefix);
-  if (process.env.PLAYTEST) {
+  if (process.env.ARTTEST) {
+    const { artTest } = await import("./art-test.mjs");
+    await artTest(page);
+    assert.deepEqual(errors, []);
+  } else if (process.env.PLAYTEST) {
     await playtest(page);
     assert.deepEqual(errors, []);
   } else {
