@@ -19,6 +19,7 @@ import { reading, family } from "./course.js";
 import { play, stop, preload, mute, sequence } from "./sound.js";
 import { promptId } from "./prompts.js";
 import { parents } from "./parents.js";
+import { openGames } from "./games.js";
 import {
   items as vowels,
   firstWord,
@@ -197,6 +198,8 @@ function map() {
   document.getElementById("continue").onclick = () => start();
   document.getElementById("parents").onclick = () =>
     parents(s, screen, save, map, glyph);
+  document.getElementById("games").onclick = () =>
+    openGames({ s, screen, save, map }, undefined);
   document.getElementById("listen").onclick = listen;
   root.querySelectorAll("[data-level]").forEach(
     (/** @type {HTMLButtonElement} */ b) =>

@@ -40,7 +40,7 @@ export function home(s,current,issue){
  ${warning(issue)}
  <div class="home-tools"><button id="setup">${illustrate(avatar(s))}${ui(first?"Set up my adventure":"Change friend or language")}</button><button id="parents"><span aria-hidden="true">⚙</span>${ui("Parents")}</button></div>
  <div id="highlights" class="shortcuts">
- ${action("daily","Daily review","plant")}</div>
+ ${action("daily","Daily review","plant")}${action("games","Play games","bloom")}</div>
  <div class="path-heading"><h2>${ui("Your path")}</h2></div>
  <div class="path">${levels.map((name,j)=>{
  const open=s.unlocked.includes(j+1),list=byLevel(j+1)
